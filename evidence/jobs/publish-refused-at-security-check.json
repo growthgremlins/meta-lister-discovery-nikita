@@ -1,0 +1,80 @@
+{
+  "account": "morgan.demo",
+  "job_id": "job_0mxqph3ij5947fb0dbb651c24",
+  "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+  "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+  "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+  "account_id": "acc_0mxqp2xthc6ff675f33425697",
+  "operation_id": "op_0mxqph3ii752f992882fdd96e",
+  "kind": "CREATE_LISTING",
+  "target_key": "listing:lst_0mxqph3ige27e7711bba6d326",
+  "has_side_effect": true,
+  "schema_version": 1,
+  "payload": {
+    "account": {
+      "platform": "testmarket",
+      "account_id": "acc_0mxqp2xthc6ff675f33425697",
+      "expected_handle": "morgan.demo",
+      "platform_base_url": "http://127.0.0.1:40791"
+    },
+    "listing": {
+      "vin": "1M8GDM9AXKP802505",
+      "make": "Demo",
+      "trim": "Check",
+      "year": 2020,
+      "model": "Challenge",
+      "title": "2020 Demo Challenge Check",
+      "photos": [
+        {
+          "sha256": "cf21048f4292727013494588c21bb848bd0202f3096f1a1ed530bcfc2495fe50",
+          "photo_id": "pho_0mxqph3ib9740d16854914a43",
+          "content_type": "image/png"
+        }
+      ],
+      "mileage": 31000,
+      "price_usd": 21499,
+      "listing_id": "lst_0mxqph3ige27e7711bba6d326",
+      "vehicle_id": "veh_0mxqph3iae84c36ae18a16e0b",
+      "description": "SYNTHETIC demo vehicle for the security-check step (testmarket only).\n\nMileage: 31,000\nVIN: 1M8GDM9AXKP802505\nStock #: CHK-02505",
+      "stock_number": "CHK-02505",
+      "vehicle_version": 1
+    }
+  },
+  "payload_hash": "14a738a695891c3be37e43890a861cf32e2079e797404729ca4a69a92d090001",
+  "state": "QUEUED",
+  "attempt_no": 1,
+  "not_sent_retries": 0,
+  "lease_expires_at": null,
+  "priority": 0,
+  "result": null,
+  "failure_reason": "ACCOUNT_NOT_READY",
+  "last_completed_attempt": 1,
+  "last_completed_outcome": "FAILED_NOT_SENT",
+  "created_at": "2026-12-16T22:32:15.878Z",
+  "updated_at": "2026-12-16T22:32:16.114Z",
+  "finished_at": null,
+  "events": [],
+  "history": [
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:16.065Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "QUEUED",
+        "reason": "ACCOUNT_NOT_READY",
+        "outcome": "FAILED_NOT_SENT",
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:16.114Z"
+    }
+  ]
+}

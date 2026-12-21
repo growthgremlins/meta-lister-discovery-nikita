@@ -1,0 +1,30 @@
+#!/bin/sh
+# The command the Dreidas AI Training Coach uses to read and change the shared training data.
+# Usage: ./training help
+here="$(cd "$(dirname "$0")" && pwd)"
+pick_node() {
+  for c in "${DREIDAS_TRAINING_NODE:-}" \
+           "$HOME/Library/Application Support/DreidasAITraining/runtime/node/bin/node" \
+           "$(command -v node 2>/dev/null)" /opt/homebrew/bin/node /usr/local/bin/node; do
+    if [ -n "$c" ] && [ -x "$c" ] && "$c" -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=13)?0:1)' 2>/dev/null; then
+      printf '%s\n' "$c"
+      return 0
+    fi
+  done
+  return 1
+}
+node_bin="$(pick_node)" || {
+  echo "Node.js 22.13 or newer was not found. Run 'Setup AI Training.command' once (see START_HERE.md)." >&2
+  exit 127
+}
+if [ ! -d "$here/node_modules/@anthropic-ai/sdk" ]; then
+  # A fresh clone or worktree: install the one pinned dependency (package-lock.json) next to this script.
+  npm_bin="$(dirname "$node_bin")/npm"
+  [ -x "$npm_bin" ] || npm_bin="$(command -v npm 2>/dev/null)"
+  echo "Installing the training tools (one time, about a minute)..." >&2
+  if [ -z "$npm_bin" ] || ! (cd "$here" && PATH="$(dirname "$node_bin"):$PATH" "$npm_bin" ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error >&2); then
+    echo "The training tools could not be installed. Run 'Setup AI Training.command' once (see START_HERE.md)." >&2
+    exit 127
+  fi
+fi
+exec "$node_bin" --disable-warning=ExperimentalWarning "$here/app/cli.mjs" "$@"

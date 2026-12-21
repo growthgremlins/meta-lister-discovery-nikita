@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stub curl (#518 tests): logs the call, reads what -K - or --data-binary @- give on standard input, answers from api.sh.
+set -euo pipefail
+printf 'curl %s\n' "$*" >>"$STUB_CALLS"
+stdin=""
+for a in "$@"; do case "$a" in -K | @-) stdin=1 ;; esac; done
+if [ -n "$stdin" ]; then cat >/dev/null; fi
+url="${*: -1}"
+path="/${url#*://*/}"
+exec bash "$(dirname "$0")/api.sh" "$path"

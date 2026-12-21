@@ -1,0 +1,67 @@
+
+> meta-lister-platform@0.1.0 discovery
+> node --import tsx scripts/discovery/discovery.ts
+
+[discovery] wrote the synthetic dealer website (240 vehicles) to /tmp/dreidas-discovery-site
+[discovery] not passed to the stack (production-capable settings): ANTHROPIC_BASE_URL
+[discovery] starting the stack in /tmp/dreidas-discovery (log: /tmp/dreidas-discovery-supervisor.log)
+[discovery] stack up: cloud http://127.0.0.1:35993, testmarket http://127.0.0.1:39531
+Onboarding drill on the staging stack in /tmp/dreidas-discovery (STAGING, testmarket only; no real machine, Facebook or dealer website)
+[1/8] dealership  DONE      tenant ten_0mxqp2w7k56c66faa724f2fae created, dealership "Ridgeline Motors (synthetic demo)" (dlr_0mxqp2w9d254ef5e82e33d774)
+[2/8] pair        DONE      paired with a one-time code as device dev_0mxqp2wqg87e9a33d182c2b00; worker started (pid 4611) and online
+[3/8] accounts    DONE      casey.demo=PENDING_ENROLLMENT, jordan.demo=PENDING_ENROLLMENT, riley.demo=PENDING_ENROLLMENT, morgan.demo=PENDING_ENROLLMENT
+[4/8] signin      DONE      signed in through the dashboard: casey.demo, jordan.demo, riley.demo, morgan.demo
+Drill finished: 4 of 4 steps changed something. Results are testmarket only.
+[discovery] website probe: SUPPORTED (website_structured)
+[discovery] inventory sync isr_0mxqp365ha1c48c44b83f6293 started (about 240 vehicle pages at one request a second, then the photos; about six minutes)
+[discovery]   still syncing (1 min)
+[discovery]   still syncing (2 min)
+[discovery]   still syncing (3 min)
+[discovery]   still syncing (4 min)
+[discovery]   still syncing (5 min)
+[discovery]   still syncing (6 min)
+[discovery] inventory sync SUCCEEDED: {"seen":234,"errors":0,"linked":0,"created":234,"records":240,"updated":0,"previous":0,"restored":0,"conflicts":0,"inTransit":0,"unchanged":0,"candidates":6,"duplicates":0,"markedGone":0,"observations":240,"pagesFetched":243,"removalsHeld":0,"seenPrevious":0,"markedMissing":0,"photosDeferred":0,"soldNotImported":0}
+Onboarding drill on the staging stack in /tmp/dreidas-discovery (STAGING, testmarket only; no real machine, Facebook or dealer website)
+[7/8] plan        DONE      4 queued, 230 held (COLOR_NOT_KNOWN, NO_ELIGIBLE_ACCOUNT, ACCOUNT_AT_DAILY_LIMIT, NO_ACTIVE_PHOTO), 4 skipped (ALREADY_LISTED); 4 listings VERIFIED on testmarket; 4 finished plans recorded
+Drill finished: 1 of 1 steps changed something. Results are testmarket only.
+[discovery] 6 synthetic buyer messages written on 4 testmarket listings; reading each inbox
+[discovery] recovery drill (a few minutes): kill the worker, restart the cloud, cut off a post mid-send, reconcile it
+Recovery drill on the staging stack in /tmp/dreidas-discovery (STAGING, testmarket only)
+[1/3 worker killed mid-poll]
+  worker killed hard (mid-poll; pid 4611)
+  worker reconnected (pid 6703)
+  inbox sync job job_0mxqpbp2vcb851efa4617191d VERIFIED; no duplicate work (4 listing jobs, 4 testmarket listings, as before)
+[2/3 cloud restarted on the same data]
+  cloud restarted on the same data folder; migrations applied on restart: 0
+  worker reconnected to the restarted cloud
+  data kept: 1 earlier sync runs; new sync run SUCCEEDED; planning queued nothing new (4 already handled)
+[3/3 lost answer -> UNKNOWN -> reconcile]
+  listing job job_0mxqph1b83125f41033244195 sent while testmarket's answer is held back
+  worker killed hard (after testmarket made the listing, before the worker heard back; pid 6703)
+  worker reconnected (pid 7189)
+  job is UNKNOWN (WORKER_RESTART_AFTER_POSSIBLE_SEND); nothing is resent blindly
+  check job_0mxqph2khe7812ae596be54f8 VERIFIED (present: true); reconciled: VERIFIED (job job_0mxqph1b83125f41033244195); testmarket has exactly 1 listing for 1M8GDM9AXKP763177
+Recovery drill finished: worker and cloud restarts did no work twice; the UNKNOWN was settled by looking. Results are testmarket only.
+[discovery] morgan.demo: testmarket asks for a security check and signed the browser out. A post sent to it: job job_0mxqph3ij5947fb0dbb651c24 attempt 1 FAILED_NOT_SENT (ACCOUNT_NOT_READY), job now QUEUED (it waits until the account is signed in again); account status NEEDS_ATTENTION (LOGGED_OUT)
+[discovery] second website (not answering): inventory sync isr_0mxqph4bn783dac5fa81870d7 FAILED (FETCH_FAILED)
+[discovery] riley.demo: the connection to testmarket was cut for each inbox page. "Check inbox now": job job_0mxqph7tn2ba3a45e85421c92 FAILED (NETWORK_BEFORE_SEND) after 4 attempts; after the fault was cleared: job job_0mxqph8lt6b5ba2b08d0cb246 VERIFIED
+[discovery] synthetic history added: templates from real rows 3, jobs CREATE_LISTING FAILED 21, jobs CREATE_LISTING VERIFIED 149, listings LIVE 149, jobs UPDATE_LISTING VERIFIED 29, jobs RETIRE_LISTING VERIFIED 23, listings RETIRED (sold) 23, jobs CREATE_LISTING UNKNOWN 2, listings UNKNOWN (watched) 2, jobs SYNC_INBOX VERIFIED 569, jobs SYNC_INBOX FAILED 31, reply drafts PENDING (awaiting approval) 5, model calls (synthetic) 34, leads NEEDS_REVIEW 13, jobs SEND_REPLY VERIFIED 21, reply drafts SENT 21, leads REPLIED 21, reply drafts SKIPPED 8, leads NEW 4, inventory runs SUCCEEDED 172, inventory runs PARTIAL 4, inventory runs FAILED 3, device stats 671, alerts resolved 4, GHL link (synthetic, paused) 1, appointments CLOSED 5, appointments BOOKED 3, appointments CANCELLED 1, appointments SLOT_TAKEN 1, appointments FAILED 1, appointments UNKNOWN 1
+
+================================================================================
+ Meta Lister discovery environment is running (SYNTHETIC data, testmarket only)
+
+ Dashboard:   http://127.0.0.1:35993/admin/login
+ Sign in:     ops@staging.dreidas.test
+ Password:    <REDACTED:PASSWORD>
+              (random, made for this run only; stored in /tmp/dreidas-discovery/stack.json)
+
+ Testmarket:  http://127.0.0.1:39531/   (the owned Marketplace stand-in the worker posts to)
+ Website:     http://www.ridgeline-demo-motors.test:46269/   (synthetic dealer site, *.test)
+ Logs:        /tmp/dreidas-discovery/logs
+
+ Live view:   Dashboard > Browsers > an account ("Live") streams that salesperson's real
+              (headless) Chromium. "Take control" is granted and audited, but input only
+              reaches https facebook.com pages: on testmarket the picture goes blank.
+ Stop:        Ctrl-C
+================================================================================
+

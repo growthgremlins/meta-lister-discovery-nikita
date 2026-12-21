@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Summit Cars - pre-owned vehicles</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div id="app"><noscript>Please enable JavaScript to browse our inventory.</noscript></div>
+  <script>
+    (function () {
+      var PAGE = 5;
+      function load(offset) {
+        return fetch('/api/inventory?offset=' + offset + '&limit=' + PAGE).then(function (r) { return r.json(); });
+      }
+      load(0).then(function (body) { window.__render(body.data.vehicles); });
+    })();
+  </script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

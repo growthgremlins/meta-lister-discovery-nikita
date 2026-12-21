@@ -1,0 +1,23 @@
+node_modules/
+dist/
+data/
+.tmp/
+evidence/runs/
+.worktrees/
+*.log
+*.key
+# Local environment files never go in git; .env.example lists the names only
+.env
+.env.*
+!.env.example
+.aider*
+
+# Claude Code: local handoffs and CLI-created worktrees
+.claude/handoffs/
+.claude/worktrees/
+.claude/settings.local.json
+
+# AI training workspace: per-computer settings and Trainer D's dropped documents stay local
+ai-training/.claude/settings.local.json
+ai-training/documents/*
+!ai-training/documents/README.md

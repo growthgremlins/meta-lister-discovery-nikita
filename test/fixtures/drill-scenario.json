@@ -1,0 +1,20 @@
+{
+ "drill-owner/builder/build": {
+  "output": {
+   "status": "blocked",
+   "blockedKind": "owner",
+   "blockedReason": "currency format",
+   "summary": "s",
+   "commits": [],
+   "tests": [],
+   "buildLogEntry": "",
+   "followUps": []
+  }
+ },
+ "drill-slow/builder/build/0/1": {
+  "sleepMs": 30000
+ },
+ "drill-slow/builder/build": {
+  "sleepMs": 8000
+ }
+}

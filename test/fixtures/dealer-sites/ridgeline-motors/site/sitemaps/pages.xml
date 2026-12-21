@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{origin}}/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/about/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/financing/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/contact/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/blog/2024-winter-tire-guide/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/vehicles/2020-honda-cr-v-ex-awd.html</loc><changefreq>daily</changefreq></url>
+</urlset>

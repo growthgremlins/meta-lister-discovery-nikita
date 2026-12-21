@@ -1,0 +1,101 @@
+# Rehearsal of the controlled G10 worker upgrade on a throwaway GitHub runner (test/vm.rehearsal.test.ts): the release
+# the G10 runs today (0.1.0-6f6b6ea) is installed with the real ops/vm scripts, two TEST sellers sign in, then this
+# branch's release is installed over it, a new seller enrolls, the box is rolled back and forward twice, then the headed
+# variant (rel-6: 10-headed.conf, the headed self-check, a headed remote sign-in, the rollback to headless) runs.
+# testmarket only. It installs system services, which is why it runs only here, on a machine that is thrown away.
+# Owner, 2026-12-07 (#378): Actions must fit inside the 3,000 minutes a month the Team plan includes, so the rehearsal runs
+# only when asked for: when the full-ci label is added to a pull request that touches one of the paths below (add it
+# again to rerun), or by hand on the commit a box release is built from: gh workflow run "VM rehearsal" --ref <branch>.
+# About 10 to 12 minutes a run; docs/ops/CI.md.
+name: VM rehearsal
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+    paths:
+      - 'ops/vm/**'
+      - 'ops/lib/**'
+      - 'ops/testing/**'
+      - 'ops/release/**'
+      - 'src/ops/**'
+      - 'src/worker/**'
+      - 'src/infrastructure/runtime/**'
+      - 'src/shared/**'
+      - 'src/cloud/services/enrollment.ts'
+      - 'test/vm.rehearsal.test.ts'
+      - '.github/workflows/vm-rehearsal.yml'
+
+permissions:
+  contents: read
+
+# Adding full-ci again cancels the pull request's older rehearsal; a run started by hand is never cancelled. Every other
+# label also starts this workflow (its job is then skipped), so the label name is part of the group: adding
+# status:needs-review never cancels a rehearsal.
+concurrency:
+  group: vm-rehearsal-${{ github.event_name == 'pull_request' && format('pr-{0}-{1}', github.event.pull_request.number, github.event.label.name) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rehearsal:
+    name: Install, upgrade and rollback rehearsal (throwaway runner)
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the code (with history, to build the G10's release)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.17.1
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Chromium for the test's own viewer helper
+        run: npx playwright install --with-deps chromium
+
+      # rel-6: the headed variant needs what the operator installs on the G10 before the 10-headed.conf drop-in
+      # (docs/ops/HEADED_WORKER.md). install-worker.sh only checks for them; on this throwaway runner the job installs them.
+      - name: Headed prerequisites (xvfb, fonts-dejavu-core), as the operator installs them
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends xvfb fonts-dejavu-core
+          Xvfb -version 2>&1 | tail -n 1
+          fc-list | wc -l
+
+      - name: Build this branch's release (with TEST FIXTURES, as on the G10)
+        run: npm run release -- --with-test-fixtures --out "$RUNNER_TEMP/releases/new"
+
+      - name: Build the release the G10 runs today (0.1.0-6f6b6ea)
+        run: |
+          git worktree add "$RUNNER_TEMP/g10-release" 6f6b6ea
+          cd "$RUNNER_TEMP/g10-release"
+          npm ci --no-audit --no-fund
+          npm run release -- --with-test-fixtures --out "$RUNNER_TEMP/releases/old"
+
+      - name: Rehearse install, upgrade, new enrollment, reinstall, rollback and roll-forward
+        timeout-minutes: 75
+        env:
+          META_LISTER_VM_REHEARSAL: '1'
+        run: |
+          export REHEARSAL_OLD_TARBALL="$(ls "$RUNNER_TEMP"/releases/old/meta-lister-platform-*.tar.gz)"
+          export REHEARSAL_NEW_TARBALL="$(ls "$RUNNER_TEMP"/releases/new/meta-lister-platform-*.tar.gz)"
+          echo "old: $REHEARSAL_OLD_TARBALL"; echo "new: $REHEARSAL_NEW_TARBALL"
+          npx vitest run test/vm.rehearsal.test.ts --reporter=verbose --testTimeout=2400000 --hookTimeout=600000
+
+      # Step outputs and journals only: the device key and the browser profiles stay under /var/lib on the runner.
+      - name: Keep the evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vm-rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/runs/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Dreidas Market Lister Bridge",
+  "description": "Fills the Facebook Marketplace vehicle form with inventory from your own dealership website. You review and publish.",
+  "version": "1.4.3",
+  "version_name": "1.4.3 bridge",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvm7jAuwISBz09R9iQ7BS1HXBVfz8Fffgy/auLvPTXRWeK65edm5bwfvIFIRP2M43QlYG1QrgNzF624IT2YEFUqcLkihBo/ji8wFtuSiCIBf6QmPr9hpEG+NOrpAFHLH24MrsfMO2N6zhIbHwOUpgQOjVwwLfP+1vHRpaem40OaaaBFM0kEL66dR1cWLv8sfoLjyMrtOFUhb61xzsERCbP8tf5SwmAToVMQhnR0zQi5ZeiuXPv4wnyR7UYI7BzNMQTDMtwE1u/oXw+xnDm8ns9gQ3qU8ykUYSOK9C6GSnBz1OfVhfy44kCL6adX45Vr0Q0BO8t6dmymOPHXYHLAtUkwIDAQAB",
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/bridgeMain.ts-loader-C5iGduN1.js"
+      ],
+      "matches": [
+        "https://www.facebook.com/marketplace/create/*",
+        "https://www.facebook.com/marketplace/you/selling*",
+        "https://www.facebook.com/marketplace/item/*",
+        "https://www.facebook.com/marketplace/inbox/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://example-project-ref.supabase.co/*",
+    "https://www.facebook.com/marketplace/*",
+    "https://www.facebook.com/login*",
+    "https://www.facebook.com/checkpoint/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://www.facebook.com/*",
+        "https://www.facebook.com/*",
+        "https://www.facebook.com/*"
+      ],
+      "resources": [
+        "assets/messages-ymwmXTgC.js",
+        "assets/bridgeMain.ts-CQ7Z4ptS.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

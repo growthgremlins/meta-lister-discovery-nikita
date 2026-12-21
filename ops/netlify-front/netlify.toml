@@ -1,0 +1,18 @@
+# Temporary public address for the pilot dashboard (owner, 2026-12-02: "put it on netlify domain for now").
+# Netlify forwards /admin to the cloud's existing public listener (Tailscale Funnel on cloudhost). Nothing else is
+# forwarded: the worker API, the admin JSON API and the health check stay private, as before.
+# Not forwarded on purpose: /remote-sign-in/ (its links and its live picture are bound to the Funnel address).
+[build]
+  publish = "site"
+
+[[redirects]]
+  from = "/admin"
+  to = "https://cloudhost.example-tailnet.ts.net:10000/admin"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin/*"
+  to = "https://cloudhost.example-tailnet.ts.net:10000/admin/:splat"
+  status = 200
+  force = true

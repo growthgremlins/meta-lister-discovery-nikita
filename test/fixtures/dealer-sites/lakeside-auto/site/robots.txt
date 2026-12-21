@@ -1,0 +1,5 @@
+# Lakeside Auto Sales (fictional) crawl policy
+User-agent: *
+Disallow: /admin/
+
+Sitemap: {{origin}}/sitemap.xml

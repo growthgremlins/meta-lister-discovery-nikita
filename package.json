@@ -1,0 +1,45 @@
+{
+  "name": "meta-lister-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Meta Lister Platform by Dreidas: cloud control plane, dealership VM worker and owned test marketplace (M0 lean slice).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "discovery": "node --import tsx scripts/discovery/discovery.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:unit": "vitest run --exclude \"test/e2e.*\"",
+    "test:e2e": "vitest run test/e2e",
+    "test:pg": "node -e \"if(!process.env.TEST_DATABASE_URL){console.error('test:pg needs TEST_DATABASE_URL: the admin URL of a throwaway Postgres on this machine (see docs/ops/CI.md)');process.exit(1)}\" && vitest run test/cloud.",
+    "test:ci": "npm run typecheck && npm run test:unit && npm run test:e2e && npm run build",
+    "cloud": "node --disable-warning=ExperimentalWarning --import tsx src/cloud/main.ts",
+    "worker": "node --disable-warning=ExperimentalWarning --import tsx src/worker/main.ts",
+    "testmarket": "node --import tsx src/testmarket/main.ts",
+    "test:ops": "vitest run test/build.smoke test/ops.",
+    "start:cloud": "node --disable-warning=ExperimentalWarning --enable-source-maps dist/cloud/main.js",
+    "start:worker": "node --disable-warning=ExperimentalWarning --enable-source-maps dist/worker/main.js",
+    "start:testmarket": "node --enable-source-maps dist/testmarket/main.js",
+    "bench:memory": "node scripts/measure-browser-memory.mjs",
+    "release": "node --import tsx ops/release/cli.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.11",
+    "jpeg-js": "0.4.4",
+    "pg": "8.23.1",
+    "playwright": "1.64.1",
+    "ws": "8.22.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/pg": "8.23.1",
+    "@types/ws": "8.18.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

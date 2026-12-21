@@ -1,0 +1,773 @@
+{
+  "site": "Summit Cars (fictional, synthetic content written for these tests)",
+  "note": "Hand-written. What the website_json adapter returns for site/ with the config in test/inventory.extract-json.test.ts, offset pagination of 5. \"page\" is the endpoint page a record was read from and the evidence url of every field; locators are the dot path within that page. The fourth record of page two has no identity and is a RECORD_INVALID error. {{origin}} is the fixture server's http://host:port.",
+  "complete": true,
+  "pagesFetched": 2,
+  "errors": [
+    {
+      "code": "RECORD_INVALID",
+      "url": "{{origin}}/api/inventory?offset=5&limit=5"
+    }
+  ],
+  "vehicles": [
+    {
+      "page": "/api/inventory?offset=0&limit=5",
+      "edgeCase": "baseline; photos listed out of order, sorted by their order key; price a JSON number of dollars",
+      "sourceKey": "JF2GTAECXK8S20010",
+      "fields": {
+        "vin": {
+          "value": "JF2GTAECXK8S20010",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].vin"
+        },
+        "stockNumber": {
+          "value": "SC2001",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].stockNo"
+        },
+        "year": {
+          "value": 2019,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].year"
+        },
+        "make": {
+          "value": "Subaru",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].make"
+        },
+        "model": {
+          "value": "Crosstrek",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].model"
+        },
+        "trim": {
+          "value": "Premium",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].condition"
+        },
+        "mileage": {
+          "value": 33120,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].odometer"
+        },
+        "priceCents": {
+          "value": 2499500,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].pricing.price"
+        },
+        "features": {
+          "value": [
+            "EyeSight Driver Assist",
+            "Roof Rails",
+            "Heated Seats"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[0].features"
+        },
+        "description": {
+          "value": "Mountain-ready and serviced here since new.",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].description"
+        },
+        "exteriorColor": {
+          "value": "Crystal White Pearl",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Gray Cloth",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/sc2001-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/media/sc2001-2.jpg",
+              "position": 1
+            },
+            {
+              "url": "{{origin}}/media/sc2001-3.jpg",
+              "position": 2
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[0].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2019-subaru-crosstrek-sc2001",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].link"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=0&limit=5",
+      "edgeCase": "lower-case VIN, year/mileage/price as strings, features as one delimited string, entity in the description",
+      "sourceKey": "5YJ3E1EA9LF8S2002",
+      "fields": {
+        "vin": {
+          "value": "5YJ3E1EA9LF8S2002",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].vin"
+        },
+        "stockNumber": {
+          "value": "SC2002",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].stockNo"
+        },
+        "year": {
+          "value": 2020,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].year"
+        },
+        "make": {
+          "value": "Tesla",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].make"
+        },
+        "model": {
+          "value": "Model 3",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].model"
+        },
+        "trim": {
+          "value": "Standard Range Plus",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].condition"
+        },
+        "mileage": {
+          "value": 41200,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].odometer"
+        },
+        "priceCents": {
+          "value": 3190000,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].pricing.price"
+        },
+        "features": {
+          "value": [
+            "Autopilot",
+            "Glass Roof",
+            "Premium Audio"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[1].features"
+        },
+        "description": {
+          "value": "Battery health report on file & free charging adapter.",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].description"
+        },
+        "exteriorColor": {
+          "value": "Pearl White",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Black Vegan Leather",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/sc2002-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[1].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2020-tesla-model-3-sc2002",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].link"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=0&limit=5",
+      "edgeCase": "odometer in kilometres (inferred); price 0 is a placeholder; a placeholder photo dropped",
+      "sourceKey": "1FMCU9GD9JUS20030",
+      "fields": {
+        "vin": {
+          "value": "1FMCU9GD9JUS20030",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].vin"
+        },
+        "stockNumber": {
+          "value": "SC2003",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].stockNo"
+        },
+        "year": {
+          "value": 2018,
+          "provenance": "observed",
+          "locator": "data.vehicles[2].year"
+        },
+        "make": {
+          "value": "Ford",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].make"
+        },
+        "model": {
+          "value": "Escape",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].model"
+        },
+        "trim": {
+          "value": "SEL",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].condition"
+        },
+        "mileage": {
+          "locator": "data.vehicles[2].odometer",
+          "value": 32311,
+          "provenance": "inferred",
+          "rule": "kilometres converted to miles (x 0.621371)"
+        },
+        "priceCents": {
+          "locator": "data.vehicles[2].pricing.price",
+          "value": null,
+          "provenance": "missing",
+          "rule": "ZERO_PRICE: a price of 0 is a placeholder, not a price"
+        },
+        "features": {
+          "value": [
+            "Sync 3"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[2].features"
+        },
+        "description": {
+          "value": "Odometer in kilometres; priced on request.",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].description"
+        },
+        "exteriorColor": {
+          "value": "Ruby Red",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Charcoal Black",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/sc2003-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[2].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2018-ford-escape-sc2003",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].link"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=0&limit=5",
+      "edgeCase": "sold; priced in Canadian dollars, so no price is read",
+      "sourceKey": "WBA8E1C50GK8S2004",
+      "fields": {
+        "vin": {
+          "value": "WBA8E1C50GK8S2004",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].vin"
+        },
+        "stockNumber": {
+          "value": "SC2004",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].stockNo"
+        },
+        "year": {
+          "value": 2016,
+          "provenance": "observed",
+          "locator": "data.vehicles[3].year"
+        },
+        "make": {
+          "value": "BMW",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].make"
+        },
+        "model": {
+          "value": "3 Series",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].model"
+        },
+        "trim": {
+          "value": "328i",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].condition"
+        },
+        "mileage": {
+          "value": 61010,
+          "provenance": "observed",
+          "locator": "data.vehicles[3].odometer"
+        },
+        "priceCents": {
+          "locator": "data.vehicles[3].pricing.price",
+          "value": null,
+          "provenance": "missing",
+          "rule": "UNSUPPORTED_CURRENCY: CAD, only US dollars are read"
+        },
+        "features": {
+          "value": [
+            "Navigation"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[3].features"
+        },
+        "description": {
+          "value": "Sold to a happy customer.",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].description"
+        },
+        "exteriorColor": {
+          "value": "Alpine White",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Black Dakota",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/sc2004-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[3].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2016-bmw-328i-sc2004",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].link"
+        },
+        "availability": {
+          "value": "SOLD",
+          "provenance": "observed",
+          "locator": "data.vehicles[3].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=0&limit=5",
+      "edgeCase": "VIN with a wrong check digit: kept as evidence, keyed by stock number; sale pending",
+      "sourceKey": "stock:SC2005",
+      "fields": {
+        "vin": {
+          "locator": "data.vehicles[4].vin",
+          "value": null,
+          "provenance": "missing",
+          "rule": "INVALID_VIN: check digit is 1, expected 9"
+        },
+        "stockNumber": {
+          "value": "SC2005",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].stockNo"
+        },
+        "year": {
+          "value": 2021,
+          "provenance": "observed",
+          "locator": "data.vehicles[4].year"
+        },
+        "make": {
+          "value": "Toyota",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].make"
+        },
+        "model": {
+          "value": "RAV4",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].model"
+        },
+        "trim": {
+          "value": "XLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].condition"
+        },
+        "mileage": {
+          "value": 22950,
+          "provenance": "observed",
+          "locator": "data.vehicles[4].odometer"
+        },
+        "priceCents": {
+          "value": 2987500,
+          "provenance": "observed",
+          "locator": "data.vehicles[4].pricing.price"
+        },
+        "features": {
+          "value": [
+            "Toyota Safety Sense 2.0"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[4].features"
+        },
+        "description": {
+          "value": "Deposit taken.",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].description"
+        },
+        "exteriorColor": {
+          "value": "Lunar Rock",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Black Fabric",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/sc2005-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[4].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2021-toyota-rav4-sc2005",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].link"
+        },
+        "availability": {
+          "value": "PENDING_SALE",
+          "provenance": "observed",
+          "locator": "data.vehicles[4].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=5&limit=5",
+      "edgeCase": "no VIN and no stock number: keyed by its own page; certified; no currency given (dollars)",
+      "sourceKey": "url:/vehicles/2020-chevrolet-malibu-lt",
+      "fields": {
+        "vin": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[0].vin"
+        },
+        "stockNumber": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[0].stockNo"
+        },
+        "year": {
+          "value": 2020,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].year"
+        },
+        "make": {
+          "value": "Chevrolet",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].make"
+        },
+        "model": {
+          "value": "Malibu",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].model"
+        },
+        "trim": {
+          "value": "LT",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].trim"
+        },
+        "condition": {
+          "value": "CERTIFIED",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].condition"
+        },
+        "mileage": {
+          "value": 30400,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].odometer"
+        },
+        "priceCents": {
+          "value": 1925000,
+          "provenance": "observed",
+          "locator": "data.vehicles[0].pricing.price"
+        },
+        "features": {
+          "value": [
+            "Wireless Charging"
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[0].features"
+        },
+        "description": {
+          "value": "Certified with a 6-year powertrain warranty.",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].description"
+        },
+        "exteriorColor": {
+          "value": "Mosaic Black",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Jet Black",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].colors.interior"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/media/malibu-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/media/malibu-2.jpg",
+              "position": 1
+            }
+          ],
+          "provenance": "observed",
+          "locator": "data.vehicles[0].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2020-chevrolet-malibu-lt",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].link"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[0].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=5&limit=5",
+      "edgeCase": "new; its link points off the dealer host, so it has no source page; no photos; empty features list",
+      "sourceKey": "3VWC57BU0KM2S2008",
+      "fields": {
+        "vin": {
+          "value": "3VWC57BU0KM2S2008",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].vin"
+        },
+        "stockNumber": {
+          "value": "SC2007",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].stockNo"
+        },
+        "year": {
+          "value": 2019,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].year"
+        },
+        "make": {
+          "value": "Volkswagen",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].make"
+        },
+        "model": {
+          "value": "Jetta",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].model"
+        },
+        "trim": {
+          "value": "S",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].trim"
+        },
+        "condition": {
+          "value": "NEW",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].condition"
+        },
+        "mileage": {
+          "value": 9,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].odometer"
+        },
+        "priceCents": {
+          "value": 2140000,
+          "provenance": "observed",
+          "locator": "data.vehicles[1].pricing.price"
+        },
+        "features": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[1].features"
+        },
+        "description": {
+          "value": "Last year's model, never titled.",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].description"
+        },
+        "exteriorColor": {
+          "value": "Pure White",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].colors.exterior"
+        },
+        "interiorColor": {
+          "value": "Titan Black",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].colors.interior"
+        },
+        "photos": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[1].media.photos[].src"
+        },
+        "sourceUrl": {
+          "locator": "data.vehicles[1].link",
+          "value": null,
+          "provenance": "missing",
+          "rule": "not on the source's host"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[1].status"
+        }
+      }
+    },
+    {
+      "page": "/api/inventory?offset=5&limit=5",
+      "edgeCase": "lower-case currency; null interior colour, features and description; an empty photo list",
+      "sourceKey": "19XFC2F60HE0S2009",
+      "fields": {
+        "vin": {
+          "value": "19XFC2F60HE0S2009",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].vin"
+        },
+        "stockNumber": {
+          "value": "SC2008",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].stockNo"
+        },
+        "year": {
+          "value": 2017,
+          "provenance": "observed",
+          "locator": "data.vehicles[2].year"
+        },
+        "make": {
+          "value": "Honda",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].make"
+        },
+        "model": {
+          "value": "Civic",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].model"
+        },
+        "trim": {
+          "value": "LX",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].trim"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].condition"
+        },
+        "mileage": {
+          "value": 74300,
+          "provenance": "observed",
+          "locator": "data.vehicles[2].odometer"
+        },
+        "priceCents": {
+          "value": 1390000,
+          "provenance": "observed",
+          "locator": "data.vehicles[2].pricing.price"
+        },
+        "features": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[2].features"
+        },
+        "description": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[2].description"
+        },
+        "exteriorColor": {
+          "value": "Lunar Silver",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].colors.exterior"
+        },
+        "interiorColor": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[2].colors.interior"
+        },
+        "photos": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "data.vehicles[2].media.photos[].src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/vehicles/2017-honda-civic-sc2008",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].link"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "data.vehicles[2].status"
+        }
+      }
+    }
+  ]
+}

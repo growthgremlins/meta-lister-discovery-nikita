@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": ["status", "summary", "commits", "tests", "buildLogEntry", "followUps"],
+  "properties": {
+    "status": { "type": "string", "enum": ["done", "blocked"] },
+    "blockedKind": { "type": "string", "enum": ["owner", "engineering", "environment"] },
+    "blockedReason": { "type": "string" },
+    "summary": { "type": "string" },
+    "commits": { "type": "array", "items": { "type": "string" } },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "exitCode", "summary"],
+        "properties": {
+          "command": { "type": "string" },
+          "exitCode": { "type": "integer" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "buildLogEntry": { "type": "string" },
+    "followUps": { "type": "array", "items": { "type": "string" } }
+  }
+}

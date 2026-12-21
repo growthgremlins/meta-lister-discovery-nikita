@@ -1,0 +1,132 @@
+{
+  "account": "morgan.demo",
+  "job_id": "job_0mxqph1b83125f41033244195",
+  "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+  "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+  "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+  "account_id": "acc_0mxqp2xthc6ff675f33425697",
+  "operation_id": "op_0mxqph1b81c09b6db95b9f3db",
+  "kind": "CREATE_LISTING",
+  "target_key": "listing:lst_0mxqph1b5a4edd76077e33677",
+  "has_side_effect": true,
+  "schema_version": 1,
+  "payload": {
+    "account": {
+      "platform": "testmarket",
+      "account_id": "acc_0mxqp2xthc6ff675f33425697",
+      "expected_handle": "morgan.demo",
+      "platform_base_url": "http://127.0.0.1:40791"
+    },
+    "listing": {
+      "vin": "1M8GDM9AXKP763177",
+      "make": "Staging",
+      "trim": "Drill",
+      "year": 2019,
+      "model": "Recovery",
+      "title": "2019 Staging Recovery Drill",
+      "photos": [
+        {
+          "sha256": "0ffe729f51efc1190ffe0e1d1800a70c7e20261f3d3451b58455d96309d0ccf8",
+          "photo_id": "pho_0mxqph1ayb087ec8e60ca4894",
+          "content_type": "image/png"
+        }
+      ],
+      "mileage": 42000,
+      "price_usd": 19999,
+      "listing_id": "lst_0mxqph1b5a4edd76077e33677",
+      "vehicle_id": "veh_0mxqph1ax865fd8dc77a8776e",
+      "description": "STAGING recovery drill vehicle (testmarket only).\n\nMileage: 42,000\nVIN: 1M8GDM9AXKP763177\nStock #: RCV-63177",
+      "stock_number": "RCV-63177",
+      "vehicle_version": 1
+    }
+  },
+  "payload_hash": "743f5f99aa4b2e82a09ec54d041f9b92ba29a2866569db00388feddf22775d75",
+  "state": "VERIFIED",
+  "attempt_no": 1,
+  "not_sent_retries": 0,
+  "lease_expires_at": null,
+  "priority": 0,
+  "result": {
+    "observed": {
+      "vin": "1M8GDM9AXKP763177",
+      "make": "Staging",
+      "trim": "Drill",
+      "year": 2019,
+      "model": "Recovery",
+      "title": "2019 Staging Recovery Drill",
+      "mileage": 42000,
+      "price_usd": 19999,
+      "description": "STAGING recovery drill vehicle (testmarket only).\n\nMileage: 42,000\nVIN: 1M8GDM9AXKP763177\nStock #: RCV-63177",
+      "stock_number": "RCV-63177",
+      "photo_sha256s": [
+        "0ffe729f51efc1190ffe0e1d1800a70c7e20261f3d3451b58455d96309d0ccf8"
+      ]
+    },
+    "external_url": "http://127.0.0.1:40791/listings/tml_0mxqph1jp1d4a948504902842",
+    "reconciled_by": "job_0mxqph2khe7812ae596be54f8",
+    "observed_status": "ACTIVE",
+    "observed_version": 1,
+    "external_listing_id": "tml_0mxqph1jp1d4a948504902842"
+  },
+  "failure_reason": null,
+  "last_completed_attempt": 1,
+  "last_completed_outcome": "UNKNOWN",
+  "created_at": "2026-12-16T22:32:13.023Z",
+  "updated_at": "2026-12-16T22:32:15.053Z",
+  "finished_at": "2026-12-16T22:32:15.053Z",
+  "events": [
+    {
+      "attempt_no": 1,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:13.113Z"
+    },
+    {
+      "attempt_no": 1,
+      "seq": 2,
+      "event_type": "MAYBE_SENT",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:13.176Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:13.076Z"
+    },
+    {
+      "action": "JOB_BEGIN_SEND",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:13.171Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "UNKNOWN",
+        "reason": "WORKER_RESTART_AFTER_POSSIBLE_SEND",
+        "outcome": "UNKNOWN",
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:14.127Z"
+    },
+    {
+      "action": "RECONCILED_PRESENT",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {},
+      "at": "2026-12-16T22:32:15.053Z"
+    }
+  ]
+}

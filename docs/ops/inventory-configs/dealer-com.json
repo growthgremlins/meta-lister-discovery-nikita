@@ -1,0 +1,28 @@
+{
+  "maxPages": 100,
+  "minDelayMs": 2000,
+  "endpoint": { "url": "/all-inventory/index.htm?start={offset}" },
+  "embedded": { "after": "DDC.WS.state['ws-inv-data']['inventory-data-bus" },
+  "pagination": { "type": "offset", "limit": 24, "start": 0, "maxPages": 100 },
+  "itemsPath": "WIS.inventory",
+  "totalPath": "WIS.pageInfo.totalCount",
+  "fields": {
+    "vin": "vin",
+    "stockNumber": "stockNumber",
+    "year": "year",
+    "make": "make",
+    "model": "model",
+    "trim": "trim",
+    "condition": ["condition", "type"],
+    "mileage": ["trackingAttributes[name=odometer].value", "attributes[name=odometer].value"],
+    "priceCents": ["pricing.dprice[typeClass=internetPrice].value", "trackingPricing.internetPrice"],
+    "exteriorColor": ["trackingAttributes[name=exteriorColor].value", "attributes[name=exteriorColor].value"],
+    "interiorColor": ["trackingAttributes[name=interiorColor].value", "attributes[name=interiorColor].value"],
+    "description": "attributes[name=comments].value",
+    "features": "packages",
+    "availability": "status"
+  },
+  "availabilityValues": { "in_transit_at_factory": "IN_TRANSIT" },
+  "photos": { "path": "images", "urlPath": "uri" },
+  "sourceUrlPath": "link"
+}

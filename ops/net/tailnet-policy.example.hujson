@@ -1,0 +1,57 @@
+// Example tailnet policy for Dreidas boxes (task net-1, docs/ops/G10_OFFSITE.md, "Tailnet policy").
+// EXAMPLE ONLY. No script applies it. Only the owner pastes it, in the admin console (Access controls), after
+// replacing OWNER@example.com with the owner's own login. If the tailnet policy already has rules for the owner's own
+// devices, merge these sections into it instead of replacing it.
+// Syntax: https://tailscale.com/kb/1337/policy-syntax (HuJSON: comments and trailing commas are allowed).
+//
+// What it allows, and nothing else (Tailscale denies by default, kb/1337):
+//   - every Dreidas box (worker VM and G10 host, tag:dreidas-box) reaches only the cloud on cloudhost
+//     (tag:dreidas-cloud) on the tailnet-only Serve port 9444. Not 8443, not 22, not 443, not another box;
+//   - the owner's devices may open ssh (OpenSSH, port 22) on the boxes;
+//   - the owner's devices keep ssh and the tailnet cloud address on cloudhost, for administration;
+//   - Funnel (the public remote sign-in page) only on cloudhost.
+// No exit node and no subnet routes (owner decision D39): there are no autoApprovers, and no rule names
+// autogroup:internet, so no device may use another as an exit node.
+// Key expiry: tagged devices have key expiry disabled by default (https://tailscale.com/kb/1068/tags).
+// Revoking a box: remove the device in the admin console (Machines page), and revoke the box in the cloud
+// ("Revoke box" on /admin/devices, or `admin revoke-device --device <device_id>`). Revoking the auth key alone does not remove a device that already joined
+// (https://tailscale.com/kb/1085/auth-keys).
+{
+  "groups": {
+    "group:dreidas-owner": ["OWNER@example.com"],
+  },
+
+  "tagOwners": {
+    "tag:dreidas-box": ["group:dreidas-owner"],
+    "tag:dreidas-cloud": ["group:dreidas-owner"],
+  },
+
+  "acls": [
+    // Boxes: the cloud's tailnet Serve port, nothing else.
+    {"action": "accept", "src": ["tag:dreidas-box"], "dst": ["tag:dreidas-cloud:9444"]},
+    // The owner's devices: ssh to the boxes.
+    {"action": "accept", "src": ["group:dreidas-owner"], "dst": ["tag:dreidas-box:22"]},
+    // The owner's devices: ssh and the tailnet cloud address on cloudhost (administration).
+    {"action": "accept", "src": ["group:dreidas-owner"], "dst": ["tag:dreidas-cloud:22,9444"]},
+  ],
+
+  // Funnel needs this node attribute (https://tailscale.com/kb/1223/funnel). cloudhost carries tag:dreidas-cloud, so
+  // the attribute names that tag (whether autogroup:member also covers a tagged device: UNVERIFIED).
+  "nodeAttrs": [
+    {"target": ["tag:dreidas-cloud"], "attr": ["funnel"]},
+  ],
+
+  // "Tests let you make sure you don't accidentally revoke important permissions or expose a critical system" (kb/1337).
+  "tests": [
+    {
+      "src": "tag:dreidas-box",
+      "accept": ["tag:dreidas-cloud:9444"],
+      "deny": ["tag:dreidas-cloud:8443", "tag:dreidas-cloud:443", "tag:dreidas-cloud:22", "tag:dreidas-box:22", "tag:dreidas-box:9444"],
+    },
+    {
+      "src": "OWNER@example.com",
+      "accept": ["tag:dreidas-box:22", "tag:dreidas-cloud:22", "tag:dreidas-cloud:9444"],
+      "deny": ["tag:dreidas-box:8443", "tag:dreidas-cloud:8443"],
+    },
+  ],
+}

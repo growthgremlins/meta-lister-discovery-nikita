@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stub sleep (#518 tests): no waiting.
+exit 0

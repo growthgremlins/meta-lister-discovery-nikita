@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Granite Peak Autos - showroom</title>
+</head>
+<body>
+  <canvas id="showroom" width="1280" height="720"></canvas>
+  <script>
+    (function () {
+      var ctx = document.getElementById('showroom').getContext('2d');
+      var stock = window.__SHOWROOM_STATE__ || [];
+      ctx.font = '24px sans-serif';
+      ctx.fillText('Loading showroom...', 40, 60);
+      stock.forEach(function (car, i) { ctx.fillText(car.title, 40, 120 + i * 40); });
+    })();
+  </script>
+  <script src="/static/showroom.bundle.js"></script>
+</body>
+</html>

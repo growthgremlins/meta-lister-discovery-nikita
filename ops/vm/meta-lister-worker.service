@@ -1,0 +1,66 @@
+[Unit]
+Description=Dreidas dealership worker (outbound only; one persistent browser per salesperson account)
+# The socket through which root provisions a new profile's lock anchor at enrollment (docs/ops/PROFILE_LOCKS.md).
+Wants=network-online.target meta-lister-profile-anchor.socket
+After=network-online.target meta-lister-profile-anchor.socket
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=meta-lister-worker
+Group=meta-lister-worker
+WorkingDirectory=/var/lib/meta-lister-worker
+Environment=META_LISTER_DATA_DIR=/var/lib/meta-lister-worker
+Environment=META_LISTER_HEADLESS=true
+Environment=META_LISTER_MAX_CONCURRENT=2
+Environment=META_LISTER_POLL_MS=1000
+Environment=META_LISTER_HEARTBEAT_MS=10000
+Environment=META_LISTER_LEASE_MARGIN_MS=5000
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/meta-lister-platform/ms-playwright
+# Profile locks (Cycle 1): root-owned, outside ReadWritePaths. Without it the worker refuses to start (exit 2).
+Environment=DREIDAS_LOCK_ROOT=/var/lib/meta-lister-profile-locks
+Environment=META_LISTER_PROFILE_ANCHOR_SOCKET=/run/meta-lister-profile-anchor.sock
+Environment=META_LISTER_FACEBOOK_VIA=off
+Environment=META_LISTER_STORE_BG_SCENE=off
+# D70: the inbox is read and answered through the header's Messenger pop-up, never through the Marketplace inbox
+# page (src/worker/adapters/facebook_inbox_read.ts, INBOX_VIA). Set page to go back to the page.
+Environment=META_LISTER_INBOX_VIA=popup
+# D69 inbox watch (src/worker/main.ts): on unless off. ROWS=enabled also treats new rows on the page as a new message.
+# The values below equal the code's defaults; a box changes them with a drop-in.
+Environment=META_LISTER_INBOX_WATCH=on
+Environment=META_LISTER_INBOX_WATCH_ROWS=disabled
+# Issue #340: INBOX_WATCH=observe looks and logs only (never asks the cloud for a read). INBOX_TAB = off | all | account
+# ids: those accounts read and answer the inbox in their own tab, listing work in another. INBOX_PARK (only with
+# INBOX_TAB): marketplace keeps the Marketplace inbox page open in that tab, loaded once (owner 2026-12-05); off loads
+# nothing there. off and marketplace below are the code's defaults.
+Environment=META_LISTER_INBOX_TAB=off
+Environment=META_LISTER_INBOX_PARK=marketplace
+# The one-time Messenger pop-up probe (src/worker/popup-probe.ts): once, for the account named below; off by default.
+Environment=META_LISTER_POPUP_PROBE=off
+Environment=META_LISTER_POPUP_PROBE_ACCOUNT=
+# D44 watch-only live view (docs/ops/LIVE_VIEW.md); set off to turn it off on a device.
+Environment=META_LISTER_LIVE_VIEW=on
+# D60: the operator's AI fallback (docs/ops/OPERATOR_ASSIST.md). Off here; a box turns it on with a drop-in
+# (60-operator-assist.conf: Environment=META_LISTER_OPERATOR_ASSIST=enabled). The key is on the cloud, never here.
+Environment=META_LISTER_OPERATOR_ASSIST=off
+Environment=META_LISTER_PILOT_FACEBOOK_ACCOUNT=
+# pil-4b: or the pilot list (1 to 3 ids, comma separated). Set one of the two, never both: the worker refuses to start.
+Environment=META_LISTER_PILOT_FACEBOOK_ACCOUNTS=
+# D47: or from-cloud (no box list; the cloud's per-account switch decides). Never together with either pilot setting.
+# The drop-in that sets it: ops/vm/meta-lister-worker.service.d/20-pilot-facebook.conf.from-cloud.
+Environment=META_LISTER_FACEBOOK_ACCOUNTS=
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning --enable-source-maps /opt/meta-lister-platform/current/dist/worker/main.js run
+Restart=always
+RestartSec=10
+RestartPreventExitStatus=2
+KillMode=mixed
+TimeoutStopSec=60
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/meta-lister-worker
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=Meta Lister: requests from the worker to provision a new profile's lock anchor (root side)
+
+[Socket]
+# Only root and the worker's group can connect; systemd passes each connection's peer uid to the service (%i).
+ListenStream=/run/meta-lister-profile-anchor.sock
+SocketUser=root
+SocketGroup=meta-lister-worker
+SocketMode=0660
+Accept=yes
+# The worker asks one at a time; more simultaneous connections than this are closed unanswered (fail closed).
+MaxConnections=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.reply-booking-review.test.ts > migration 0055: the review booking switch and the proposal columns > is applied; accounts.review_booking is false by default 11ms
+ ✓ test/cloud.reply-booking-review.test.ts > migration 0055: the review booking switch and the proposal columns > the constraints exist with the new states 3ms
+ ✓ test/cloud.reply-booking-review.test.ts > migration 0055: the review booking switch and the proposal columns > reply_drafts takes the booking states only with a proposal and an approval, and BOOKED only with a verified appointment 325ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > switch off: exactly as on main, no calendar read and a draft that books is refused BOOKING_NOT_IN_REVIEW 194ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > switch on: the draft offers real free times read from the calendar (a read, no write), as a plain reply 219ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > the buyer agrees with a phone in the thread: a proposal with the slot and the agreement; nothing written to GHL, no contact, no hold 258ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > agreed without a phone: an ordinary reply that says the time and asks for name and cell; the number sent next makes the proposal 300ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > no phone known: a reply written as booked is no proposal (refused as a booking claim); nothing is written 236ms
+ ✓ test/cloud.reply-booking-review.test.ts > drafting in REVIEW with the switch (#482: D-a, design call 1) > a proposal whose text does not name the weekday, the date and the time is not shown as one 227ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > books once as the operator, reads the event again, then sends once through the gate; the salesperson gets a text 421ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > a double click books once and sends once 478ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 1: an edited text that names another time, or not the whole slot, is refused before any write 225ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 2: a buyer message newer than the agreement makes the proposal STALE, with no write 216ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 2: a slot no longer free is BOOKING_FAILED (slot taken) with no write and no reply 228ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > GHL answers 500 to the create: BOOKING_FAILED, no reply; a second press books nothing new and still sends nothing 352ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > the create gets no answer (UNKNOWN): BOOKING_FAILED, no reply; a second press books nothing new and still sends nothing 338ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 3: an event the independent read does not match (cancelled after the booking) sends nothing 344ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 4: booked but the process stopped before the send: the draft stays BOOKED; the next press sends without booking again 353ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 4: booked, then the send ends UNKNOWN: the appointment stays, a second press books nothing, the reply recovers by reconcile 365ms
+ ✓ test/cloud.reply-booking-review.test.ts > Book and send (#482 step 4 and requirements 1-5) > requirement 6: training keeps the AI proposal and text, the person final text, the change and the outcome 393ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > a proposal not booked for good (slot taken) becomes STALE at ingest; the hand-written Send is refused and nothing is written 295ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > a proposal unresolved (the create got no answer) is not made STALE by a newer message: an appointment may stand under its id 413ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > a proposal still booking (stopped after the create) is not made STALE by a newer message: an appointment may stand under its id 428ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > a proposal booked (stopped before the send) is not made STALE by a newer message: an appointment may stand under its id 425ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > the hand-written Send of a not-booked proposal is refused STALE when a newer message is stored; nothing is sent 256ms
+ ✓ test/cloud.reply-booking-review.test.ts > a newer buyer message after Book and send (#482: STALE, but never over a booking that may stand) > the buyer's CRM contact is not there yet: the draft stays BOOKING, a newer message does not make it STALE, and the next press books once and sends once 830ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > has a title in dealership words 0ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > a visit not booked for good is a warning for 24 h; a waiting proposal is nothing; another dealership group never sees it 428ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > booked, the reply not sent: nothing for 10 minutes, then critical 438ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > still booking: nothing for 10 minutes, then critical 414ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > a booking still being checked: nothing for 10 minutes, then critical 398ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > a critical one is alerted with its own sentence, not the generic one 4ms
+ ✓ test/cloud.reply-booking-review.test.ts > health: Book and send needs a look (#482 design 7) > booked over 10 minutes ago, then sent by the next press: nothing left to report 431ms
+ ✓ test/cloud.reply-booking-review.test.ts > audit words (#482, D53: no codes on screen) > every audit action Book and send and its switch write has plain words 743ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > another tenant is a 404, an operator a 403; nothing is written 313ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > only a lead tied to one of our listings (#441): an unlinked lead is refused before any write 218ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > the switch turned off refuses Book and send; it is audited and admin-only 248ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > leaving REVIEW for AUTO marks a waiting proposal STALE; Book and send is refused and nothing is written 217ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > leaving REVIEW for OFF marks a waiting proposal STALE; Book and send is refused and nothing is written 221ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > leaving REVIEW for AUTO marks a proposal not booked for good (slot taken) STALE; nothing is written or sent 241ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > leaving REVIEW for OFF marks a proposal not booked for good (slot taken) STALE; nothing is written or sent 255ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > turning the Book and send switch off marks a proposal not booked for good (slot taken) STALE; nothing is written or sent 248ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > a proposal unresolved (the create got no answer) is never made STALE by the switch turned off or by leaving REVIEW 366ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > a proposal still booking (stopped after the create) is never made STALE by the switch turned off or by leaving REVIEW 380ms
+ ✓ test/cloud.reply-booking-review.test.ts > who and where (#482 step 6, tenant isolation, #441) > a proposal booked (stopped before the send) is never made STALE by the switch turned off or by leaving REVIEW 378ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > shows the proposal as "Book <slot> for <name> and send this reply" with the editable reply, Book and send and Skip 394ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > Book and send books once and sends once; the reply shows the booked visit under Approved today 526ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > a refusal (another time in the reply) shows plain words and writes nothing 316ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > slot taken: Not booked with the reason; the existing Draft again, a hand-written Send and Skip are offered 387ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > slot taken, the buyer writes again while a person writes: the hand-written Send says so in plain words and sends nothing 369ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > slot taken, then Draft again: an ordinary draft again, no longer a proposal 401ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > the Accounts page switch (#482, owner decision D-c: per account, off by default, admins only) > a REVIEW account shows it off with the words; an admin switches it on and off (audited); anything else is a 400 343ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > the Accounts page switch (#482, owner decision D-c: per account, off by default, admins only) > an operator sees no switch and gets 403; another dealership group gets 404; nothing changes 431ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > the Accounts page switch (#482, owner decision D-c: per account, off by default, admins only) > is not shown for an account whose replies are AUTO 258ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > the Accounts page switch (#482, owner decision D-c: per account, off by default, admins only) > is not shown for an account whose replies are OFF 283ms
+ ✓ test/cloud.reply-booking-review.test.ts > Replies page: Book and send (#482) > an operator gets 403 and another tenant 404 on Book and send; nothing is written 485ms
+
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Start at  21:43:06
+   Duration  22.49s (transform 1.30s, setup 303ms, import 1.63s, tests 20.43s, environment 0ms)
+

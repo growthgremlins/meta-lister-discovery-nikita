@@ -1,0 +1,135 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > sends timezone and a bounded range, filters lead time and horizon locally, gives stable ids and at most 20 slots 204ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > ignores non-date keys; one bad slot or a wrong offset rejects the whole answer 147ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > hides slots held by our in-flight bookings, even while GHL still lists them 311ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > a dealership timezone other than the location timezone is TIMEZONE_MISMATCH, with no request 67ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > GHL unreachable is PROVIDER_UNAVAILABLE and no time is invented 60ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G14 availability > an invalid location mapping is LOCATION_MISMATCH: a calendar the location lacks, or a request naming another location 69ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G25 DST through availability > Chicago on 2026-11-01: both offsets, and a slot that crosses the change ends at start + 1 h with its own offset 66ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G25 DST through availability > Chicago on 2027-03-14: the missing hour gives no slot and a crossing slot ends in CDT 69ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G25 DST through availability > America/Indiana/Indianapolis on a second synthetic location 68ms
+ ✓ test/cloud.ghl-booking.test.ts > checkSlot > AVAILABLE for a listed slot; NOT_AVAILABLE with the nearest alternatives once it is gone 111ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G15 booking happy path > the result, the event description, the row and the audits carry the runtime target: SIMULATED on the fake; a runtime marked LIVE_GHL (the localhost fake still behind it) gives the LIVE GHL label, kept on replay 500ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G15 booking happy path > reconcile-first read, fresh free slots, one POST, BOOKED only after the V1 read; marker in title and description 264ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G15 booking happy path > an AI-approved booking works the same way and sends the address only when configured 228ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G15 booking happy path > a hidden or delayed read-back gives BOOKING_UNKNOWN, then BOOKED later, with exactly one event 322ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G16 apply then drop > UNKNOWN, never a second POST, reconciled by reads to BOOKED 280ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G17 a 500 before storing > stays UNKNOWN while reads find nothing; operator "does not exist" re-arms exactly one more POST 550ms
+ ✓ test/cloud.ghl-booking.test.ts > reconcile-first find is read back before BOOKED > the window match is read by id before BOOKED, and nothing is posted again 255ms
+ ✓ test/cloud.ghl-booking.test.ts > reconcile-first find is read back before BOOKED > a failed read-back keeps the booking UNKNOWN (BOOKING_UNKNOWN), never BOOKED and never re-sent; the sweep settles it 368ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 400 for a slot someone took: window read, fresh free slots, SLOT_TAKEN, no retry 292ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 400 while the slot is still free is REJECTED (PROVIDER_REJECTED) and the appointment FAILED 274ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 403: window read but no free-slots read, REJECTED with GHL_SCOPE_MISSING, appointment FAILED 276ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 404: window read but no free-slots read, REJECTED with GHL_CONFIG_DRIFT, appointment FAILED 265ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 422 for a slot someone took is SLOT_TAKEN as well: window read, fresh free slots, no retry 286ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 422 while the slot is still free is REJECTED (PROVIDER_REJECTED) and the appointment FAILED 276ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 400 whose E-21 read then fails is UNKNOWN, never REJECTED, and nothing is sent again 553ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 400 whose E-20 read then fails is UNKNOWN, never REJECTED, and nothing is sent again 600ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 422 whose E-20 read then fails is UNKNOWN, never REJECTED, and nothing is sent again 626ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 403 whose E-21 read then fails is UNKNOWN, never REJECTED, and nothing is sent again 641ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 404 whose E-21 read then fails is UNKNOWN, never REJECTED, and nothing is sent again 683ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 400 that GHL applied anyway, whose window read fails, is UNKNOWN and then BOOKED by a later read, with one POST 438ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > apply-then-500 is UNKNOWN at once: never SLOT_TAKEN, never a second POST 439ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > apply-then-409 is UNKNOWN at once: never SLOT_TAKEN, never a second POST 410ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G18 refusals > a 429 goes back to PREPARED and the booking goes through without a counted failure 399ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > a read-back of an event GHL calls invalid is not our booking: it never becomes BOOKED 570ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > our marked event read back with another end is DIVERGED: critical attention, a human decides, nothing is cancelled 339ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > our marked event read back with another contact is DIVERGED: critical attention, a human decides, nothing is cancelled 334ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > our marked event read back with another calendar is DIVERGED: critical attention, a human decides, nothing is cancelled 346ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > our marked event read back with another start,end is DIVERGED: critical attention, a human decides, nothing is cancelled 363ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > a DIVERGED booking has a way out: the lead is told a human decides, "absent" is refused, abandon frees the lead with no request, and the slot books again under a new marker 408ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > times given as epoch milliseconds are the same instants: BOOKED, with the times stored 306ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > a time it cannot parse is not a mismatch: the booking stays unproven until a read can parse it 737ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > in the window, an event without our marker that matches calendar, contact, start and end is ours by NATURAL_KEY 419ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > in the window, our marked event that GHL calls invalid is not ours: the booking stays UNKNOWN 479ms
+ ✓ test/cloud.ghl-booking.test.ts > rule M: which GHL event is our booking > in the window, our marked event at another time is not a match: never BOOKED, never sent again 618ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G19 slot holds and serialization > two leads booking one calendar at once are serialized: one slot goes to one lead, two slots to both 924ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G19 slot holds and serialization > the younger of two overlapping picks gets the slot-hold refusal at the claim and nothing is sent 497ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G19 slot holds and serialization > a slot held by another lead's UNKNOWN booking is never sent, even when GHL's free slots still list it (no op row) 461ms
+ ✓ test/cloud.ghl-booking.test.ts > idempotency and restarts > the same requestId returns the same result; another requestId for a booked lead is ALREADY_BOOKED 304ms
+ ✓ test/cloud.ghl-booking.test.ts > idempotency and restarts > a replay returns the stored result whatever the link is now (write mode OFF, paused, another zone, GHL off) and sends nothing 605ms
+ ✓ test/cloud.ghl-booking.test.ts > idempotency and restarts > another requestId while a booking is UNKNOWN is IN_PROGRESS and sends nothing 310ms
+ ✓ test/cloud.ghl-booking.test.ts > idempotency and restarts > a cloud restart mid-booking (a new Cloud instance on the same DB) never creates a second appointment 889ms
+ ✓ test/cloud.ghl-booking.test.ts > idempotency and restarts > two requests with the same requestId at once: the second is IN_PROGRESS (202), one appointment, and the status by requestId shows the first 319ms
+ ✓ test/cloud.ghl-booking.test.ts > platform wall, T-G28 and typed errors > a facebook_marketplace lead is refused before any request on every link, sandbox TESTMARKET included 120ms
+ ✓ test/cloud.ghl-booking.test.ts > platform wall, T-G28 and typed errors > T-G28: a testmarket lead against a production link is refused, with no row and no request 49ms
+ ✓ test/cloud.ghl-booking.test.ts > platform wall, T-G28 and typed errors > typed errors: write mode OFF is DISABLED, incomplete buyer info is NEEDS_CONTACT_INFO, an unlisted time is SLOT_NOT_AVAILABLE 304ms
+ ✓ test/cloud.ghl-booking.test.ts > platform wall, T-G28 and typed errors > slot time: one without Z or an offset, a date alone, epoch digits or an impossible date is refused before any request; the UTC form of a slot is the same slot 410ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a no-show then a rebook gives one CLOSED and one BOOKED row and two events in GHL 401ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a booked slot still in the future gives ALREADY_BOOKED and sends no create 370ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a failed read of the old event returns a typed retryable error and changes nothing 440ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > after the slot: CLOSED with the verified status; showed also moves the stage to APPOINTMENT_COMPLETED; CLOSED rows are not read again 650ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a no-show or a staff cancel after the slot: CLOSED with attention and no stage change; a past event GHL still lists is never CANCELLED 1291ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > cancelled or deleted in GHL before the slot: CANCELLED, changed_externally, with attention 771ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > an event staff moved to a later time is not closed at the old slot end: the sweep keeps it BOOKED with the new times and attention, and a rebook gives ALREADY_BOOKED with no create 425ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a rebook reads the old event first: one staff moved to a later time still stands, so ALREADY_BOOKED, the move is recorded and nothing is created 429ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > an event staff moved to an earlier time stays BOOKED to its booked slot (never closed before it) with the move recorded; after that slot a rebook closes it and books again 516ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a 404 for a booked event GHL still lists among its calendar events is not a delete: the sweep keeps it BOOKED and opens nothing 462ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a 404 for a booked event whose calendar GHL no longer lists is config drift, never a cancel; with the calendar back and the event gone, the next sweep cancels it and resolves the drift 478ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a rebook whose old event answers 404 on a calendar GHL no longer lists is refused as retryable with drift open, before any slot read or create 467ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a no-show on a replaced (DISABLED) link no longer blocks a rebook: the old row is CLOSED unverified with attention, never CANCELLED, nothing is read through the old link, and the new booking is made on the active link 542ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > a future booking on a replaced (DISABLED) link still answers ALREADY_BOOKED and sends nothing 544ms
+ ✓ test/cloud.ghl-booking.test.ts > rebook after the slot and the reconcile sweep > GHL status words are read in any case: a future event "Cancelled" in GHL is CANCELLED by the sweep; a past "NoShow" closes with attention 941ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > T-G20: cancels by status (PUT appointmentStatus cancelled) and verifies with a read 483ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > T-G20: an ambiguous cancel is resolved by a read, never sent again 675ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > a cancel whose event answers 404 on a calendar GHL no longer lists is config drift: nothing is sent, the cancel is not confirmed and the booking stays BOOKED 1092ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > a cancel whose read-back answers 404 on a calendar GHL no longer lists is not confirmed: BOOKING_UNKNOWN, drift open, still BOOKED 717ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > an event GHL already calls "Cancelled" (any case) is a done cancel: CANCELLED with no PUT 517ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > T-G35: dealership A with B's event id finds no row and sends nothing 589ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > T-G35, system actor: a cancel names its tenant; another tenant with B's dealership and event ids gives 404 and sends nothing, B's own tenant cancels 252ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > T-G35, one tenant: dealership A sees none of dealership B in availability, book, bookings, status or cancel 583ms
+ ✓ test/cloud.ghl-booking.test.ts > T-G20 and T-G35 cancel > after a cancel, the same lead can book the same slot again: a new key, one more POST, two events 610ms
+ ✓ test/cloud.ghl-booking.test.ts > getGhlStatus and the admin routes > getGhlStatus summarizes connection, configuration and operations, read-only 483ms
+ ✓ test/cloud.ghl-booking.test.ts > getGhlStatus and the admin routes > routes work for the dealership; another tenant gets 404 on availability, booking, bookings, status and cancel, and nothing changes 806ms
+ ✓ test/cloud.ghl-booking.test.ts > getGhlStatus and the admin routes > one tenant, two dealerships: A's routes give 404 or nothing for B's lead, request and event, and nothing is sent 651ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-8 live appointment shape > production timing: the create read-back makes at most 5 reads and its waits end well inside the settle window 0ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-8 live appointment shape > readingOf parses the live {appointment} wrapper with offset times, ignores the misspelled duplicate, and treats deleted true as gone 0ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-8 live appointment shape > the fake serves exactly the live E-23 {appointment, traceId} and E-21 {events, traceId} shapes, times with the location offset 510ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-8 live appointment shape > an acknowledged create whose read-back is unreadable makes at most 5 E-23 reads, then stays UNKNOWN; a later read makes it BOOKED, verified, with one event and no second E-22 751ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-9 harness: setup refusals explain themselves and survive a loaded PC > a GHL 503 on the token probe names the probe code, its outcome and the client outcome with the elapsed time 27ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-9 harness: setup refusals explain themselves and survive a loaded PC > a hang on the token probe still times out at the strict 300 ms, and the message says RESPONSE_TIMEOUT with the elapsed time 323ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-9 harness: setup refusals explain themselves and survive a loaded PC > a fake answer delayed past 300 ms by a stalled event loop (a loaded PC) does not fail setup 651ms
+stderr | test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > h.link absorbs a token probe the OS refused a socket for: the step runs again, the attempt is recorded, the link is ACTIVE
+[ghl-11 setup re-run] h.link(locFakeAlpha01) setCredential attempt 1 NOT_SENT ENOBUFS: the OS refused a socket, the fake never received the call; running the step again in 150 ms
+
+ ✓ test/cloud.ghl-booking.test.ts > ghl-10 slot pick: clear of the lead-time cutoff, so the time between listing and checking does not matter > a slot listed just before the cutoff drops out a moment later (the race); the pick skips it and its slot stays AVAILABLE 130ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-10 slot pick: clear of the lead-time cutoff, so the time between listing and checking does not matter > slotsOf on the real clock returns only slots clear of the cutoff of the link its listing used 76ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > the predicate accepts NOT_SENT with each local socket-resource code the fake never received 1ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > the predicate rejects ECONNREFUSED, a timeout, an HTTP refusal, a 429, a received call, a stub, an armed fault and a step with no failed call 0ms
+stderr | test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > h.link gives up after two re-runs; its message names the probe code, the client outcome with elapsed ms and every absorbed attempt
+[ghl-11 setup re-run] h.link(locFakeAlpha01) setCredential attempt 1 NOT_SENT ENOBUFS: the OS refused a socket, the fake never received the call; running the step again in 150 ms
+
+stderr | test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > h.link gives up after two re-runs; its message names the probe code, the client outcome with elapsed ms and every absorbed attempt
+[ghl-11 setup re-run] h.link(locFakeAlpha01) setCredential attempt 2 NOT_SENT ENOBUFS: the OS refused a socket, the fake never received the call; running the step again in 150 ms
+
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > h.link absorbs a token probe the OS refused a socket for: the step runs again, the attempt is recorded, the link is ACTIVE 219ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > h.link gives up after two re-runs; its message names the probe code, the client outcome with elapsed ms and every absorbed attempt 341ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > NOT_SENT ECONNREFUSED fails h.link at once, with no re-run 25ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > ENOBUFS while a fault is armed (a 429 on another endpoint) fails h.link at once, with no re-run 24ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-11 harness: a setup step runs again only when the OS refused a socket > the call a test acts on is never re-run: availability refused a socket answers its error and no re-run is recorded 61ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > the predicate accepts a PREPARED create with no failure_reason, and one the OS refused a socket for (NOT_SENT ENOBUFS) 0ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > the predicate rejects ECONNREFUSED, a response timeout, a refusal, an armed fault or stub, an op not PREPARED and any other answer 0ms
+stderr | test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > a replay after a refused socket sends no second E-22 and leaves one appointment row for the request id
+[ghl-12 arrange replay] bookedForSetup attempt 1 op PREPARED NOT_SENT:ENOBUFS (PREPARED, NOT_SENT:ENOBUFS): draining the runner and asking again with request bk-ghl12-113
+
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > a replay after a refused socket sends no second E-22 and leaves one appointment row for the request id 799ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > NOT_SENT ECONNREFUSED fails the arrange booking at once; the message names the code, the states, the reason and the calls 821ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > a create that timed out (the fake received it, never answered) is BOOKING_UNKNOWN and fails the arrange booking at once: no replay, one E-22 4473ms
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > ENOBUFS on the create while a fault is armed elsewhere (a 429 on E-25) fails the arrange booking at once, with no replay 679ms
+stderr | test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > a replay that does not end booked fails with every absorbed replay named (the drain exhausted the NOT_SENT retries)
+[ghl-12 arrange replay] bookedForSetup attempt 1 op PREPARED NOT_SENT:ENOBUFS (PREPARED, NOT_SENT:ENOBUFS): draining the runner and asking again with request bk-117
+
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > a replay that does not end booked fails with every absorbed replay named (the drain exhausted the NOT_SENT retries) 979ms
+stdout | test/cloud.ghl-booking.test.ts
+[ghl-11] harness setup re-runs absorbed in this file: 0
+[ghl-12] arrange replays absorbed in this file: 0
+
+ ✓ test/cloud.ghl-booking.test.ts > ghl-12 harness: an arrange booking replays IN_PROGRESS only when the create is PREPARED and was not refused > booked() explains a strict not-booked answer: code, appointment and op state, reason, attempts and the calls 794ms
+
+ Test Files  1 passed (1)
+      Tests  107 passed (107)
+   Start at  21:43:29
+   Duration  52.73s (transform 1.47s, setup 282ms, import 1.84s, tests 50.51s, environment 0ms)
+

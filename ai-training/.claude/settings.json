@@ -1,0 +1,61 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./training help:*)",
+      "Bash(./training status:*)",
+      "Bash(./training categories:*)",
+      "Bash(./training show:*)",
+      "Bash(./training feedback:*)",
+      "Bash(./training history:*)",
+      "Bash(./training changes:*)",
+      "Bash(./training documents:*)",
+      "Bash(./training document:*)",
+      "Bash(./training prompt:*)",
+      "Bash(./training try:*)",
+      "Bash(./training set-draft:*)",
+      "Bash(./training discard-draft:*)",
+      "Bash(./training create-category:*)",
+      "Bash(./training add-document:*)",
+      "Bash(./training dashboard)",
+      "Bash(./training dashboard --stop)",
+      "Read(./**)"
+    ],
+    "ask": [
+      "Bash(./training restore-document:*)",
+      "Bash(./training keep-draft:*)",
+      "Bash(./training set-instructions:*)",
+      "Bash(./training add-example:*)",
+      "Bash(./training retire-feedback:*)",
+      "Bash(./training restore-feedback:*)",
+      "Bash(./training remove-document:*)",
+      "Bash(./training use-document:*)",
+      "Bash(./training update-category:*)",
+      "Bash(./training export:*)"
+    ],
+    "deny": [
+      "Edit",
+      "Write",
+      "NotebookEdit",
+      "WebFetch",
+      "WebSearch",
+      "Bash(./training provider:*)",
+      "Bash(./training dashboard --print-url:*)",
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(git reset:*)",
+      "Bash(security:*)",
+      "Bash(sqlite3:*)",
+      "Bash(curl:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.key)",
+      "Read(**/secrets/**)",
+      "Read(**/training.db)"
+    ]
+  },
+  "claudeMdExcludes": ["**/meta-lister-platform/CLAUDE.md"]
+}

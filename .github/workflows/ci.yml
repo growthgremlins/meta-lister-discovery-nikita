@@ -1,0 +1,108 @@
+# The required check for DREIDAS/meta-lister-platform (private repository): "CI result", one cheap job.
+# Owner, 2026-12-07 (#378): Actions must fit inside the 3,000 minutes a month the Team plan includes. This job takes about
+# 2 to 3 minutes: no browser, no test suite of the main package. The full Linux tests (full-tests.yml) and the VM rehearsal
+# run only when the full-ci label is added to a pull request, or by hand. What runs when, and the cost: docs/ops/CI.md
+name: CI
+
+# Never on a push: a checkpoint push to a draft costs nothing. A draft is skipped below; marking it ready starts the run.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+# Least privilege: CI only reads the code. It uses no secrets and writes nothing back to the repository.
+permissions:
+  contents: read
+
+# A newer push to a pull request cancels that pull request's older run. A run started by hand is never cancelled.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # The one check to require on main. No path filter on the workflow: a required check that a filter skipped would leave
+  # a pull request waiting forever. A draft skips the job; a draft cannot be merged, and "ready for review" runs it.
+  result:
+    name: CI result
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # fetch-depth 2: a pull request run checks out the merge commit, whose first parent is the base branch.
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      # Only Markdown changed: the repo checks still run (decision and migration numbers, paths named in the guidance);
+      # nothing else can change. A diff that fails counts as "not only Markdown", so every check runs. --no-renames lists
+      # both names of a renamed file (src/x.ts -> docs/x.md is not "only Markdown"). The here-string avoids a pipe: under
+      # pipefail, grep -q stopping early would kill the writer (exit 141) and the `!` would read that as "only Markdown".
+      - name: Which files changed
+        id: changes
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          docs_only=false
+          if [ "$EVENT" = pull_request ]; then
+            files=$(git diff --no-renames --name-only HEAD^1 HEAD 2>/dev/null) || files=''
+            printf '%s\n' "$files"
+            if [ -n "$files" ] && ! grep -vqE '\.md$' <<<"$files"; then docs_only=true; fi
+          fi
+          echo "only Markdown changed: $docs_only"
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+
+      # The npm cache only when npm ci runs: a Markdown-only run would otherwise save a nearly empty cache under the
+      # lockfile's key, and every later run would restore that instead of the packages.
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.17.1
+          cache: ${{ steps.changes.outputs.docs_only != 'true' && 'npm' || '' }}
+
+      # Repository consistency: unique decision and migration numbers, paths named in the guidance exist, no developer
+      # paths. Plain Node with no dependencies.
+      - name: node scripts/dev/check-repo.mjs
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f scripts/dev/check-repo.mjs ]; then
+            node scripts/dev/check-repo.mjs
+          else
+            echo "::notice::scripts/dev/check-repo.mjs is not in this commit yet; nothing to check"
+          fi
+
+      - name: Install dependencies
+        id: install
+        if: ${{ !cancelled() && steps.changes.outputs.docs_only != 'true' }}
+        run: npm ci
+
+      - name: Type-check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run typecheck
+
+      # Catches what only the build settings show (tsconfig.build.json) and letter case in imports (Linux file names are
+      # case-sensitive; Windows passes them).
+      - name: Production build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+      # The AI Training package (ai-training/) is training only: its own npm package with one dependency, no imports from
+      # src/, and its own node:test suite (no network, no API key, no model; a few seconds). Its type-check borrows the
+      # root's TypeScript and @types/node, so the root `npm ci` runs first.
+      - name: Install the AI Training package's dependency
+        id: ai_install
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: ai-training
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: AI Training type-check
+        if: ${{ !cancelled() && steps.ai_install.outcome == 'success' }}
+        working-directory: ai-training
+        run: npm run typecheck
+
+      - name: AI Training tests (node:test)
+        if: ${{ !cancelled() && steps.ai_install.outcome == 'success' }}
+        working-directory: ai-training
+        run: npm test

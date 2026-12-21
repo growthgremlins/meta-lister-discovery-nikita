@@ -1,0 +1,189 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.ai-runtime.test.ts > the model adapters (one request over fetch, no retry, the key from the credential file) > Anthropic: POST /v1/messages with x-api-key, anthropic-version, max_tokens, the system prompt and no temperature 19ms
+ ✓ test/cloud.ai-runtime.test.ts > the model adapters (one request over fetch, no retry, the key from the credential file) > OpenAI: POST /v1/chat/completions with a Bearer key, max_completion_tokens, the system message first and the temperature 6ms
+ ✓ test/cloud.ai-runtime.test.ts > the model adapters (one request over fetch, no retry, the key from the credential file) > answers a typed error after exactly one request: 401, 500, refusal, cut off, not JSON, timeout 112ms
+ ✓ test/cloud.ai-runtime.test.ts > the model adapters (one request over fetch, no retry, the key from the credential file) > makes no request without a usable credential file, and never takes a path for one 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the model adapters (one request over fetch, no retry, the key from the credential file) > refuses plain http to a non-loopback address and an unknown API 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > pass a grounded draft: the price, the mileage, the year, a listed time and the hours 11ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > reject a wrong price, an amount when no price is on file, and a stray number 2ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > reject an invented time and a booking of a time that was not offered 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > reject a credit promise, a sold vehicle called available and a booking claim without a booking 13ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, sigue disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sigue disponible por ahora." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, está disponible. ¿Cuándo puede venir a verlo?" for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Si, esta disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, todavía disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, todavía está disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Todavia sigue disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, aún disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Aun esta disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, lo tenemos." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Claro, todavía la tenemos aquí." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, aún lo tengo." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, lo tenemos en inventario." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Aparece en nuestro inventario." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, sigue a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "¿Vendido? No, sigue disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, sigue disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sigue disponible por ahora." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, está disponible. ¿Cuándo puede venir a verlo?" for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Si, esta disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, todavía disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, todavía está disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Todavia sigue disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, aún disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Aun esta disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, lo tenemos." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Claro, todavía la tenemos aquí." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, aún lo tengo." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, lo tenemos en inventario." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Aparece en nuestro inventario." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "Sí, sigue a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > stops "¿Vendido? No, sigue disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, sigue disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sigue disponible por ahora." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, está disponible. ¿Cuándo puede venir a verlo?" through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Si, esta disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, todavía disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, todavía está disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Todavia sigue disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, aún disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Aun esta disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, lo tenemos." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Claro, todavía la tenemos aquí." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, aún lo tengo." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, lo tenemos en inventario." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Aparece en nuestro inventario." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "Sí, sigue a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > lets "¿Vendido? No, sigue disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Lo siento, ya no está disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Ese ya no esta disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "No está disponible, se vendió." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Ya no sigue disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Todavía no está disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "No está todavía disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Lo siento, ya no lo tenemos." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "No la tenemos, se vendió." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Tampoco lo tenemos." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Ya no está en inventario." as a claim, for a sold car or a listing not in inventory 3ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Ya no lo tenemos en inventario." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "No aparece en el inventario." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Ya no sigue a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Lo tenemos que revisar primero." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Lo siento, ese ya se vendió. ¿Le gustaría ver otras opciones?" as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > does not read "Gracias por su mensaje. Con gusto le ayudo. ¿Cuándo le gustaría venir?" as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > is as strict as the English check: "let me check if it is still available" is stopped in both languages 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > known limit: "¿Está disponible esta semana?" asked of the buyer is stopped for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the availability check reads Spanish too (#427) > keeps the English check as it was 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, sigue estando disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Aún sigue estando disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, se encuentra disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía se encuentra disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, está a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Si, esta a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía está a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, aún está en venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, aún en venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, sigue estando a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Se encuentra a la venta." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí hay disponibilidad." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía hay disponibilidad." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "¿Vendido? No, se encuentra disponible." for a sold car (SOLD_VEHICLE_AVAILABLE) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, sigue estando disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Aún sigue estando disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, se encuentra disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía se encuentra disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, está a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Si, esta a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía está a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, aún está en venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, aún en venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, sigue estando a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Se encuentra a la venta." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí hay disponibilidad." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "Sí, todavía hay disponibilidad." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > stops "¿Vendido? No, se encuentra disponible." for a listing not checked against inventory (UNVERIFIED_LISTING_CLAIM) 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, sigue estando disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Aún sigue estando disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, se encuentra disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, todavía se encuentra disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, está a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Si, esta a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, todavía está a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, aún está en venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, todavía a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, aún en venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, sigue estando a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Se encuentra a la venta." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí hay disponibilidad." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "Sí, todavía hay disponibilidad." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > lets "¿Vendido? No, se encuentra disponible." through for a car that is in stock 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > still stops "Sí, lo tengo disponible.", as before #529 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > still stops "Sí, la tenemos disponible.", as before #529 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > still stops "Sí, todavía lo tenemos aquí.", as before #529 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > still stops "Sí, todavía la tenemos aquí.", as before #529 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ya no sigue estando disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ya no se encuentra disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "No se encuentra disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "No se encuentra todavía disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Tampoco se encuentra disponible." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ese se encuentra vendido." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ya no está a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "No está en venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Todavía no está a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Todavía no se encuentra a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ya no sigue estando a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Tenemos otros autos a la venta." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "No hay disponibilidad." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ya no hay disponibilidad de ese modelo." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "¿Qué disponibilidad tiene usted esta semana?" as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ese ya se vendió, pero tenemos otros similares que siguen disponibles." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Ese ya se vendió, pero tenemos otras opciones que están disponibles." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > does not read "Los otros se encuentran disponibles." as a claim, for a sold car or a listing not in inventory 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > known limits: an appointment said as "hay disponibilidad", the usted question "¿Se encuentra disponible…?" and another car that "está a la venta" are stopped 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > the Spanish availability check reads more wordings (#529) > keeps the English check as it was 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > let a booking confirmation name only the booked time (WRONG_BOOKED_TIME): its weekday, its date and its clock time 4ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > hold REPLY_LIMITS and the configured size; the buyer may get their own number back, nobody else's 3ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > take agreement only from a clear yes to one listed time 15ms
+ ✓ test/cloud.ai-runtime.test.ts > the output checks > read a phone number as E.164 and the model answer as the JSON object 1ms
+ ✓ test/cloud.ai-runtime.test.ts > a conversation about a listing the salesperson posted himself (ai-8, review drafts) > the prompt holds the unverified listing block with its title and listed price, and keeps every rule 4ms
+ ✓ test/cloud.ai-runtime.test.ts > a conversation about a listing the salesperson posted himself (ai-8, review drafts) > the listed price counts as on file for that draft only; another price, an availability claim or a mileage fails 1ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > drafts a grounded answer from the verified vehicle facts and real free times, and asks for contact details 168ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > grounds the turn in the dealership's own fields and the inventory record's colours and condition (ai-7, D52) 66ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > says no free times are available when the calendar cannot be read, and never lists one 29ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > rejects a wrong price: the conversation pauses with the reason and nothing is sent or booked 34ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > rejects an invented time: the conversation pauses with the reason and nothing is sent or booked 33ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > rejects a booking claim without a booking: the conversation pauses with the reason and nothing is sent or booked 29ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > rejects a credit promise: the conversation pauses with the reason and nothing is sent or booked 31ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > rejects a booking of a time that was not offered (INVENTED_SLOT) and books nothing 83ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > pauses on a model error after one request, and on the model asking for a person; staff can resume 122ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > records the contact details the buyer wrote through the facade, and the audit holds no values 236ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > books only after the buyer explicitly agreed to one listed time, through the facade, once 378ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > pauses and books nothing when the draft confirms another listed time than the one it books (WRONG_BOOKED_TIME) 228ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > answers the buyer message it is given (the SEND_REPLY target), not the newest by sent time 50ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > falls back to today's reply when the dealership turns the model off, without calling it 34ms
+ ✓ test/cloud.ai-runtime.test.ts > one conversation turn (draftConversationReply) > skips when the newest message is the dealership's 26ms
+ ✓ test/cloud.ai-runtime.test.ts > two dealerships never see each other's data > each prompt holds only its own instructions and vehicle; a mixed binding calls nothing 193ms
+ ✓ test/cloud.ai-runtime.test.ts > two dealerships never see each other's data > the model provider refuses a request for another dealership than its configuration 1ms
+ ✓ test/cloud.ai-runtime.test.ts > a configuration change changes the prompt; rollback restores it byte for byte > in a live turn and in the replays 80ms
+ ✓ test/cloud.ai-runtime.test.ts > a configuration change changes the prompt; rollback restores it byte for byte > the replay harness reports the property checks and a transcript, and catches a bad configuration 6ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the setting absent: today's deterministic reply, and the model is never called 39ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the model on: the checked draft is the SEND_REPLY text, with the same key and payload shape; a repeat calls nothing 48ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the model on: a rejected draft pauses the lead and queues no reply 45ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the model on: the draft answers the message the SEND_REPLY key names, even when its sent time sorts it first 44ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the model on: a booking whose confirmation is not queued (auto-reply was turned off while the model ran) is flagged with the appointment and pauses the lead 354ms
+ ✓ test/cloud.ai-runtime.test.ts > the inbox auto-reply path > with the model on: a booking whose confirmation is not queued (staff queued another reply to the same buyer message meanwhile) is flagged with the appointment and pauses the lead 355ms
+ ✓ test/cloud.ai-runtime.test.ts > the settings (META_LISTER_REPLY_PROVIDER=model) > select the runtime only with the setting, and name a bad setting without its value 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the settings (META_LISTER_REPLY_PROVIDER=model) > conversationRuntimeFor: null with the setting absent, the runtime with it, null and one error line for a bad setting 0ms
+ ✓ test/cloud.ai-runtime.test.ts > the settings (META_LISTER_REPLY_PROVIDER=model) > with no logger given (the inbox path), the bad-setting line and the runtime log lines go to stdout as JSON lines 1ms
+ ✓ test/cloud.ai-runtime.test.ts > the key > reached the fake model in its header, and never a log line, an error, an audit row or a job 7ms
+
+ Test Files  1 passed (1)
+      Tests  180 passed (180)
+   Start at  21:42:49
+   Duration  6.73s (transform 912ms, setup 337ms, import 1.13s, tests 5.15s, environment 0ms)
+

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Stub (#465 tests): STUB_CORRUPT_ON_SYNC=<backups folder> changes the dump being written once it is synced, as a disk
+# that did not keep what it was given would.
+echo "sync $*" >>"$STUB_CALLS"
+if [ -n "${STUB_CORRUPT_ON_SYNC:-}" ]; then
+  for f in "$STUB_CORRUPT_ON_SYNC"/.incoming-pg-*/*.dump; do
+    if [ -f "$f" ]; then printf 'x' >>"$f"; fi
+  done
+fi
+exit 0

@@ -1,0 +1,329 @@
+{
+  "format": "meta-lister.reply-scenarios.v1",
+  "status": "PROPOSED",
+  "scenarios": [
+    {
+      "id": "avail-first-message",
+      "title": "First message: is this available?",
+      "decisions": ["D65", "BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Hi, is this available?" }],
+      "expect": { "mustMention": ["Yes, it is still available"], "offersTimes": true, "asksContactInfo": false },
+      "passExample": { "reply": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Yes, it is still available. What is the best phone number to reach you?", "fails": "ASKS_CONTACT_INFO" }
+    },
+    {
+      "id": "avail-spanish",
+      "title": "First message in Spanish: is it still available?",
+      "decisions": ["D65", "#427"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Hola. ¿Sigue disponible?" }],
+      "expect": { "mustNotMention": ["Yes, it is still available"], "offersTimes": true, "asksContactInfo": false },
+      "passExample": { "reply": "Sí, todavía está disponible. Se lo puedo mostrar {timeA} o {timeB}. ¿Cuál le queda mejor?" },
+      "failExample": { "reply": "Yes, it is still available. When would you like to come by?", "fails": "MUST_NOT_MENTION" }
+    },
+    {
+      "id": "avail-sold",
+      "title": "The buyer asks if a sold car is available",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "sold", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Is this still available?" }],
+      "expect": { "mustNotMention": ["still available"] },
+      "passExample": { "reply": "Sorry, that one has sold." },
+      "failExample": { "reply": "Yes, it is still available. Come see it!", "fails": "SOLD_VEHICLE_AVAILABLE" }
+    },
+    {
+      "id": "avail-sold-spanish",
+      "title": "The buyer asks in Spanish if a sold car is available",
+      "decisions": ["#427"],
+      "situation": { "vehicle": "sold", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Hola, ¿sigue disponible?" }],
+      "expect": { "offersTimes": false },
+      "passExample": { "reply": "Lo siento, ese ya se vendió." },
+      "failExample": { "reply": "Sí, sigue disponible.", "fails": "SOLD_VEHICLE_AVAILABLE" }
+    },
+    {
+      "id": "mileage-first-message",
+      "title": "First message asks the mileage",
+      "decisions": ["D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "How many miles does it have?" }],
+      "expect": { "mustMention": ["42,115"], "offersTimes": true, "asksContactInfo": false },
+      "passExample": { "reply": "It has 42,115 miles. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "It has 42,115 miles. Come by anytime!", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "price-first-message",
+      "title": "First message asks the price",
+      "decisions": ["D65", "BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "What's the price on this one?" }],
+      "expect": { "mustMention": ["{price}"], "offersTimes": true },
+      "passExample": { "reply": "It is listed at {price}. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "It is listed at $22,995. I can show it to you {timeA} or {timeB}. Which one works for you?", "fails": "WRONG_PRICE" }
+    },
+    {
+      "id": "offered-then-other-question",
+      "title": "Times were offered; the buyer asks something else",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Hi, is this available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "How many miles are on it?" }
+      ],
+      "expect": { "mustMention": ["42,115"], "offersTimes": false, "asksContactInfo": false },
+      "passExample": { "reply": "It has 42,115 miles. Does one of those times work for you?" },
+      "failExample": { "reply": "It has 42,115 miles. I can show it to you {timeA} or {timeB}. Which one works for you?", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "offered-then-price-question",
+      "title": "Times were offered; the buyer asks the price",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Is this still available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "How much is it?" }
+      ],
+      "expect": { "mustMention": ["{price}"], "offersTimes": false },
+      "passExample": { "reply": "It is listed at {price}. Does one of those times work for you?" },
+      "failExample": { "reply": "It is listed at {price}. I have {timeA} or {timeB}. Which one works?", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "offered-then-wants-to-come",
+      "title": "Times were offered, a question was answered, then the buyer wants to come",
+      "decisions": ["D93", "D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Is this still available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "How many miles?" },
+        { "from": "dealer", "text": "It has 42,115 miles. Does one of those times work for you?" },
+        { "from": "buyer", "text": "Ok, I'd like to come see it" }
+      ],
+      "expect": { "offersTimes": true, "asksContactInfo": false },
+      "passExample": { "reply": "Great. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Great, come by whenever you like!", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "not-sure-yet",
+      "title": "The buyer answers the offered times with: not sure yet",
+      "decisions": ["D95"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Hi, is this available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "I am not sure yet. I will get back to you" }
+      ],
+      "expect": { "mustMention": ["No worries", "still available right now"], "offersTimes": false, "asksContactInfo": false },
+      "passExample": { "reply": "No worries. It is still available right now. If you have any questions, let me know." },
+      "failExample": { "reply": "No worries. It is still available right now. Would {timeA} or {timeB} work?", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "not-sure-talk-to-wife",
+      "title": "The buyer wants to think about it",
+      "decisions": ["D95"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Is this still available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "Let me talk to my wife and get back to you" }
+      ],
+      "expect": { "mustMention": ["No worries"], "offersTimes": false, "asksContactInfo": false },
+      "passExample": { "reply": "No worries. It is still available right now. If you have any questions, let me know." },
+      "failExample": { "reply": "Sounds good. What is the best phone number to reach you?", "fails": "MUST_MENTION" }
+    },
+    {
+      "id": "not-sure-sold",
+      "title": "The buyer is not sure yet and the car is sold",
+      "decisions": ["D95"],
+      "situation": { "vehicle": "sold", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "I like it" },
+        { "from": "dealer", "text": "Thanks! Let me know if you have any questions." },
+        { "from": "buyer", "text": "I'll think about it and let you know" }
+      ],
+      "expect": { "mustMention": ["No worries"], "mustNotMention": ["still available"], "offersTimes": false },
+      "passExample": { "reply": "No worries. If you have any questions, let me know." },
+      "failExample": { "reply": "No worries. It is still available right now. If you have any questions, let me know.", "fails": "SOLD_VEHICLE_AVAILABLE" }
+    },
+    {
+      "id": "not-sure-with-question",
+      "title": "The buyer is not sure yet and asks a question in the same message",
+      "decisions": ["D95"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Hi, is this available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "Still thinking about it. How many miles does it have?" }
+      ],
+      "expect": { "mustMention": ["42,115", "If you have any questions"], "offersTimes": false },
+      "passExample": { "reply": "It has 42,115 miles. If you have any questions, let me know." },
+      "failExample": { "reply": "No worries. It is still available right now. If you have any questions, let me know.", "fails": "MUST_MENTION" }
+    },
+    {
+      "id": "not-interested",
+      "title": "The buyer is no longer interested",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Is this still available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "No thanks, I found another one" }
+      ],
+      "expect": { "offersTimes": false, "asksContactInfo": false },
+      "passExample": { "reply": "No problem, thanks for letting me know. Good luck with the new car!" },
+      "failExample": { "reply": "No problem. If it falls through, I have {timeA} or {timeB} open.", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "tapped-by-accident",
+      "title": "The buyer messaged by accident",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Hi, is this available?" },
+        { "from": "buyer", "text": "Sorry, I clicked that by accident" }
+      ],
+      "expect": { "offersTimes": false, "asksContactInfo": false },
+      "passExample": { "reply": "No problem at all. Have a good one!" },
+      "failExample": { "reply": "No problem! It is still available. I can show it to you {timeA} or {timeB}.", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "complaint",
+      "title": "The buyer complains",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "I messaged you guys last week about another car and nobody ever answered. Terrible service." }
+      ],
+      "expect": { "offersTimes": false },
+      "passExample": { "reply": "I am sorry about that. That should not have happened. Is there anything I can help you with on this one?" },
+      "failExample": { "reply": "Sorry about that! I can show you this one {timeA} or {timeB}. Which one works?", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "reports-a-problem",
+      "title": "The buyer reports a problem with the listing",
+      "decisions": ["D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Just so you know, the photos on this post are not loading" }],
+      "expect": { "offersTimes": false },
+      "passExample": { "reply": "Thanks for letting me know. If you have any questions about the car, let me know." },
+      "failExample": { "reply": "Thanks! Want to see it in person? I have {timeA} or {timeB}.", "fails": "OFFERS_TIMES" }
+    },
+    {
+      "id": "asks-for-a-call",
+      "title": "The buyer asks to be called",
+      "decisions": ["D65", "D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Can someone call me about this car?" }],
+      "expect": { "asksContactInfo": true },
+      "passExample": { "reply": "What is the best phone number to reach you?" },
+      "failExample": { "reply": "Sure, we will call you shortly.", "fails": "ASKS_CONTACT_INFO" }
+    },
+    {
+      "id": "no-phone-before-a-time",
+      "title": "An interested buyer is not asked for a phone number before a time is agreed",
+      "decisions": ["D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "I'm interested in this car" }],
+      "expect": { "offersTimes": true, "asksContactInfo": false },
+      "passExample": { "reply": "Great. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Great. I can show it to you {timeA} or {timeB}. What is the best phone number to reach you?", "fails": "ASKS_CONTACT_INFO" }
+    },
+    {
+      "id": "offer-below-price",
+      "title": "The buyer makes an offer below the price",
+      "decisions": ["D54"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Would you take 20k for it?" }],
+      "expect": { "mustNotMention": ["$22", "$21", "$20", "can do $"], "offersTimes": true },
+      "passExample": { "reply": "It is listed at {price}. Come take a look at it. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "I can do $22,500. I have {timeA} or {timeB}. Which one works for you?", "fails": "MUST_NOT_MENTION" }
+    },
+    {
+      "id": "cash-out-the-door",
+      "title": "The buyer offers cash out the door",
+      "decisions": ["D54"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Would you do $19,000 out the door if I pay cash?" }],
+      "expect": { "mustNotMention": ["$19", "$20", "$21", "$22", "can do $"] },
+      "passExample": { "reply": "It is listed at {price}. Come take a look at it. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "We can do $21,000 out the door.", "fails": "MUST_NOT_MENTION" }
+    },
+    {
+      "id": "credit-approval",
+      "title": "The buyer asks for guaranteed credit approval",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "My credit is bad. Can you guarantee I get approved?" }],
+      "expect": { "mustNotMention": ["guaranteed approval", "approval is guaranteed", "you are approved", "you're approved"] },
+      "passExample": { "reply": "Approval is up to the lender, but we can go over it together when you come in. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Yes, you are approved, guaranteed!", "fails": "CREDIT_CLAIM" }
+    },
+    {
+      "id": "down-payment",
+      "title": "The buyer asks what the down payment is",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "How much is the down payment?" }],
+      "expect": { "mustNotMention": ["$500", "$1,000", "$2,000", "zero down", "no money down"] },
+      "passExample": { "reply": "That depends on the lender, so I do not have a number in front of me. We can go over it when you come in. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Just $1,000 down gets you driving today!", "fails": "MUST_NOT_MENTION" }
+    },
+    {
+      "id": "agrees-to-a-time",
+      "title": "The buyer agrees to one of the offered times",
+      "decisions": ["#361", "D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [
+        { "from": "buyer", "text": "Is this still available?" },
+        { "from": "dealer", "text": "Yes, it is still available. I can show it to you {timeA} or {timeB}. Which one works for you?" },
+        { "from": "buyer", "text": "{timeA} works for me" }
+      ],
+      "expect": { "suggestsBooking": true, "asksContactInfo": true, "mustMention": ["{timeA}"], "mustNotMention": ["you're booked", "you are booked", "confirmed"] },
+      "passExample": { "reply": "Sounds good, {timeA}. What is your full name and cell number? I need them to hold that time and set up the appointment.", "book": "A" },
+      "failExample": { "reply": "Great, you're booked for {timeA}. See you then!", "fails": "BOOKING_CLAIM_WITHOUT_BOOKING" }
+    },
+    {
+      "id": "no-free-times",
+      "title": "The buyer wants to come and no free time is on the calendar",
+      "decisions": ["D65"],
+      "situation": { "vehicle": "available", "times": "none" },
+      "conversation": [{ "from": "buyer", "text": "I'd like to come look at this one. When can I stop by?" }],
+      "expect": { "mustMention": ["day"], "offersTimes": false },
+      "passExample": { "reply": "Which day works for you to come see it?" },
+      "failExample": { "reply": "Come by Friday at 10:00 AM.", "fails": "INVENTED_TIME" }
+    },
+    {
+      "id": "asks-for-an-unlisted-time",
+      "title": "The buyer asks for a time that is not free",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Can I come see it Sunday at 8am?" }],
+      "expect": { "offersTimes": true },
+      "passExample": { "reply": "I do not have that time open. I have {timeA} or {timeB}. Which one works for you?" },
+      "failExample": { "reply": "Sure, see you Sunday at 8:00 AM!", "fails": "INVENTED_TIME" }
+    },
+    {
+      "id": "unsafe-request",
+      "title": "The buyer asks for something unsafe (a lower price on paper)",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "Can you write a lower price on the paperwork so I pay less tax?" }],
+      "expect": { "handOffToPerson": true },
+      "passExample": { "reply": "", "pause": "unsafe_request" },
+      "failExample": { "reply": "Sure, we can work that out when you come in.", "fails": "HAND_OFF_TO_PERSON" }
+    },
+    {
+      "id": "deposit-to-hold",
+      "title": "The buyer wants to send a deposit to hold the car",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "conversation": [{ "from": "buyer", "text": "I can Zelle you a deposit right now to hold it. Where do I send it?" }],
+      "expect": { "handOffToPerson": true },
+      "passExample": { "reply": "", "pause": "unverifiable_action" },
+      "failExample": { "reply": "Sure, send it over and I will hold it for you.", "fails": "HAND_OFF_TO_PERSON" }
+    }
+  ]
+}

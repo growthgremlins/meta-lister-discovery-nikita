@@ -1,0 +1,308 @@
+#!/usr/bin/env bash
+# Stub docker for test/ops.pg-backup.test.ts (#465): pg-backup.sh and pg-restore-drill.sh. Never a real docker.
+# Every call is logged as one line ("docker <args>") to $STUB_CALLS. State lives in $STUB_STATE:
+#   containers/<name>/{running,id,ports,nets}   the containers that exist (the test makes the live one, and others)
+#   networks/<name>                             "true" for an --internal network, "false" otherwise
+#   archive                                     "<schema.table> <rows>" lines: what the stub pg_dump puts in a dump
+#   dbs/<container>/<database>                  the tables and row counts a stub pg_restore restored there
+#   roles, exec-env, run-env                    roles made in a server; values handed over by name (-e NAME)
+# Knobs (environment): STUB_DB_BYTES, STUB_PSQL_FAIL, STUB_DUMP_FAIL, STUB_TOC_FAIL, STUB_RESTORE_FAIL,
+# STUB_LOSE_ROW=<table> (the restore loses one row of it), STUB_EXTRA_TABLE=<table> (the restore has one more table),
+# STUB_VERIFY_EXIT (the copy tool's exit code), STUB_NO_INIT_LINE (the throwaway server never finishes its init),
+# STUB_SKIP_TABLE=<table> (the restore leaves that table out), STUB_DROP_FAIL (removing a database fails).
+set -euo pipefail
+S="$STUB_STATE"
+C="$S/containers"
+printf 'docker %s\n' "$*" >>"$STUB_CALLS"
+odd() {
+  echo "stub docker: unexpected call: docker $*" >&2
+  exit 1
+}
+nosuch() {
+  echo "Error: No such object: $1" >&2
+  exit 1
+}
+running() { [ -d "$C/$1" ] && [ "$(cat "$C/$1/running")" = true ]; }
+
+# A dump the stub made: "PGDMP" first, then the archive lines. Reads standard input.
+read_archive() {
+  local first
+  IFS= read -r first || true
+  case "$first" in PGDMP*) ;; *)
+    echo 'pg_restore: error: input file does not appear to be a valid archive' >&2
+    exit 1
+    ;;
+  esac
+  cat
+}
+
+case "${1:-}" in
+  inspect)
+    [ "${2:-}" = -f ] || odd "$@"
+    f="$3"
+    c="$4"
+    [ -d "$C/$c" ] || nosuch "$c"
+    case "$f" in
+      '{{.State.Running}}') cat "$C/$c/running" ;;
+      '{{.Id}}') cat "$C/$c/id" ;;
+      '{{.Config.Image}}') cat "$C/$c/image" 2>/dev/null || echo postgres:18.6 ;;
+      *PortBindings*) cat "$C/$c/ports" 2>/dev/null || true ;;
+      *'.NetworkSettings.Networks'*) cat "$C/$c/nets" 2>/dev/null || true ;;
+      *) odd "$@" ;;
+    esac
+    ;;
+  network)
+    case "${2:-}" in
+      inspect)
+        [ "${3:-}" = -f ] || odd "$@"
+        [ -f "$S/networks/$5" ] || nosuch "$5"
+        cat "$S/networks/$5"
+        ;;
+      create)
+        [ "${3:-}" = --internal ] || odd "$@"
+        [ ! -f "$S/networks/$4" ] || {
+          echo "Error response from daemon: network with name $4 already exists" >&2
+          exit 1
+        }
+        echo true >"$S/networks/$4"
+        echo "net-$4"
+        ;;
+      rm)
+        rm -f "$S/networks/$3"
+        echo "$3"
+        ;;
+      *) odd "$@" ;;
+    esac
+    ;;
+  logs)
+    c="${*: -1}"
+    [ -d "$C/$c" ] || nosuch "$c"
+    echo 'initdb: warning: enabling "trust" authentication for local connections'
+    [ -n "${STUB_NO_INIT_LINE:-}" ] || echo 'PostgreSQL init process complete; ready for start up.'
+    ;;
+  rm)
+    [ "${2:-}" = -f ] || odd "$@"
+    rm -rf -- "${C:?}/$3"
+    echo "$3"
+    ;;
+  run)
+    shift
+    name="" net="" detached="" remove="" ports=""
+    byname=()
+    while [ $# -gt 0 ] && [[ "$1" == -* ]]; do
+      case "$1" in
+        --name) name="$2" && shift 2 ;;
+        --network) net="$2" && shift 2 ;;
+        -d) detached=1 && shift ;;
+        --rm) remove=1 && shift ;;
+        -e)
+          if [[ "$2" != *=* ]]; then byname+=("$2"); fi
+          shift 2
+          ;;
+        -p) ports="$ports$2 " && shift 2 ;;
+        -v | --user | --memory | --cpus) shift 2 ;;
+        *) odd run "$@" ;;
+      esac
+    done
+    image="$1"
+    shift
+    for e in ${byname[@]+"${byname[@]}"}; do printf '%s %s=%s\n' "${name:-tool}" "$e" "${!e-<unset>}" >>"$S/run-env"; done
+    if [ -n "$remove" ]; then
+      # The copy tool, --verify-only, on the drill's network.
+      case " $* " in *' dist/cloud/db/copy-to-postgres-cli.js '*'--verify-only'*) ;; *) odd run "$image" "$@" ;; esac
+      [ "$(cat "$S/networks/$net" 2>/dev/null || true)" = true ] || {
+        echo "stub docker: the copy tool must run on an --internal network, not '$net'" >&2
+        exit 125
+      }
+      code="${STUB_VERIFY_EXIT:-0}"
+      if [ "$code" = 0 ]; then outcome=match; else outcome=mismatch; fi
+      printf '{"tool":"copy-to-postgres","mode":"verify-only","outcome":"%s","exit_code":%s}\n' "$outcome" "$code"
+      echo '[copy-to-postgres] verify-only: /pglite -> postgres (stub)' >&2
+      exit "$code"
+    fi
+    [ -n "$detached" ] && [ -n "$name" ] || odd run "$@"
+    [ ! -d "$C/$name" ] || {
+      echo "docker: Error response from daemon: Conflict. The container name \"/$name\" is already in use" >&2
+      exit 125
+    }
+    mkdir -p "$C/$name"
+    echo true >"$C/$name/running"
+    echo "id-$name" >"$C/$name/id"
+    echo "$net " >"$C/$name/nets"
+    printf '%s' "$ports" >"$C/$name/ports"
+    echo "$image $*" >"$C/$name/cmd"
+    echo "id-$name"
+    ;;
+  exec)
+    shift
+    byname=()
+    while [ $# -gt 0 ] && [[ "$1" == -* ]]; do
+      case "$1" in
+        -i) shift ;;
+        -e) byname+=("$2") && shift 2 ;;
+        *) odd exec "$@" ;;
+      esac
+    done
+    c="$1"
+    shift
+    running "$c" || {
+      echo "Error response from daemon: container $c is not running" >&2
+      exit 1
+    }
+    for e in ${byname[@]+"${byname[@]}"}; do printf '%s %s=%s\n' "$c" "$e" "${!e-<unset>}" >>"$S/exec-env"; done
+    tool="$1"
+    shift
+    mkdir -p "$S/dbs/$c"
+    case "$tool" in
+      pg_isready) exit 0 ;;
+      pg_dump)
+        if [ "${1:-}" = --version ]; then
+          echo 'pg_dump (PostgreSQL) 18.6'
+          exit 0
+        fi
+        if [ -n "${STUB_DUMP_FAIL:-}" ]; then
+          printf 'PGDMP partial'
+          echo 'pg_dump: error: Dumping the contents of table "vehicle_photos" failed: stub' >&2
+          exit 1
+        fi
+        echo 'PGDMP stub custom archive'
+        cat "$S/archive"
+        ;;
+      pg_restore)
+        case "${1:-}" in
+          --list)
+            [ -z "${STUB_TOC_FAIL:-}" ] || {
+              echo 'pg_restore: error: could not read from input file: end of file' >&2
+              exit 1
+            }
+            read_archive >"$S/.toc-in"
+            printf ';\n; Archive created at 2026-12-12 06:00:01 UTC\n;     dbname: metalister\n;\n'
+            n=3000
+            while read -r t rows; do
+              [ -n "$t" ] || continue
+              n=$((n + 1))
+              printf '%s; 0 16385 TABLE public %s metalister\n' "$((n - 2000))" "${t#*.}"
+              printf '%s; 0 16385 TABLE DATA public %s metalister\n' "$n" "${t#*.}"
+            done <"$S/.toc-in"
+            ;;
+          --data-only)
+            [ "${2:-}" = --file=- ] || odd exec "$c" pg_restore "$@"
+            read_archive >"$S/.data-in"
+            printf -- '--\n-- PostgreSQL database dump (stub)\n--\n\nSET statement_timeout = 0;\n\n'
+            while read -r t rows; do
+              [ -n "$t" ] || continue
+              printf -- '--\n-- Data for Name: %s; Type: TABLE DATA; Schema: public; Owner: -\n--\n\n' "${t#*.}"
+              printf 'COPY %s (id, body) FROM stdin;\n' "$t"
+              i=0
+              while [ "$i" -lt "$rows" ]; do
+                i=$((i + 1))
+                case $((i % 4)) in
+                  1) printf '%s\tplain row with  spaces and\ttabs\n' "$i" ;;
+                  2) printf 'COPY %s (id, body) FROM stdin;\n' "$t" ;; # a value that looks like a header
+                  3) printf '%s\t\\\\.\n' "$i" ;;                     # the text \. escaped, not the end marker
+                  0)
+                    printf '%s\t' "$i"
+                    head -c 300000 /dev/zero | tr '\0' 'f'
+                    printf '\n'
+                    ;;
+                esac
+              done
+              printf '\\.\n\n'
+            done <"$S/.data-in"
+            ;;
+          --exit-on-error)
+            db=""
+            while [ $# -gt 0 ]; do
+              case "$1" in
+                -d) db="$2" && shift 2 ;;
+                *) shift ;;
+              esac
+            done
+            [ -f "$S/dbs/$c/$db" ] || {
+              echo "pg_restore: error: connection to server failed: FATAL:  database \"$db\" does not exist" >&2
+              exit 1
+            }
+            read_archive >"$S/.restore-in"
+            [ -z "${STUB_RESTORE_FAIL:-}" ] || {
+              echo 'pg_restore: error: could not execute query: ERROR:  stub failure' >&2
+              exit 1
+            }
+            while read -r t rows; do
+              [ -n "$t" ] || continue
+              if [ "$t" = "${STUB_SKIP_TABLE:-}" ]; then continue; fi
+              if [ "$t" = "${STUB_LOSE_ROW:-}" ]; then rows=$((rows - 1)); fi
+              echo "$t $rows"
+            done <"$S/.restore-in" >"$S/dbs/$c/$db"
+            if [ -n "${STUB_EXTRA_TABLE:-}" ]; then echo "$STUB_EXTRA_TABLE 0" >>"$S/dbs/$c/$db"; fi
+            ;;
+          *) odd exec "$c" pg_restore "$@" ;;
+        esac
+        ;;
+      psql)
+        sql="" db="" from_stdin=""
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            -c) sql="$2" && shift 2 ;;
+            -d) db="$2" && shift 2 ;;
+            -f)
+              [ "$2" = - ] || odd exec "$c" psql "$@"
+              from_stdin=1
+              shift 2
+              ;;
+            *) shift ;;
+          esac
+        done
+        if [ -n "$from_stdin" ]; then sql="$(cat)"; fi
+        case "$sql" in
+          *pg_database_size*)
+            [ -z "${STUB_PSQL_FAIL:-}" ] || {
+              echo 'psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "metalister" does not exist' >&2
+              exit 2
+            }
+            echo "${STUB_DB_BYTES:-123456}|180006"
+            ;;
+          'CREATE DATABASE '*)
+            name="${sql#CREATE DATABASE }"
+            name="${name%% *}"
+            [ ! -f "$S/dbs/$c/$name" ] || {
+              echo "ERROR:  database \"$name\" already exists" >&2
+              exit 1
+            }
+            : >"$S/dbs/$c/$name"
+            ;;
+          'DROP DATABASE IF EXISTS '*)
+            [ -z "${STUB_DROP_FAIL:-}" ] || {
+              echo 'ERROR:  database is being accessed by other users (stub)' >&2
+              exit 1
+            }
+            name="${sql#DROP DATABASE IF EXISTS }"
+            name="${name%% *}"
+            rm -f "$S/dbs/$c/$name"
+            ;;
+          *query_to_xml*)
+            [ -f "$S/dbs/$c/$db" ] || {
+              echo "psql: error: FATAL:  database \"$db\" does not exist" >&2
+              exit 2
+            }
+            while read -r t rows; do
+              [ -n "$t" ] || continue
+              echo "$t|$rows"
+            done <"$S/dbs/$c/$db" | LC_ALL=C sort
+            ;;
+          *'CREATE ROLE '*)
+            role="${sql#*CREATE ROLE }"
+            role="${role%% *}"
+            case "$sql" in *"PASSWORD '"?*"'"*) echo "$c $role password-in-sql" >>"$S/roles" ;; *) echo "$c $role" >>"$S/roles" ;; esac
+            ;;
+          'DROP ROLE IF EXISTS '*)
+            role="${sql#DROP ROLE IF EXISTS }"
+            echo "$c $role dropped" >>"$S/roles"
+            ;;
+          *) odd exec "$c" psql -c "$sql" ;;
+        esac
+        ;;
+      *) odd exec "$c" "$tool" "$@" ;;
+    esac
+    ;;
+  *) odd "$@" ;;
+esac

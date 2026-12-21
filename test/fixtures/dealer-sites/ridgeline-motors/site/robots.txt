@@ -1,0 +1,6 @@
+# Ridgeline Motors crawl policy
+User-agent: *
+Disallow: /admin/
+Disallow: /cart
+
+Sitemap: {{origin}}/sitemap_index.xml

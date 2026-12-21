@@ -1,0 +1,100 @@
+{
+  "account": "jordan.demo",
+  "worker_screenshot_copy": "screenshots/worker/reply-written-by-staff-sent.png",
+  "job_id": "job_0mxqpjjtea642b80d6872e4e0",
+  "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+  "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+  "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+  "account_id": "acc_0mxqp2xqb1c652288db10b70d",
+  "operation_id": "op_0mxqpjjtd7b21ede2a9a4170c",
+  "kind": "SEND_REPLY",
+  "target_key": "thread:tmt_0mxqpbmyb4ab27701ffee5df1",
+  "has_side_effect": true,
+  "schema_version": 1,
+  "payload": {
+    "text": "Hi, thanks for your message. Yes, it is still here. When would you like to come and see it?",
+    "account": {
+      "platform": "testmarket",
+      "account_id": "acc_0mxqp2xqb1c652288db10b70d",
+      "expected_handle": "jordan.demo",
+      "platform_base_url": "http://127.0.0.1:40791"
+    },
+    "lead_id": "lead_0mxqpd11g6d91db793358d8f0",
+    "external_thread_id": "tmt_0mxqpbmyb4ab27701ffee5df1",
+    "in_reply_to_external_message_id": "tmm_0mxqpbmybddbdc4761abb85ae"
+  },
+  "payload_hash": "e6a8ac570c3153e26e2fc1515195bb95aa5444f68b7c66cd4923c844b153a96b",
+  "state": "VERIFIED",
+  "attempt_no": 1,
+  "not_sent_retries": 0,
+  "lease_expires_at": null,
+  "priority": 0,
+  "result": {
+    "evidence": {
+      "sha256": "2975ccbd46b6f4a46a6f262b0eefbcf1242cb3cba5df8df26fc96cb41ccd2221",
+      "screenshot": "/tmp/dreidas-discovery/worker/evidence/job_0mxqpjjtea642b80d6872e4e0-a1-reply.png"
+    },
+    "external_message_id": "tmm_0mxqpjk2s03d93b146c67d8c1"
+  },
+  "failure_reason": null,
+  "last_completed_attempt": 1,
+  "last_completed_outcome": "VERIFIED",
+  "created_at": "2026-12-16T22:34:10.317Z",
+  "updated_at": "2026-12-16T22:34:10.785Z",
+  "finished_at": "2026-12-16T22:34:10.785Z",
+  "events": [
+    {
+      "attempt_no": 1,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:34:10.503Z"
+    },
+    {
+      "attempt_no": 1,
+      "seq": 2,
+      "event_type": "MAYBE_SENT",
+      "data": {},
+      "occurred_at": "2026-12-16T22:34:10.564Z"
+    },
+    {
+      "attempt_no": 1,
+      "seq": 3,
+      "event_type": "ACTION_CONFIRMED",
+      "data": {},
+      "occurred_at": "2026-12-16T22:34:10.674Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:34:10.460Z"
+    },
+    {
+      "action": "JOB_BEGIN_SEND",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:34:10.560Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "VERIFIED",
+        "reason": null,
+        "outcome": "VERIFIED",
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:34:10.785Z"
+    }
+  ]
+}

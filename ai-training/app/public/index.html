@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreidas AI Training</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Dreidas <span>AI Training</span></div>
+    <div class="top-controls">
+      <label class="field-inline">
+        <span>Response category</span>
+        <select id="category" aria-label="Response category"></select>
+      </label>
+      <button type="button" id="newCategory" class="btn ghost">+ New category</button>
+      <button type="button" id="newTest" class="btn">New Test</button>
+    </div>
+    <div id="aiStatus" class="pill" role="status">Checking AI…</div>
+  </header>
+
+  <div id="unavailable" class="banner danger" hidden></div>
+  <div id="draftBanner" class="banner draft" hidden>
+    <div><strong id="draftTitle">Testing draft instructions.</strong> <span id="draftNote"></span></div>
+    <div class="banner-actions">
+      <button type="button" id="draftToggle" class="btn small ghost"></button>
+      <button type="button" id="draftKeep" class="btn small">Keep as permanent</button>
+      <button type="button" id="draftDiscard" class="btn small ghost">Discard draft</button>
+    </div>
+  </div>
+
+  <div id="patternsBanner" class="banner notice" hidden>
+    <div><strong id="patternsTitle"></strong> <span id="patternsSub"></span></div>
+    <div class="banner-actions">
+      <button type="button" id="patternsShow" class="btn small">Show me</button>
+    </div>
+  </div>
+
+  <main class="layout" id="layout">
+    <section class="chat" aria-label="Conversation test">
+      <div class="chat-head">
+        <div>
+          <h1 id="categoryName">…</h1>
+          <p id="categoryGoal" class="muted"></p>
+        </div>
+        <div class="chat-head-actions">
+          <button type="button" id="togglePanel" class="btn small ghost" aria-expanded="false">Instructions &amp; documents</button>
+        </div>
+      </div>
+
+      <div class="vehicle" id="vehicleCard">
+        <span class="vehicle-label">Test vehicle (made-up data)</span>
+        <select id="vehicle" aria-label="Test vehicle"></select>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button type="button" id="attach" class="icon-btn" title="Add a reference document" aria-label="Add a reference document">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5l-7.8 7.8a2 2 0 102.8 2.8l7.8-7.8a4 4 0 10-5.6-5.6l-7.8 7.8a6 6 0 108.5 8.5l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <textarea id="input" rows="1" placeholder="Type a message as the buyer…" aria-label="Buyer message"></textarea>
+        <button type="submit" id="send" class="btn">Send</button>
+        <button type="button" id="testAgain" class="btn secondary" title="Ask the AI to answer the last buyer message again with the current instructions">Test Again</button>
+      </form>
+      <input type="file" id="file" accept=".txt,.md,.pdf,.docx" hidden>
+    </section>
+
+    <aside id="panel" class="panel" aria-label="Instructions and documents" hidden>
+      <div class="panel-head">
+        <h2>What the AI is taught</h2>
+        <button type="button" id="closePanel" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div id="panelDraft" class="panel-block draft-block" hidden>
+        <h3>Draft being tested</h3>
+        <p id="panelDraftMeta" class="muted small"></p>
+        <pre id="panelDraftText" class="instructions-view"></pre>
+      </div>
+      <div class="panel-block">
+        <h3>Permanent instructions</h3>
+        <p id="panelActiveMeta" class="muted small"></p>
+        <textarea id="instructions" rows="10" aria-label="Permanent instructions"></textarea>
+        <div class="row">
+          <button type="button" id="saveInstructions" class="btn small" disabled>Save instructions</button>
+          <span id="instructionsState" class="muted small"></span>
+        </div>
+      </div>
+      <div class="panel-block">
+        <h3>Your feedback in use</h3>
+        <p id="feedbackCounts" class="muted small"></p>
+      </div>
+      <div class="panel-block" id="patternsBlock">
+        <h3>What I'm noticing</h3>
+        <p id="patternsIntro" class="muted small"></p>
+        <ul id="patternsList" class="pattern-list"></ul>
+        <button type="button" id="findPatterns" class="btn small ghost">Look for patterns</button>
+      </div>
+      <div class="panel-block">
+        <h3>Reference documents</h3>
+        <p class="muted small">Background material for this category (.txt, .md, .docx, .pdf). The AI uses it for facts and ideas; it never becomes an instruction by itself.</p>
+        <ul id="documents" class="doc-list"></ul>
+        <button type="button" id="addDocument" class="btn small ghost">Add document</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="categoryDialog">
+    <form method="dialog" id="categoryForm">
+      <h2>New category</h2>
+      <label>Name<input id="newCategoryName" maxlength="60" required placeholder="e.g. Competitor Comparisons"></label>
+      <label>What should the AI accomplish? <span class="muted">(optional)</span>
+        <textarea id="newCategoryGoal" rows="3" maxlength="1000" placeholder="e.g. When a buyer compares us to another dealer, stay positive and focus on what makes this vehicle a good choice."></textarea>
+      </label>
+      <p id="categoryError" class="error" hidden></p>
+      <div class="row end">
+        <button type="button" id="cancelCategory" class="btn ghost">Cancel</button>
+        <button type="submit" id="createCategory" class="btn">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["verdict", "commands", "failures", "skipped", "notes"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "blockedKind": { "type": "string", "enum": ["owner", "engineering", "environment"] },
+    "blockedReason": { "type": "string" },
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["command", "exitCode", "summary"],
+        "properties": {
+          "command": { "type": "string" },
+          "exitCode": { "type": "integer" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "failures": { "type": "array", "items": { "type": "string" } },
+    "skipped": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  }
+}

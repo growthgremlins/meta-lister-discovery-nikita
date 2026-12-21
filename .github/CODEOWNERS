@@ -1,0 +1,13 @@
+# Production-critical paths: a code owner reviews (CONTRIBUTING.md). Once this file is on the base branch GitHub
+# requests these reviews automatically; they become required only when ops/github/ruleset-main.json is applied
+# (require_code_owner_review). Founders keep admin bypass. The last matching line wins; all lines name both founders.
+
+/ops/                         @founder-a-gh @founder-b-gh
+/ops/release/                 @founder-a-gh @founder-b-gh
+/ops/github/                  @founder-a-gh @founder-b-gh
+/src/cloud/migrations/        @founder-a-gh @founder-b-gh
+/.github/                     @founder-a-gh @founder-b-gh
+/.claude/hooks/               @founder-a-gh @founder-b-gh
+/.claude/git-hooks/           @founder-a-gh @founder-b-gh
+/.claude/settings.json        @founder-a-gh @founder-b-gh
+/scripts/pilot-*              @founder-a-gh @founder-b-gh

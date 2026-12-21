@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stub flock (#518 tests; Git Bash has none): the backup lock on fd 9. "flock -n 9" takes it, unless a backup.sh holds
+# it (STUB_BACKUP_LOCK_HELD): then exit 1, as the real one does. "flock -u 9" lets go. Every call is logged to
+# $STUB_CALLS; the stub pg-backup reads the log to see whether the cutover still holds the lock.
+set -euo pipefail
+printf 'flock %s\n' "$*" >>"$STUB_CALLS"
+case "$*" in
+  '-n 9') [ -z "${STUB_BACKUP_LOCK_HELD:-}" ] || exit 1 ;;
+  '-u 9') ;;
+  *)
+    echo "stub flock: unexpected call: flock $*" >&2
+    exit 1
+    ;;
+esac

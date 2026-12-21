@@ -1,0 +1,282 @@
+{
+  "site": "Ridgeline Motors (fictional, synthetic content written for these tests)",
+  "note": "Hand-written. What the website_structured adapter must return for site/, field by field. {{origin}} is the fixture server's http://host:port. A locator or rule listed here must match exactly; observedAt is checked separately.",
+  "complete": true,
+  "pagesFetched": 14,
+  "vehicles": [
+    {
+      "page": "/inventory/used-2019-subaru-outback-2-5i-premium-4S4BSANC6K3212345/",
+      "edgeCase": "baseline Car; a fake vehicle in a plain <script> dataLayer push must be ignored; HTML in the description",
+      "sourceKey": "4S4BSANC6K3212345",
+      "fields": {
+        "vin": { "value": "4S4BSANC6K3212345", "provenance": "observed", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1001", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2019, "provenance": "observed", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Subaru", "provenance": "observed", "locator": "json-ld[1].brand.name" },
+        "model": { "value": "Outback", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "2.5i Premium", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": 41250, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer.value" },
+        "priceCents": { "value": 2499500, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": ["Heated front seats", "EyeSight driver assist", "Drivetrain: AWD"], "provenance": "observed", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "One-owner Outback with EyeSight & heated seats. Clean history report.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Crystal Black Silica", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": "Slate Black", "provenance": "observed", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1001/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1001/2.jpg", "position": 1 },
+            { "url": "{{origin}}/media/inventory/RM1001/3.jpg", "position": 2 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2019-subaru-outback-2-5i-premium-4S4BSANC6K3212345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2022-toyota-tacoma-trd-off-road-3TMCZ5AN1NM412345/",
+      "edgeCase": "call for price; @type Vehicle; modelDate; brand as text; relative image; no interior colour",
+      "sourceKey": "3TMCZ5AN1NM412345",
+      "fields": {
+        "vin": { "value": "3TMCZ5AN1NM412345", "provenance": "observed", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1002", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2022, "provenance": "observed", "locator": "json-ld[1].modelDate" },
+        "make": { "value": "Toyota", "provenance": "observed", "locator": "json-ld[1].brand" },
+        "model": { "value": "Tacoma", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "TRD Off-Road", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": 18900, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer.value" },
+        "priceCents": { "value": null, "provenance": "missing", "locator": "json-ld[1].offers.price", "rule": "CALL_FOR_PRICE" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "Lifted on factory suspension. Ask about our trade-in program.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Army Green", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": { "value": [{ "url": "{{origin}}/media/inventory/RM1002/1.jpg", "position": 0 }], "provenance": "observed", "locator": "json-ld[1].image" },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2022-toyota-tacoma-trd-off-road-3TMCZ5AN1NM412345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/new-2024-ford-f-150-xlt-1FTFW1E85RFA12345/",
+      "edgeCase": "missing mileage; @type [Car, Product]; numeric year; a second Car block for another page's vehicle",
+      "sourceKey": "1FTFW1E85RFA12345",
+      "fields": {
+        "vin": { "value": "1FTFW1E85RFA12345", "provenance": "observed", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1003", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2024, "provenance": "observed", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Ford", "provenance": "observed", "locator": "json-ld[1].brand.name" },
+        "model": { "value": "F-150", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "XLT SuperCrew", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "NEW", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": null, "provenance": "missing", "locator": "json-ld[1].mileageFromOdometer" },
+        "priceCents": { "value": 4187000, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": ["Tow package"], "provenance": "observed", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "Brand-new F-150 XLT with the 302A package. Window sticker available at the dealership.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Oxford White", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": "Medium Earth Gray", "provenance": "observed", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1003/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1003/2.jpg", "position": 1 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/new-2024-ford-f-150-xlt-1FTFW1E85RFA12345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2021-mazda-cx-5-touring-JM3KFBCM1M0412345/",
+      "edgeCase": "duplicate photo URLs (relative, absolute, with #fragment, ImageObject); block is an array; mileage as text",
+      "sourceKey": "JM3KFBCM1M0412345",
+      "fields": {
+        "vin": { "value": "JM3KFBCM1M0412345", "provenance": "observed", "locator": "json-ld[1][1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1004", "provenance": "observed", "locator": "json-ld[1][1].sku" },
+        "year": { "value": 2021, "provenance": "observed", "locator": "json-ld[1][1].vehicleModelDate" },
+        "make": { "value": "Mazda", "provenance": "observed", "locator": "json-ld[1][1].brand.name" },
+        "model": { "value": "CX-5", "provenance": "observed", "locator": "json-ld[1][1].model" },
+        "trim": { "value": "Touring", "provenance": "observed", "locator": "json-ld[1][1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1][1].itemCondition" },
+        "mileage": { "value": 36120, "provenance": "observed", "locator": "json-ld[1][1].mileageFromOdometer" },
+        "priceCents": { "value": 2745000, "provenance": "observed", "locator": "json-ld[1][1].offers.price" },
+        "features": { "value": ["Leather seats", "Blind-spot monitoring"], "provenance": "observed", "locator": "json-ld[1][1].additionalProperty" },
+        "description": { "value": "Low-mileage CX-5 Touring — leather, blind-spot monitoring, power liftgate.", "provenance": "observed", "locator": "json-ld[1][1].description" },
+        "exteriorColor": { "value": "Soul Red Crystal Metallic", "provenance": "observed", "locator": "json-ld[1][1].color" },
+        "interiorColor": { "value": "Black", "provenance": "observed", "locator": "json-ld[1][1].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1004/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1004/2.jpg", "position": 1 },
+            { "url": "{{origin}}/media/inventory/RM1004/3.jpg", "position": 2 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1][1].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2021-mazda-cx-5-touring-JM3KFBCM1M0412345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1][1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/certified-2020-chevrolet-equinox-lt-2GNAXUEV0L6123456/",
+      "edgeCase": "placeholder photos dropped; certified pre-owned; mileage without unit; description whitespace",
+      "sourceKey": "2GNAXUEV0L6123456",
+      "fields": {
+        "vin": { "value": "2GNAXUEV0L6123456", "provenance": "observed", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1005", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2020, "provenance": "observed", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Chevrolet", "provenance": "observed", "locator": "json-ld[1].brand" },
+        "model": { "value": "Equinox", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "LT", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "CERTIFIED", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": 52310, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer.value" },
+        "priceCents": { "value": 2199500, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "GM Certified Pre-Owned with remaining factory warranty. Two keys, floor mats.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Mosaic Black Metallic", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": "Jet Black", "provenance": "observed", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1005/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1005/2.jpg", "position": 1 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/certified-2020-chevrolet-equinox-lt-2GNAXUEV0L6123456/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2018-nissan-rogue-sv-5N1AT2MV7JC812345/",
+      "edgeCase": "invalid VIN check digit: the VIN is kept as evidence only, the stock number becomes the source key",
+      "sourceKey": "stock:RM1006",
+      "fields": {
+        "vin": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleIdentificationNumber", "rule": "INVALID_VIN: check digit is 7, expected 4" },
+        "stockNumber": { "value": "RM1006", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2018, "provenance": "observed", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Nissan", "provenance": "observed", "locator": "json-ld[1].brand.name" },
+        "model": { "value": "Rogue", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "SV", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": 61004, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer" },
+        "priceCents": { "value": 1840000, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": null, "provenance": "missing", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Gun Metallic", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": { "value": [{ "url": "{{origin}}/media/inventory/RM1006/1.jpg", "position": 0 }], "provenance": "observed", "locator": "json-ld[1].image" },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2018-nissan-rogue-sv-5N1AT2MV7JC812345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2017-jeep-wrangler-unlimited-sahara-1C4BJWDGXHL612345/",
+      "edgeCase": "SOLD badge on the page and availability SoldOut; numeric price and mileage",
+      "sourceKey": "1C4BJWDGXHL612345",
+      "fields": {
+        "vin": { "value": "1C4BJWDGXHL612345", "provenance": "observed", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1007", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": 2017, "provenance": "observed", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Jeep", "provenance": "observed", "locator": "json-ld[1].brand.name" },
+        "model": { "value": "Wrangler Unlimited", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": "Sahara", "provenance": "observed", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].itemCondition" },
+        "mileage": { "value": 77450, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer" },
+        "priceCents": { "value": 2990000, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "Sold. Thanks for your interest! Ask us about similar Wranglers.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Granite Crystal", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": "Black", "provenance": "observed", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1007/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1007/2.jpg", "position": 1 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2017-jeep-wrangler-unlimited-sahara-1C4BJWDGXHL612345/", "provenance": "observed" },
+        "availability": { "value": "SOLD", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2014-ford-escape-se-stock-RM1008/",
+      "edgeCase": "stock number but no VIN; @type Product with an Offer; condition on the offer; no model year (never guessed from the name)",
+      "sourceKey": "stock:RM1008",
+      "fields": {
+        "vin": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1008", "provenance": "observed", "locator": "json-ld[1].sku" },
+        "year": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleModelDate" },
+        "make": { "value": "Ford", "provenance": "observed", "locator": "json-ld[1].brand.name" },
+        "model": { "value": "Escape", "provenance": "observed", "locator": "json-ld[1].model" },
+        "trim": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].offers.itemCondition" },
+        "mileage": { "value": 128400, "provenance": "observed", "locator": "json-ld[1].mileageFromOdometer.value" },
+        "priceCents": { "value": 899500, "provenance": "observed", "locator": "json-ld[1].offers.price" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].additionalProperty" },
+        "description": { "value": "Trade-in, sold as-is. Runs and drives well.", "provenance": "observed", "locator": "json-ld[1].description" },
+        "exteriorColor": { "value": "Ingot Silver", "provenance": "observed", "locator": "json-ld[1].color" },
+        "interiorColor": { "value": null, "provenance": "missing", "locator": "json-ld[1].vehicleInteriorColor" },
+        "photos": { "value": [{ "url": "{{origin}}/media/inventory/RM1008/1.jpg", "position": 0 }], "provenance": "observed", "locator": "json-ld[1].image" },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2014-ford-escape-se-stock-RM1008/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].offers.availability" }
+      }
+    },
+    {
+      "page": "/inventory/used-2020-honda-cr-v-ex-7FARW2H5XLE012345/",
+      "edgeCase": "first of two VDP URLs for the same VIN; the vehicle sits in an @graph",
+      "sourceKey": "7FARW2H5XLE012345",
+      "fields": {
+        "vin": { "value": "7FARW2H5XLE012345", "provenance": "observed", "locator": "json-ld[1].@graph[2].vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1009", "provenance": "observed", "locator": "json-ld[1].@graph[2].sku" },
+        "year": { "value": 2020, "provenance": "observed", "locator": "json-ld[1].@graph[2].vehicleModelDate" },
+        "make": { "value": "Honda", "provenance": "observed", "locator": "json-ld[1].@graph[2].brand.name" },
+        "model": { "value": "CR-V", "provenance": "observed", "locator": "json-ld[1].@graph[2].model" },
+        "trim": { "value": "EX AWD", "provenance": "observed", "locator": "json-ld[1].@graph[2].vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].@graph[2].itemCondition" },
+        "mileage": { "value": 33780, "provenance": "observed", "locator": "json-ld[1].@graph[2].mileageFromOdometer.value" },
+        "priceCents": { "value": 2650000, "provenance": "observed", "locator": "json-ld[1].@graph[2].offers.price" },
+        "features": { "value": ["Apple CarPlay", "Android Auto"], "provenance": "observed", "locator": "json-ld[1].@graph[2].additionalProperty" },
+        "description": { "value": "CR-V EX with all-wheel drive and a full service history.", "provenance": "observed", "locator": "json-ld[1].@graph[2].description" },
+        "exteriorColor": { "value": "Sonic Gray Pearl", "provenance": "observed", "locator": "json-ld[1].@graph[2].color" },
+        "interiorColor": { "value": "Gray", "provenance": "observed", "locator": "json-ld[1].@graph[2].vehicleInteriorColor" },
+        "photos": {
+          "value": [
+            { "url": "{{origin}}/media/inventory/RM1009/1.jpg", "position": 0 },
+            { "url": "{{origin}}/media/inventory/RM1009/2.jpg", "position": 1 }
+          ],
+          "provenance": "observed",
+          "locator": "json-ld[1].@graph[2].image"
+        },
+        "sourceUrl": { "value": "{{origin}}/inventory/used-2020-honda-cr-v-ex-7FARW2H5XLE012345/", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].@graph[2].offers.availability" }
+      }
+    },
+    {
+      "page": "/vehicles/2020-honda-cr-v-ex-awd.html",
+      "edgeCase": "second VDP URL for the same VIN (both returned; sync flags the duplicate); a top-level Offer with itemOffered; a microdata Car for another vehicle is ignored because JSON-LD is present",
+      "sourceKey": "7FARW2H5XLE012345",
+      "fields": {
+        "vin": { "value": "7FARW2H5XLE012345", "provenance": "observed", "locator": "json-ld[1].itemOffered.vehicleIdentificationNumber" },
+        "stockNumber": { "value": "RM1009", "provenance": "observed", "locator": "json-ld[1].itemOffered.sku" },
+        "year": { "value": 2020, "provenance": "observed", "locator": "json-ld[1].itemOffered.vehicleModelDate" },
+        "make": { "value": "Honda", "provenance": "observed", "locator": "json-ld[1].itemOffered.brand" },
+        "model": { "value": "CR-V", "provenance": "observed", "locator": "json-ld[1].itemOffered.model" },
+        "trim": { "value": "EX AWD", "provenance": "observed", "locator": "json-ld[1].itemOffered.vehicleConfiguration" },
+        "condition": { "value": "USED", "provenance": "observed", "locator": "json-ld[1].itemOffered.itemCondition" },
+        "mileage": { "value": 33780, "provenance": "observed", "locator": "json-ld[1].itemOffered.mileageFromOdometer.value" },
+        "priceCents": { "value": 2650000, "provenance": "observed", "locator": "json-ld[1].price" },
+        "features": { "value": null, "provenance": "missing", "locator": "json-ld[1].itemOffered.additionalProperty" },
+        "description": { "value": null, "provenance": "missing", "locator": "json-ld[1].itemOffered.description" },
+        "exteriorColor": { "value": "Sonic Gray Pearl", "provenance": "observed", "locator": "json-ld[1].itemOffered.color" },
+        "interiorColor": { "value": "Gray", "provenance": "observed", "locator": "json-ld[1].itemOffered.vehicleInteriorColor" },
+        "photos": { "value": [{ "url": "{{origin}}/media/inventory/RM1009/1.jpg", "position": 0 }], "provenance": "observed", "locator": "json-ld[1].itemOffered.image" },
+        "sourceUrl": { "value": "{{origin}}/vehicles/2020-honda-cr-v-ex-awd.html", "provenance": "observed" },
+        "availability": { "value": "AVAILABLE", "provenance": "observed", "locator": "json-ld[1].availability" }
+      }
+    }
+  ]
+}

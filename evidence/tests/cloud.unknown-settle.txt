@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > yes: the id Publish gave is the listing the box then saw, whatever differs in its text (the four live posts) 2ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > yes: a later look sees the id Publish gave 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > yes, and never no: the box read the id on the account after Publish, even when no later look finds it 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > neither yes nor no: another listing was seen in its place, or the id already belongs to another post 1ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > yes: Publish gave no id, none was there before, and one is there now that belongs to no other post 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > no: three looks in a row without it, the last at least three hours later 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > a look that could not read the page is no answer: it neither counts nor breaks the row 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > a look that saw something starts the count again 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a post > a removed account can not be looked at again: its last looks decide (the November post); never looked at stays open 0ms
+ ✓ test/cloud.unknown-settle.test.ts > decideUnknown: a reply > no: three looks in a row without it, the last at least an hour later (a buyer is waiting) 0ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep settles what is already known > a post whose id was seen becomes posted without another look: listing LIVE with its id and link, the difference kept as a note, its card and waiting look closed 75ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep settles what is already known > a waiting look is cancelled with the job it was for 46ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep settles what is already known > a listing another post of the account already has is not taken for this one 91ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep settles what is already known > two unknown posts of the same car at the same price: one listing is not enough to say which 98ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > one UNKNOWN is enough to look; three spaced looks without it are a no, and the post goes back to be planned, not straight out 181ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > after three looks without an answer staff get a card, and it goes on looking every six hours 133ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > a card closes by itself once its job is settled some other way 70ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > the post of a removed account closes from its last looks, and nothing new is asked of that account 102ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > a take-down that did not happen leaves the listing live and queues nothing by itself: the planner asks again, through its gate 159ms
+ ✓ test/cloud.unknown-settle.test.ts > the sweep keeps looking until it knows > an id that is another post's is left for staff: no error on every sweep 80ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  21:44:38
+   Duration  4.04s (transform 428ms, setup 290ms, import 541ms, tests 3.09s, environment 0ms)
+

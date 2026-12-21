@@ -1,0 +1,458 @@
+#!/usr/bin/env bash
+# Stub docker for test/ops.pg-cutover.test.ts (#518): pg-cutover.sh install | cutover | rollback. Never a real docker.
+# Every call is logged as one line ("docker <args>") to $STUB_CALLS. State lives in $STUB_STATE:
+#   images                         "<ref> <id>" lines: the images that exist
+#   c/<name>/                      a container: image, running, exit, net (its networks, space-separated), ports, memory,
+#                                  env, kind (cloud|pg), db (pg|pglite), listening (its "cloud listening" line), cmd (what
+#                                  follows the image)
+#   n/<net>                        "true" for an --internal network, "false" otherwise (network create, connect,
+#                                  disconnect and rm keep it and the containers' net files)
+#   v/<volume>                     a volume that exists
+#   pg/<container>/                a PostgreSQL server: password (the metalister role's), super (the superuser's, from
+#                                  the read-only file POSTGRES_PASSWORD_FILE names), db ("UTF8 C C.UTF-8"), set ("true" after the GRANT),
+#                                  nosuper ("true" for NOSUPERUSER), rows (rows in the database), jobs ("job_id attempt_no")
+#   jobs                           the PGlite jobs a copy brings ("job_id attempt_no" lines)
+#   summary, summary.pg            what the baseline prints on PGlite and on PostgreSQL (summary.pg defaults to summary)
+# Knobs (environment): STUB_NO_COPY_TOOL, STUB_COPY_EXIT, STUB_CLOUD_FAIL, STUB_STOP_EXIT, STUB_NO_INIT_LINE,
+# STUB_PG_DOWN (psql over TCP fails), STUB_NO_LOCK (no session holds the one-cloud lock), STUB_INVENTORY_RUNNING (the baseline's running inventory runs), STUB_API_DOWN.
+set -euo pipefail
+S="$STUB_STATE"
+C="$S/c"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+printf 'docker %s\n' "$*" >>"$STUB_CALLS"
+odd() {
+  echo "stub docker: unexpected call: docker $*" >&2
+  exit 1
+}
+nosuch() {
+  echo "Error: No such object: $1" >&2
+  exit 1
+}
+exists() { [ -d "$C/$1" ]; }
+running() { exists "$1" && [ "$(cat "$C/$1/running")" = true ]; }
+get() { cat "$C/$1/$2" 2>/dev/null || true; }
+# on_net <container> <net>: the container is attached to that network (one of its networks).
+on_net() { case " $(get "$1" net | tr '\n' ' ') " in *" $2 "*) return 0 ;; *) return 1 ;; esac; }
+img_id() { awk -v t="$1" '$1 == t || $2 == t { print $2; exit }' "$S/images"; }
+
+# url_problem <url> <network>: why a postgres:// URL would not connect from that network; nothing when it would.
+url_problem() {
+  local url="$1" net="$2" rest user pw host
+  case "$url" in postgres://*) ;; *)
+    echo "not a postgres:// URL"
+    return
+    ;;
+  esac
+  rest="${url#postgres://}"
+  user="${rest%%:*}"
+  rest="${rest#*:}"
+  pw="${rest%%@*}"
+  rest="${rest#*@}"
+  host="${rest%%:*}"
+  if ! running "$host" || [ "$(get "$host" kind)" != pg ]; then
+    echo "getaddrinfo ENOTFOUND $host"
+    return
+  fi
+  if ! on_net "$host" "$net"; then
+    echo "getaddrinfo ENOTFOUND $host (not on the network $net)"
+    return
+  fi
+  if [ "$user" != metalister ] || [ "$pw" != "$(cat "$S/pg/$host/password" 2>/dev/null || true)" ]; then
+    echo "password authentication failed for user \"$user\""
+  fi
+}
+
+case "${1:-}" in
+  inspect)
+    [ "${2:-}" = -f ] || odd "$@"
+    f="$3"
+    c="$4"
+    exists "$c" || nosuch "$c"
+    case "$f" in
+      '{{.State.Running}}') get "$c" running ;;
+      '{{.State.ExitCode}}') cat "$C/$c/exit" 2>/dev/null || echo 0 ;;
+      '{{.Image}}') if [ -f "$C/$c/imageid" ]; then get "$c" imageid; else img_id "$(get "$c" image)"; fi ;;
+      '{{.Config.Image}}') get "$c" image ;;
+      '{{.HostConfig.Memory}}')
+        case "$(get "$c" memory)" in 2g) echo 2147483648 ;; '') echo 0 ;; *) get "$c" memory ;; esac
+        ;;
+      *NetworkSettings.Networks*) printf '%s \n' "$(get "$c" net)" ;;
+      *'.Config.Env'*) get "$c" env ;;
+      *) odd "$@" ;;
+    esac
+    ;;
+  image)
+    [ "${2:-}" = inspect ] && [ "${3:-}" = -f ] && [ "${4:-}" = '{{.Id}}' ] || odd "$@"
+    id="$(img_id "$5")"
+    [ -n "$id" ] || {
+      echo "Error: No such image: $5" >&2
+      exit 1
+    }
+    echo "$id"
+    ;;
+  network)
+    case "${2:-}" in
+      inspect)
+        [ "${3:-}" = -f ] && [ "${4:-}" = '{{.Internal}}' ] || odd "$@"
+        [ -f "$S/n/$5" ] || nosuch "$5"
+        cat "$S/n/$5"
+        ;;
+      create)
+        if [ "${3:-}" = --internal ]; then internal=true name="$4"; else internal=false name="$3"; fi
+        [ ! -f "$S/n/$name" ] || {
+          echo "Error response from daemon: network with name $name already exists" >&2
+          exit 1
+        }
+        mkdir -p "$S/n"
+        echo "$internal" >"$S/n/$name"
+        echo "net-$name"
+        ;;
+      connect)
+        [ "$#" -eq 4 ] || odd "$@"
+        [ -f "$S/n/$3" ] || {
+          echo "Error response from daemon: network $3 not found" >&2
+          exit 1
+        }
+        exists "$4" || nosuch "$4"
+        ! on_net "$4" "$3" || {
+          echo "Error response from daemon: endpoint with name $4 already exists in network $3" >&2
+          exit 1
+        }
+        nets="$(get "$4" net | tr '\n' ' ')"
+        echo "${nets% } $3" | sed 's/^ //' >"$C/$4/net"
+        ;;
+      disconnect)
+        [ "$#" -eq 4 ] || odd "$@"
+        exists "$4" || nosuch "$4"
+        on_net "$4" "$3" || {
+          echo "Error response from daemon: container $4 is not connected to network $3" >&2
+          exit 1
+        }
+        nets=""
+        for n in $(get "$4" net); do [ "$n" = "$3" ] || nets="$nets${nets:+ }$n"; done
+        echo "$nets" >"$C/$4/net"
+        ;;
+      rm)
+        [ "$#" -eq 3 ] || odd "$@"
+        [ -f "$S/n/$3" ] || {
+          echo "Error response from daemon: network $3 not found" >&2
+          exit 1
+        }
+        for d in "$C"/*/; do
+          [ -d "$d" ] || continue
+          d="${d%/}"
+          ! on_net "${d##*/}" "$3" || {
+            echo "Error response from daemon: error while removing network: network $3 has active endpoints (${d##*/})" >&2
+            exit 1
+          }
+        done
+        rm -f -- "$S/n/$3"
+        echo "$3"
+        ;;
+      *) odd "$@" ;;
+    esac
+    ;;
+  volume)
+    case "${2:-}" in
+      inspect)
+        [ -e "$S/v/${*: -1}" ] || nosuch "${*: -1}"
+        echo "${*: -1}"
+        ;;
+      create)
+        mkdir -p "$S/v"
+        : >"$S/v/$3"
+        echo "$3"
+        ;;
+      *) odd "$@" ;;
+    esac
+    ;;
+  port)
+    exists "$2" || nosuch "$2"
+    for p in $(get "$2" ports); do echo "${p##*:}/tcp -> 0.0.0.0:${p%%:*}"; done
+    ;;
+  logs)
+    c="${*: -1}"
+    exists "$c" || nosuch "$c"
+    if [ "$(get "$c" kind)" = pg ]; then
+      echo 'initdb: warning: enabling "trust" authentication for local connections'
+      [ -n "${STUB_NO_INIT_LINE:-}" ] || echo 'PostgreSQL init process complete; ready for start up.'
+    else
+      get "$c" listening
+    fi
+    ;;
+  stop)
+    [ "${2:-}" = -t ] || odd "$@"
+    c="$4"
+    exists "$c" || nosuch "$c"
+    echo false >"$C/$c/running"
+    echo "${STUB_STOP_EXIT:-0}" >"$C/$c/exit"
+    echo "$c"
+    ;;
+  start)
+    exists "$2" || nosuch "$2"
+    echo true >"$C/$2/running"
+    echo 0 >"$C/$2/exit"
+    echo "$2"
+    ;;
+  rm)
+    [ "$#" -eq 2 ] || odd "$@"
+    exists "$2" || nosuch "$2"
+    ! running "$2" || {
+      echo "Error response from daemon: cannot remove container \"/$2\": container is running" >&2
+      exit 1
+    }
+    rm -rf -- "${C:?}/$2"
+    echo "$2"
+    ;;
+  run)
+    rm -f "$S/.last-data"
+    shift
+    name="" net=bridge detached="" remove="" ports="" envfile="" memory="" copymount=""
+    envs=()
+    vols=()
+    while [ $# -gt 0 ] && [[ "$1" == -* ]]; do
+      case "$1" in
+        --name) name="$2" && shift 2 ;;
+        --network) net="$2" && shift 2 ;;
+        -d) detached=1 && shift ;;
+        --rm) remove=1 && shift ;;
+        -e | --env)
+          if [[ "$2" == *=* ]]; then envs+=("$2"); else
+            v="$2"
+            envs+=("$v=${!v-}")
+          fi
+          shift 2
+          ;;
+        --env-file) envfile="$2" && shift 2 ;;
+        -p) ports="$ports$2 " && shift 2 ;;
+        -v)
+          vols+=("$2")
+          case "$2" in *:/copy) copymount="${2%:/copy}" ;; esac
+          case "$2" in *:/data | *:/data:*) data="${2%%:/data*}" && echo "$data" >"$S/.last-data" ;; esac
+          shift 2
+          ;;
+        --memory) memory="$2" && shift 2 ;;
+        --restart | --user | --log-opt | --log-driver) shift 2 ;;
+        --init | --log-driver=* | --log-opt=*) shift ;;
+        *) odd run "$@" ;;
+      esac
+    done
+    image="$1"
+    shift
+    [ "$net" = none ] || [ -f "$S/n/$net" ] || {
+      echo "docker: Error response from daemon: network $net not found." >&2
+      exit 125
+    }
+    [ -n "$(img_id "$image")" ] || {
+      echo "docker: Error response from daemon: pull access denied for $image" >&2
+      exit 125
+    }
+    env=""
+    if [ -n "$envfile" ]; then
+      [ -f "$envfile" ] || {
+        echo "docker: open $envfile: no such file or directory" >&2
+        exit 125
+      }
+      env="$(grep -v '^[[:space:]]*#' "$envfile" | grep '=' || true)"
+    fi
+    for e in ${envs[@]+"${envs[@]}"}; do env="$env${env:+
+}$e"; done
+    if [ -n "$remove" ]; then
+      # The copy tool: COPY_TARGET_URL handed over by name, the working copy at /copy, on the database's network.
+      case " $* " in *' dist/cloud/db/copy-to-postgres-cli.js --from /copy/pglite --to-env COPY_TARGET_URL '*) ;; *) odd run "$image" "$@" ;; esac
+      [ -n "$copymount" ] && [ -f "$copymount/pglite/PG_VERSION" ] || {
+        echo "stub docker: the copy tool needs the working copy at /copy/pglite" >&2
+        exit 1
+      }
+      url="$(printf '%s\n' "$env" | sed -n 's/^COPY_TARGET_URL=//p' | tail -n 1)"
+      problem="$(url_problem "$url" "$net")"
+      if [ -n "$problem" ]; then
+        echo "[copy-to-postgres] cannot connect to the target: $problem" >&2
+        exit 2
+      fi
+      host="${url#*@}"
+      host="${host%%:*}"
+      code="${STUB_COPY_EXIT:-0}"
+      if [ "$code" != 0 ]; then
+        printf '{"tool":"copy-to-postgres","outcome":"mismatch","exit_code":%s}\n' "$code"
+        exit "$code"
+      fi
+      echo 42 >"$S/pg/$host/rows"
+      cp "$S/jobs" "$S/pg/$host/jobs"
+      printf '{"tool":"copy-to-postgres","outcome":"match","tables":3,"exit_code":0}\n'
+      echo '[copy-to-postgres] /copy/pglite -> postgres (stub)' >&2
+      exit 0
+    fi
+    [ -n "$detached" ] && [ -n "$name" ] || odd run "$@"
+    [ ! -d "$C/$name" ] || {
+      echo "docker: Error response from daemon: Conflict. The container name \"/$name\" is already in use" >&2
+      exit 125
+    }
+    mkdir -p "$C/$name"
+    echo "$image" >"$C/$name/image"
+    echo "$net" >"$C/$name/net"
+    printf '%s' "$ports" >"$C/$name/ports"
+    echo "$memory" >"$C/$name/memory"
+    printf '%s\n' "$env" >"$C/$name/env"
+    echo "$*" >"$C/$name/cmd"
+    echo 0 >"$C/$name/exit"
+    case "$image" in
+      postgres@*)
+        echo pg >"$C/$name/kind"
+        # The superuser password: only from a read-only mounted file named by POSTGRES_PASSWORD_FILE.
+        super=""
+        pf="$(printf '%s\n' "$env" | sed -n 's/^POSTGRES_PASSWORD_FILE=//p')"
+        for m in ${vols[@]+"${vols[@]}"}; do
+          case "$m" in *":$pf:ro") super="$(cat "${m%":$pf:ro"}")" ;; esac
+        done
+        [ -n "$super" ] || {
+          echo 'Error: Database is uninitialized and superuser password is not specified.' >"$C/$name/listening"
+          echo false >"$C/$name/running"
+          echo 1 >"$C/$name/exit"
+          echo "id-$name"
+          exit 0
+        }
+        mkdir -p "$S/pg/$name"
+        printf '%s' "$super" >"$S/pg/$name/super"
+        echo true >"$C/$name/running"
+        ;;
+      *)
+        echo cloud >"$C/$name/kind"
+        url="$(printf '%s\n' "$env" | sed -n 's/^DATABASE_URL=//p' | tail -n 1)"
+        problem=""
+        if [ -n "${STUB_CLOUD_FAIL:-}" ]; then problem="stub failure"; fi
+        if [ -n "$url" ]; then
+          db=pg applied='[]'
+          [ -n "$problem" ] || problem="$(url_problem "$url" "$net")"
+        else
+          db=pglite applied='[]'
+          [ -f "$(cat "$S/.last-data")/pglite/PG_VERSION" ] || applied='["0001_init","0002_jobs"]'
+        fi
+        echo "$db" >"$C/$name/db"
+        if [ -n "$problem" ]; then
+          printf '{"level":"error","msg":"cloud failed to start","error":"%s"}\n' "$problem" >"$C/$name/listening"
+          echo false >"$C/$name/running"
+          echo 1 >"$C/$name/exit"
+        else
+          printf '{"level":"info","msg":"cloud listening","url":"https://0.0.0.0:8443","db":"%s","migrations_applied":%s,"tls":true}\n' "$db" "$applied" >"$C/$name/listening"
+          echo true >"$C/$name/running"
+        fi
+        ;;
+    esac
+    echo "id-$name"
+    ;;
+  exec)
+    shift
+    byname=()
+    while [ $# -gt 0 ] && [[ "$1" == -* ]]; do
+      case "$1" in
+        -i) shift ;;
+        -e) byname+=("$2") && shift 2 ;;
+        *) odd exec "$@" ;;
+      esac
+    done
+    c="$1"
+    shift
+    running "$c" || {
+      echo "Error response from daemon: container $c is not running" >&2
+      exit 1
+    }
+    tool="$1"
+    shift
+    case "$tool" in
+      pg_isready) exit 0 ;;
+      test)
+        [ "$*" = '-f dist/cloud/db/copy-to-postgres-cli.js' ] || odd exec "$c" test "$@"
+        [ -z "${STUB_NO_COPY_TOOL:-}" ]
+        ;;
+      node)
+        [ "${1:-}" = -e ] || odd exec "$c" node "$@"
+        mode="$3"
+        if [ "$mode" = baseline ]; then
+          cat >/dev/null
+          [ -z "${STUB_API_DOWN:-}" ] || exit 1
+          f="$S/summary"
+          if [ "$(get "$c" db)" = pg ] && [ -f "$S/summary.pg" ]; then f="$S/summary.pg"; fi
+          cat "$f"
+          echo "inventory_runs_running ${STUB_INVENTORY_RUNNING:-0}"
+        else
+          if [ "$mode" != none ]; then cat >/dev/null; fi
+          exec bash "$HERE/api.sh" "$4"
+        fi
+        ;;
+      psql)
+        sql="" tcp="" user=""
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            -c) sql="$2" && shift 2 ;;
+            -h) tcp="$2" && shift 2 ;;
+            -U) user="$2" && shift 2 ;;
+            -f)
+              [ "$2" = - ] || odd exec "$c" psql "$@"
+              sql="$(cat)"
+              shift 2
+              ;;
+            -d | -v | -F) shift 2 ;;
+            *) shift ;;
+          esac
+        done
+        P_="$S/pg/$c"
+        if [ -n "$tcp" ]; then
+          [ -z "${STUB_PG_DOWN:-}" ] || {
+            echo 'psql: error: connection to server at "127.0.0.1", port 5432 failed: Connection refused' >&2
+            exit 2
+          }
+          pw=""
+          for e in ${byname[@]+"${byname[@]}"}; do if [ "$e" = PGPASSWORD ]; then pw="${PGPASSWORD-}"; fi; done
+          [ "$user" = metalister ] && [ -n "$pw" ] && [ "$pw" = "$(cat "$P_/password" 2>/dev/null || true)" ] || {
+            echo "psql: error: FATAL:  password authentication failed for user \"$user\"" >&2
+            exit 2
+          }
+        fi
+        case "$sql" in
+          *'CREATE ROLE'*)
+            case "$sql" in *"SET log_statement = 'none'"*) ;; *)
+              echo 'stub docker: CREATE ROLE without log_statement off would log the password' >&2
+              exit 1
+              ;;
+            esac
+            pw="$(printf '%s\n' "$sql" | sed -n "s/.*PASSWORD '\([^']*\)'.*/\1/p")"
+            printf '%s' "$pw" >"$P_/password"
+            case "$sql" in *NOSUPERUSER*) echo true >"$P_/nosuper" ;; esac
+            case "$sql" in *"ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C.UTF-8'"*) echo 'UTF8 C C.UTF-8' >"$P_/db" ;; esac
+            case "$sql" in *'GRANT SET ON PARAMETER session_replication_role TO metalister'*) echo true >"$P_/set" ;; esac
+            ;;
+          *query_to_xml*) cat "$P_/rows" 2>/dev/null || echo 0 ;;
+          *max_wal_size*)
+            cmd="$(get "$c" cmd)"
+            for k in max_wal_size checkpoint_timeout shared_buffers; do
+              v="$(printf '%s\n' "$cmd" | tr ' ' '\n' | sed -n "s/^$k=//p")"
+              printf '%s ' "${v:-default}"
+            done | sed 's/ $//'
+            echo
+            ;;
+          *pg_encoding_to_char*) cat "$P_/db" 2>/dev/null || true ;;
+          *rolsuper*)
+            if [ -f "$P_/nosuper" ]; then printf false; else printf true; fi
+            printf ' %s\n' "$(cat "$P_/set" 2>/dev/null || echo false)"
+            ;;
+          *pg_tables*) echo 0 ;;
+          *'FROM jobs'*) cat "$P_/jobs" 2>/dev/null || true ;;
+          *pg_locks*)
+            n=0
+            for d in "$C"/*/; do
+              d="${d%/}"
+              d="${d##*/}"
+              if running "$d" && [ "$(get "$d" db)" = pg ]; then n=$((n + 1)); fi
+            done
+            [ -z "${STUB_NO_LOCK:-}" ] || n=0
+            echo "$n"
+            ;;
+          *) odd exec "$c" psql -c "$sql" ;;
+        esac
+        ;;
+      *) odd exec "$c" "$tool" "$@" ;;
+    esac
+    ;;
+  *) odd "$@" ;;
+esac

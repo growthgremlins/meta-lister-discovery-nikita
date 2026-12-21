@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > is refused while a job is CLAIMED or SENDING, and the page says it waits for the job 134ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > refuses operators on both routes and shows them no control 120ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > needs the admin's own open full view of that account, and a worker that can take control 185ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > holds the account: no job is handed out, input is forwarded, Give back ends it and the job then runs once 650ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > forwards input within the sign-in viewer's limits (40 a second, burst 80) 351ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > ends a hold idle for 10 minutes or past 30 minutes as the system, with the reason 69ms
+ ✓ test/cloud.take-control.test.ts > take control (D44 part 2, liv-3) > retries and resends nothing: an UNKNOWN job stays UNKNOWN through take control and Give back 68ms
+ ✓ test/cloud.take-control.test.ts > take control timers (short idle time and cap for the test) > ends the hold after the idle time without input 1148ms
+ ✓ test/cloud.take-control.test.ts > take control 30 minute cap (short cap for the test) > ends the hold at the cap even while input keeps coming 2138ms
+ ✓ test/cloud.take-control.test.ts > take control across a cloud restart > keeps the hold, and the account held, when the cloud restarts 156ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  21:44:23
+   Duration  14.71s (transform 1.48s, setup 297ms, import 1.90s, tests 12.40s, environment 0ms)
+

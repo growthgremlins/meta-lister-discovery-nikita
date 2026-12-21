@@ -1,0 +1,233 @@
+[
+  {
+    "job_id": "job_0mxqp467v6507d1d939fe01b2",
+    "kind": "SYNC_INBOX",
+    "account": "casey.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:22:12.855Z",
+    "finished_at": "2026-12-16T22:22:13.053Z"
+  },
+  {
+    "job_id": "job_0mxqp468074b4854f6840ef48",
+    "kind": "SYNC_INBOX",
+    "account": "jordan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:22:12.861Z",
+    "finished_at": "2026-12-16T22:22:13.267Z"
+  },
+  {
+    "job_id": "job_0mxqp4684f0883e5de7cb9e6d",
+    "kind": "SYNC_INBOX",
+    "account": "riley.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:22:12.865Z",
+    "finished_at": "2026-12-16T22:22:13.472Z"
+  },
+  {
+    "job_id": "job_0mxqp46881d6bb5938b7213a1",
+    "kind": "SYNC_INBOX",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:22:12.869Z",
+    "finished_at": "2026-12-16T22:22:13.681Z"
+  },
+  {
+    "job_id": "job_0mxqpbl5h324740bc31e8c181",
+    "kind": "CREATE_LISTING",
+    "account": "casey.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:27:58.786Z",
+    "finished_at": "2026-12-16T22:27:59.464Z"
+  },
+  {
+    "job_id": "job_0mxqpbl5y1ca6c35bf633746b",
+    "kind": "CREATE_LISTING",
+    "account": "jordan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:27:58.810Z",
+    "finished_at": "2026-12-16T22:27:59.687Z"
+  },
+  {
+    "job_id": "job_0mxqpbl6n4f9c2feb45179be7",
+    "kind": "CREATE_LISTING",
+    "account": "riley.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:27:58.836Z",
+    "finished_at": "2026-12-16T22:28:00.056Z"
+  },
+  {
+    "job_id": "job_0mxqpbl7qc894b0719aa43810",
+    "kind": "CREATE_LISTING",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:27:58.875Z",
+    "finished_at": "2026-12-16T22:28:00.258Z"
+  },
+  {
+    "job_id": "job_0mxqpbp2vcb851efa4617191d",
+    "kind": "SYNC_INBOX",
+    "account": "casey.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:28:03.891Z",
+    "finished_at": "2026-12-16T22:28:04.235Z"
+  },
+  {
+    "job_id": "job_0mxqpd0v7cf39fbc5b6e1bd3d",
+    "kind": "SYNC_INBOX",
+    "account": "jordan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:29:05.823Z",
+    "finished_at": "2026-12-16T22:29:06.064Z"
+  },
+  {
+    "job_id": "job_0mxqpd0vc8ea642cf420ac2c0",
+    "kind": "SYNC_INBOX",
+    "account": "riley.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:29:05.829Z",
+    "finished_at": "2026-12-16T22:29:06.267Z"
+  },
+  {
+    "job_id": "job_0mxqpd0vg776b2eccbccdf75e",
+    "kind": "SYNC_INBOX",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:29:05.833Z",
+    "finished_at": "2026-12-16T22:29:06.469Z"
+  },
+  {
+    "job_id": "job_0mxqpd17c113491f658caf428",
+    "kind": "SEND_REPLY",
+    "account": "riley.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:29:06.257Z",
+    "finished_at": "2026-12-16T22:29:06.762Z"
+  },
+  {
+    "job_id": "job_0mxqpd1cxa7808ea63b1d0bd4",
+    "kind": "SEND_REPLY",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:29:06.459Z",
+    "finished_at": "2026-12-16T22:29:06.962Z"
+  },
+  {
+    "job_id": "job_0mxqph1b83125f41033244195",
+    "kind": "CREATE_LISTING",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "UNKNOWN",
+    "created_at": "2026-12-16T22:32:13.023Z",
+    "finished_at": "2026-12-16T22:32:15.053Z"
+  },
+  {
+    "job_id": "job_0mxqph2khe7812ae596be54f8",
+    "kind": "VERIFY_OPERATION",
+    "account": "morgan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:32:14.651Z",
+    "finished_at": "2026-12-16T22:32:15.053Z"
+  },
+  {
+    "job_id": "job_0mxqph3ij5947fb0dbb651c24",
+    "kind": "CREATE_LISTING",
+    "account": "morgan.demo",
+    "state": "QUEUED",
+    "attempt_no": 1,
+    "failure_reason": "ACCOUNT_NOT_READY",
+    "last_completed_outcome": "FAILED_NOT_SENT",
+    "created_at": "2026-12-16T22:32:15.878Z",
+    "finished_at": null
+  },
+  {
+    "job_id": "job_0mxqph7tn2ba3a45e85421c92",
+    "kind": "SYNC_INBOX",
+    "account": "riley.demo",
+    "state": "FAILED",
+    "attempt_no": 4,
+    "failure_reason": "NETWORK_BEFORE_SEND",
+    "last_completed_outcome": "FAILED_NOT_SENT",
+    "created_at": "2026-12-16T22:32:21.462Z",
+    "finished_at": "2026-12-16T22:32:22.222Z"
+  },
+  {
+    "job_id": "job_0mxqph8lt6b5ba2b08d0cb246",
+    "kind": "SYNC_INBOX",
+    "account": "riley.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:32:22.478Z",
+    "finished_at": "2026-12-16T22:32:22.713Z"
+  },
+  {
+    "job_id": "job_0mxqpjgcx685ebf4619232da8",
+    "kind": "SYNC_INBOX",
+    "account": "casey.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:34:05.838Z",
+    "finished_at": "2026-12-16T22:34:05.988Z"
+  },
+  {
+    "job_id": "job_0mxqpjjtea642b80d6872e4e0",
+    "kind": "SEND_REPLY",
+    "account": "jordan.demo",
+    "state": "VERIFIED",
+    "attempt_no": 1,
+    "failure_reason": null,
+    "last_completed_outcome": "VERIFIED",
+    "created_at": "2026-12-16T22:34:10.317Z",
+    "finished_at": "2026-12-16T22:34:10.785Z"
+  }
+]

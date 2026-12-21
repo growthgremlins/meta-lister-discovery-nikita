@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stub (#465 tests): the filesystem UUID of the backup disk (STUB_UUID replaces it).
+echo "${STUB_UUID:-00000000-0000-4000-8000-0000000000d1}"

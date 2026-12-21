@@ -1,0 +1,896 @@
+{
+  "site": "Lakeside Auto Sales (fictional, synthetic content written for these tests)",
+  "note": "Hand-written. What the website_html adapter returns for site/ with the config in test/inventory.extract-html.test.ts, page pagination. \"listing\" is the result page a card was read from; a field located \"card: ...\" carries that page as its evidence url, one located \"vdp: ...\" the vehicle page. {{origin}} is the fixture server's http://host:port.",
+  "complete": true,
+  "pagesFetched": 13,
+  "errors": [
+    {
+      "code": "RECORD_INVALID",
+      "url": "{{origin}}/inventory/?page=2"
+    }
+  ],
+  "vehicles": [
+    {
+      "page": "/inventory/used-2018-honda-civic-ex-la1001.html",
+      "listing": "/inventory/?page=1",
+      "edgeCase": "baseline; gallery listed out of order, sorted by data-index; photos lazy-loaded through data-src",
+      "sourceKey": "2HGFC2F55JH5L1001",
+      "fields": {
+        "vin": {
+          "value": "2HGFC2F55JH5L1001",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1001",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2018,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Honda",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Civic",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "EX",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 42310,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 1899500,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "Backup Camera",
+            "Apple CarPlay",
+            "Heated Front Seats"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "One-owner Civic with a clean history report.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Crystal Black Pearl",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Black Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1001-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/img/la1001-2.jpg",
+              "position": 1
+            },
+            {
+              "url": "{{origin}}/img/la1001-3.jpg",
+              "position": 2
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2018-honda-civic-ex-la1001.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2016-ford-fusion-se-la1002.html",
+      "listing": "/inventory/?page=1",
+      "edgeCase": "call for price on card and page: no price, never guessed",
+      "sourceKey": "3FA6P0H77GR2L1002",
+      "fields": {
+        "vin": {
+          "value": "3FA6P0H77GR2L1002",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1002",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2016,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Ford",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Fusion",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "SE",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 61450,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "vdp: .vdp-price",
+          "rule": "CALL_FOR_PRICE"
+        },
+        "features": {
+          "value": [
+            "Bluetooth",
+            "Rear Camera"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Recent tires and brakes.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Magnetic Gray",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Charcoal Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1002-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/img/la1002-2.jpg",
+              "position": 1
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2016-ford-fusion-se-la1002.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2020-toyota-corolla-le-la1003.html",
+      "listing": "/inventory/?page=1",
+      "edgeCase": "odometer in kilometres: converted by the stated rule (inferred)",
+      "sourceKey": "4T1B11HK3LU8L1003",
+      "fields": {
+        "vin": {
+          "value": "4T1B11HK3LU8L1003",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1003",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2020,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Toyota",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Corolla",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "LE",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 29826,
+          "provenance": "inferred",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td",
+          "rule": "kilometres converted to miles (x 0.621371)"
+        },
+        "priceCents": {
+          "value": 1725000,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "Lane Departure Alert",
+            "Adaptive Cruise Control"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Imported from Canada; the odometer reads in kilometres.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Classic Silver",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Gray Fabric",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1003-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2020-toyota-corolla-le-la1003.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2015-chevrolet-silverado-1500-la1004.html",
+      "listing": "/inventory/?page=1",
+      "edgeCase": "no VIN on the page: keyed by stock number",
+      "sourceKey": "stock:LA1004",
+      "fields": {
+        "vin": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1004",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2015,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Chevrolet",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Silverado 1500",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "LT",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 98700,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 2190000,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "Tow Package",
+            "Four-Wheel Drive"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Work-ready pickup.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Summit White",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Jet Black Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1004-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/img/la1004-2.jpg",
+              "position": 1
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2015-chevrolet-silverado-1500-la1004.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2019-hyundai-elantra-sel-la1005.html",
+      "listing": "/inventory/?page=2",
+      "edgeCase": "VIN with a wrong check digit: kept as evidence, keyed by stock number",
+      "sourceKey": "stock:LA1005",
+      "fields": {
+        "vin": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td",
+          "rule": "INVALID_VIN: check digit is 2, expected 5"
+        },
+        "stockNumber": {
+          "value": "LA1005",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2019,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Hyundai",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Elantra",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "SEL",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 35020,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 1548000,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "Blind Spot Monitor"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Hatchback-sized trunk, sedan comfort.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Phantom Black",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Black Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1005-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2019-hyundai-elantra-sel-la1005.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2021-kia-sportage-lx-la1006.html",
+      "listing": "/inventory/?page=2",
+      "edgeCase": "entities and markup in the description; a no-image placeholder in the gallery; sale pending",
+      "sourceKey": "KNDPM3ACXM7L10070",
+      "fields": {
+        "vin": {
+          "value": "KNDPM3ACXM7L10070",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1006",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2021,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Kia",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Sportage",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "LX",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 27800,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 2230000,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "All-Wheel Drive",
+            "Android Auto"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Lakeside's pick of the week & one owner. Includes the \"Cold Weather\" package — ask us!",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Snow White Pearl",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Black Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1006-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2021-kia-sportage-lx-la1006.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "PENDING_SALE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/used-2021-nissan-altima-sv-la1007.html",
+      "listing": "/inventory/?page=2",
+      "edgeCase": "sold; its card appears again on page 3 and is read once",
+      "sourceKey": "1N4BL4BV3MN3L1007",
+      "fields": {
+        "vin": {
+          "value": "1N4BL4BV3MN3L1007",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1007",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2021,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Nissan",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Altima",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "2.5 SV",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "USED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 19640,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 2099500,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": [
+            "Remote Start"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Sold, thank you!",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Gun Metallic",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Charcoal Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1007-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/used-2021-nissan-altima-sv-la1007.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "SOLD",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/certified-2014-jeep-cherokee-latitude-la1008.html",
+      "listing": "/inventory/?page=3",
+      "edgeCase": "certified pre-owned; no features list and no description on the page",
+      "sourceKey": "1C4PJMCS1EW2L1008",
+      "fields": {
+        "vin": {
+          "value": "1C4PJMCS1EW2L1008",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1008",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2014,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Jeep",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Cherokee",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "Latitude",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "CERTIFIED",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 88150,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 1270000,
+          "provenance": "observed",
+          "locator": "vdp: .vdp-price"
+        },
+        "features": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": null,
+          "provenance": "missing",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Granite Crystal",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Black Cloth",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1008-1.jpg",
+              "position": 0
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/certified-2014-jeep-cherokee-latitude-la1008.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    },
+    {
+      "page": "/inventory/new-2022-mazda-mazda3-select-la1009.html",
+      "listing": "/inventory/?page=3",
+      "edgeCase": "new; no price on the vehicle page, so the card price is kept",
+      "sourceKey": "JM1BPACL6N1L10090",
+      "fields": {
+        "vin": {
+          "value": "JM1BPACL6N1L10090",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(VIN)) td"
+        },
+        "stockNumber": {
+          "value": "LA1009",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Stock)) td"
+        },
+        "year": {
+          "value": 2022,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Year)) td"
+        },
+        "make": {
+          "value": "Mazda",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Make)) td"
+        },
+        "model": {
+          "value": "Mazda3",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Model)) td"
+        },
+        "trim": {
+          "value": "Select",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Trim)) td"
+        },
+        "condition": {
+          "value": "NEW",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Condition)) td"
+        },
+        "mileage": {
+          "value": 12,
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Mileage)) td"
+        },
+        "priceCents": {
+          "value": 2345000,
+          "provenance": "observed",
+          "locator": "card: .price"
+        },
+        "features": {
+          "value": [
+            "Mazda Connect"
+          ],
+          "provenance": "observed",
+          "locator": "vdp: ul.features li"
+        },
+        "description": {
+          "value": "Brand new, never registered.",
+          "provenance": "observed",
+          "locator": "vdp: .description"
+        },
+        "exteriorColor": {
+          "value": "Soul Red Crystal",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Exterior)) td"
+        },
+        "interiorColor": {
+          "value": "Black Leatherette",
+          "provenance": "observed",
+          "locator": "vdp: .specs tr:has(th:contains(Interior)) td"
+        },
+        "photos": {
+          "value": [
+            {
+              "url": "{{origin}}/img/la1009-1.jpg",
+              "position": 0
+            },
+            {
+              "url": "{{origin}}/img/la1009-2.jpg",
+              "position": 1
+            }
+          ],
+          "provenance": "observed",
+          "locator": "vdp: .gallery img@data-src"
+        },
+        "sourceUrl": {
+          "value": "{{origin}}/inventory/new-2022-mazda-mazda3-select-la1009.html",
+          "provenance": "observed",
+          "locator": "card: a.vdp-link@href"
+        },
+        "availability": {
+          "value": "AVAILABLE",
+          "provenance": "observed",
+          "locator": "vdp: .status"
+        }
+      }
+    }
+  ]
+}

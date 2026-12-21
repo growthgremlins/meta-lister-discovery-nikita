@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stub pg-backup.sh (#518 tests): PG_BACKUP_SCRIPT points here. STUB_PG_BACKUP_FAIL makes it fail. Like the real one
+# (it takes backup.lock with flock -n), it refuses while the cutover still holds the lock: the last flock call in the
+# log took it and none let go of it since.
+echo "pg-backup $(printf '%s' "${META_LISTER_PILOT_DIR:-live}" | sed 's/.*\///') ${PG_CONTAINER:-meta-lister-postgres}" >>"$STUB_CALLS"
+if [ "$(grep -E '^flock ' "$STUB_CALLS" | tail -n 1)" = 'flock -n 9' ]; then
+  echo "$(date -Is) pg-backup REFUSED: another backup is still running (backup.lock)"
+  exit 2
+fi
+[ -z "${STUB_PG_BACKUP_FAIL:-}" ] || {
+  echo '[meta-lister] ERROR: pg_dump failed (stub)' >&2
+  exit 1
+}
+echo "2026-12-13T07:20:00+00:00 backup backups/pg-20261213-072000 ok"

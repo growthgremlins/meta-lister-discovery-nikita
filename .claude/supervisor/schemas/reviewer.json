@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["verdict", "findings", "checked"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["APPROVE", "CHANGES_REQUESTED", "BLOCKED"] },
+    "blockedKind": { "type": "string", "enum": ["owner", "engineering", "environment"] },
+    "blockedReason": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "file", "problem", "failureScenario"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["blocking", "minor", "question"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "problem": { "type": "string" },
+          "failureScenario": { "type": "string" }
+        }
+      }
+    },
+    "checked": { "type": "array", "items": { "type": "string" } }
+  }
+}

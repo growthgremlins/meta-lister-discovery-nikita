@@ -1,0 +1,21 @@
+# /etc/netplan/50-usb-ethernet.yaml on the G10 host (docs/ops/BOX_PREP.md, "Network"). NOT RUN on the G10.
+# A USB Ethernet adapter, matched by its kernel driver so the box does not depend on the adapter's interface name
+# (enx<MAC> differs per adapter). Wi-Fi stays as it is and remains the fallback: the cable's route metric (100) is
+# lower than the Wi-Fi route's (600 under systemd-networkd), so the cable wins while it has a link and Wi-Fi carries
+# the traffic when it does not. D39: the box uses the dealership's own internet; no exit node, no subnet routes.
+# Install: sudo install -m 600 netplan-usb-ethernet.yaml /etc/netplan/50-usb-ethernet.yaml && sudo netplan try --timeout 120
+# Undo:    sudo rm /etc/netplan/50-usb-ethernet.yaml && sudo netplan apply
+network:
+  version: 2
+  ethernets:
+    usb-ethernet:
+      match:
+        # r8152: Realtek RTL8153 (1G) and RTL8156 (2.5G); ax88179_178a: ASIX AX88179 (1G); cdc_ncm and cdc_ether: the
+        # generic USB class drivers some adapters fall back to. The G10's own RTL8125 port uses r8169 and is not matched.
+        driver: [r8152, ax88179_178a, cdc_ncm, cdc_ether]
+      dhcp4: true
+      dhcp6: false
+      # The box boots and the VM starts without the cable (Wi-Fi only); no wait for this link at boot.
+      optional: true
+      dhcp4-overrides:
+        route-metric: 100

@@ -1,0 +1,35 @@
+#cloud-config
+# Dreidas worker VM, first boot only (rendered by ops/host/create-vm.sh). SSH keys only: no passwords anywhere.
+hostname: __HOSTNAME__
+manage_etc_hosts: true
+ssh_pwauth: false
+disable_root: true
+users:
+  - name: metalister
+    gecos: Dreidas admin
+    shell: /bin/bash
+    groups: [adm, systemd-journal, sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+__SSH_AUTHORIZED_KEYS__
+package_update: true
+package_upgrade: true
+packages:
+  - qemu-guest-agent
+  - ca-certificates
+  - curl
+  - jq
+  - xz-utils
+runcmd:
+  - [touch, /etc/cloud/cloud-init.disabled]
+  - [systemctl, start, qemu-guest-agent]
+final_message: "__HOSTNAME__ first boot finished after $UPTIME seconds"
+# virt-install runs this first boot in its install mode, where a reboot ends the VM instead of restarting it. So the VM
+# switches itself off once everything above is done, and create-vm.sh starts it again with its final settings (seen on
+# the G10 on 2026-11-07: without this, the first reboot left the VM shut off).
+power_state:
+  mode: poweroff
+  message: "__HOSTNAME__ first boot finished: switching off once; the host starts it again"
+  timeout: 30
+  condition: true

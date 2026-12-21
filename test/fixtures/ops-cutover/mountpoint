@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Stub mountpoint (#518 tests): the backup disk is mounted unless STUB_MOUNTED=0.
+[ "${STUB_MOUNTED:-1}" = 1 ]

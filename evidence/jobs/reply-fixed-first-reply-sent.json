@@ -1,0 +1,100 @@
+{
+  "account": "riley.demo",
+  "worker_screenshot_copy": "screenshots/worker/reply-fixed-first-reply-sent.png",
+  "job_id": "job_0mxqpd17c113491f658caf428",
+  "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+  "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+  "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+  "account_id": "acc_0mxqp2xrve530ffe60641aa74",
+  "operation_id": "op_0mxqpd17b82fae3f64ac1cfc4",
+  "kind": "SEND_REPLY",
+  "target_key": "thread:tmt_0mxqpbmyb8cb08f0fb8cb96a8",
+  "has_side_effect": true,
+  "schema_version": 1,
+  "payload": {
+    "text": "Hi Synthetic, thanks for your message about the 2026 Toyota Highlander Platinum. It's available at $43,195. When would you like to come see it or take a test drive?",
+    "account": {
+      "platform": "testmarket",
+      "account_id": "acc_0mxqp2xrve530ffe60641aa74",
+      "expected_handle": "riley.demo",
+      "platform_base_url": "http://127.0.0.1:40791"
+    },
+    "lead_id": "lead_0mxqpd178232159eaa72d3bb0",
+    "external_thread_id": "tmt_0mxqpbmyb8cb08f0fb8cb96a8",
+    "in_reply_to_external_message_id": "tmm_0mxqpbmyc6f5597796941ae62"
+  },
+  "payload_hash": "0e4cca87c10dbe1469ebb13c41d7c95ce0862942503d653bba5aac632b6d2f0c",
+  "state": "VERIFIED",
+  "attempt_no": 1,
+  "not_sent_retries": 0,
+  "lease_expires_at": null,
+  "priority": 0,
+  "result": {
+    "evidence": {
+      "sha256": "dd13eb7225e4b942f0069f8d969a7579185aa2559a42fa3c06b3500b659adb3c",
+      "screenshot": "/tmp/dreidas-discovery/worker/evidence/job_0mxqpd17c113491f658caf428-a1-reply.png"
+    },
+    "external_message_id": "tmm_0mxqpd1iq595669873b5356af"
+  },
+  "failure_reason": null,
+  "last_completed_attempt": 1,
+  "last_completed_outcome": "VERIFIED",
+  "created_at": "2026-12-16T22:29:06.257Z",
+  "updated_at": "2026-12-16T22:29:06.762Z",
+  "finished_at": "2026-12-16T22:29:06.762Z",
+  "events": [
+    {
+      "attempt_no": 1,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:29:06.522Z"
+    },
+    {
+      "attempt_no": 1,
+      "seq": 2,
+      "event_type": "MAYBE_SENT",
+      "data": {},
+      "occurred_at": "2026-12-16T22:29:06.588Z"
+    },
+    {
+      "attempt_no": 1,
+      "seq": 3,
+      "event_type": "ACTION_CONFIRMED",
+      "data": {},
+      "occurred_at": "2026-12-16T22:29:06.685Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:29:06.486Z"
+    },
+    {
+      "action": "JOB_BEGIN_SEND",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:29:06.584Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "VERIFIED",
+        "reason": null,
+        "outcome": "VERIFIED",
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:29:06.762Z"
+    }
+  ]
+}

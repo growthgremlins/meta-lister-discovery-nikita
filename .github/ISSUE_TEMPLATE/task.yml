@@ -1,0 +1,43 @@
+name: Task
+description: One bounded piece of work for one branch and one worktree.
+title: "<area>: <what will be true when done>"
+labels: ["type:backlog"]
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What will be true when this is done, in one or two sentences a non-engineer can read.
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Files, scripts or docs this task may change (they become the Scope block of the draft PR; see CONTRIBUTING.md).
+    validations: { required: true }
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Non-goals
+      description: What this task deliberately does not do.
+    validations: { required: true }
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. Each one is proven by a command or evidence file.
+      placeholder: "- [ ] ..."
+    validations: { required: true }
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Other issues, founder decisions (a type:owner-decision issue), someone at the box, access needed. "None" if none.
+    validations: { required: true }
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification commands
+      description: Exact commands whose real output proves the acceptance criteria.
+      render: shell
+    validations: { required: true }

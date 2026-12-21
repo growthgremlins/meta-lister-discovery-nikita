@@ -1,0 +1,30 @@
+# Facebook posting from the cloud's per-account switch (owner decision D47, task wkr-fb-accounts-from-cloud).
+# This file names no account. Which salespeople may post is set in the dashboard only (platform_admin turns Facebook
+# posting on per account); adding a salesperson never touches this box. The worker runs a Facebook job only when the
+# cloud claimed it with that switch on, and refuses every other Facebook job before it opens a page.
+#
+# Install once per box, as 20-pilot-facebook.conf (the name prepare-box, install-worker.sh and privacy-sanitize.sh know):
+#   1. Replace the three REPLACE_FROM_RELEASE_JSON values with the release's RELEASE.json extension block (id, version,
+#      tree_sha256). Left as they are, install-worker.sh stops ("pins extension tree ...") and the worker refuses to
+#      start: nothing posts. They change only when the pinned Store build changes.
+#   2. sudo install -m 0644 20-pilot-facebook.conf.from-cloud /etc/systemd/system/meta-lister-worker.service.d/20-pilot-facebook.conf
+#   3. On site at Pilot Dealer, put back /root/s11-dropins-set-aside/30-store-bg-scene.conf.<UTC time> (privacy-sanitize.sh
+#      set it aside) with it, as /etc/systemd/system/meta-lister-worker.service.d/30-store-bg-scene.conf
+#      (install -m 0644). The background pin
+#      lives in that file, not here:
+#        Environment=META_LISTER_STORE_BG_SCENE=<the Store scene id the owner approved, e.g. curb>
+#      It is allowed with META_LISTER_FACEBOOK_VIA=store-ui only; the worker refuses it without this drop-in.
+#   4. sudo systemctl daemon-reload && sudo systemctl restart meta-lister-worker
+# Never set META_LISTER_PILOT_FACEBOOK_ACCOUNT or META_LISTER_PILOT_FACEBOOK_ACCOUNTS together with this file: the
+# worker refuses to start ("set one, not both"). Both are written empty below.
+# Rollback: remove this file (or install the old account-list drop-in from its release), systemctl daemon-reload,
+# systemctl restart meta-lister-worker.
+[Service]
+Environment=META_LISTER_FACEBOOK_VIA=store-ui
+Environment=META_LISTER_FACEBOOK_ACCOUNTS=from-cloud
+Environment=META_LISTER_PILOT_FACEBOOK_ACCOUNT=
+Environment=META_LISTER_PILOT_FACEBOOK_ACCOUNTS=
+Environment=META_LISTER_EXTENSION_DIR=/opt/meta-lister-platform/current/extension
+Environment=META_LISTER_EXTENSION_ID=REPLACE_FROM_RELEASE_JSON
+Environment=META_LISTER_EXTENSION_VERSION=REPLACE_FROM_RELEASE_JSON
+Environment=META_LISTER_EXTENSION_TREE_SHA256=REPLACE_FROM_RELEASE_JSON

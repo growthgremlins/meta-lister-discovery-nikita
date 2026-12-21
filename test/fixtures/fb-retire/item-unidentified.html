@@ -1,0 +1,47 @@
+<!-- TEST FIXTURE (ret-1). Modelled on the generated pages of test/fixtures/facebook-fake/server.ts, not copied from Facebook.
+     Every selector, path and phrase is UNVERIFIED against live Facebook. Ids: target 1000000000001, look-alike 1000000000002. -->
+<!doctype html><html><head><meta charset=utf-8><title>Item</title></head><body data-variant="ok"><div role="main" id="m"><h1 dir="auto">2021 Honda Accord EX</h1><span dir="auto">$15,000</span><span dir="auto">Driven 12,345 miles</span><span dir="auto">Make</span><span dir="auto">Honda</span><span dir="auto">Model</span><span dir="auto">Accord EX</span><span dir="auto">Seller&#39;s description</span><span dir="auto">2021 Honda Accord EX, one owner. Call for details.</span><div id="b"><div role="button" tabindex="0" aria-label="Mark as sold" data-k="mark_sold">Mark as sold</div><div role="button" tabindex="0" aria-label="More options" data-k="more">...</div></div></div><script>
+// INJECTED TEST BEHAVIOUR, not Facebook's. Every click on the page is reported to /__fake/click (by data-k); an effect
+// that would change the listing on Facebook is reported to /__fake/effect. data-variant: ok | cut | hang.
+(function () {
+  var variant = document.body.getAttribute('data-variant');
+  var main = document.getElementById('m');
+  var post = function (path, body) { return fetch(path, { method: 'POST', body: body }).catch(function () {}); };
+  var keyOf = function (t) { var b = t && t.closest ? t.closest('[data-k]') : null; return b ? b.getAttribute('data-k') : 'page'; };
+  document.addEventListener('click', function (e) { post('/__fake/click', keyOf(e.target)); }, true);
+  var dialog = function (title, confirmLabel, confirmKey) {
+    var d = document.createElement('div');
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-label', title);
+    d.innerHTML = '<h2>' + title + '</h2><div role="button" tabindex="0" aria-label="Cancel" data-k="cancel">Cancel</div>' +
+      '<div role="button" tabindex="0" aria-label="' + confirmLabel + '" data-k="' + confirmKey + '">' + confirmLabel + '</div>';
+    document.body.appendChild(d);
+    return d;
+  };
+  var done = function (d, effect) {
+    if (variant === 'cut') { setTimeout(function () { location.href = '/__fake/cut'; }, 150); return; }
+    if (variant === 'hang') { d.innerHTML = '<div role="progressbar" aria-label="Loading"></div>'; return; }
+    post('/__fake/effect', effect).then(function () {
+      setTimeout(function () {
+        d.remove();
+        var bar = document.getElementById('b');
+        if (effect === 'sold') bar.innerHTML = '<span dir="auto">Sold</span><div role="button" tabindex="0" aria-label="Mark as available" data-k="mark_available">Mark as available</div>';
+        else main.innerHTML = '<span dir="auto">This listing is no longer available</span>';
+      }, 200);
+    });
+  };
+  document.addEventListener('click', function (e) {
+    var k = keyOf(e.target);
+    if (k === 'mark_sold') dialog('Mark as sold?', 'Mark as sold', 'confirm_sold');
+    else if (k === 'more') {
+      var menu = document.createElement('div');
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML = '<div role="menuitem" tabindex="0" data-k="delete_listing">Delete listing</div>';
+      document.body.appendChild(menu);
+    } else if (k === 'delete_listing') { e.target.closest('[role=menu]').remove(); dialog('Delete listing?', 'Delete', 'confirm_delete'); }
+    else if (k === 'cancel') e.target.closest('[role=dialog]').remove();
+    else if (k === 'confirm_sold') done(e.target.closest('[role=dialog]'), 'sold');
+    else if (k === 'confirm_delete') done(e.target.closest('[role=dialog]'), 'deleted');
+  });
+})();
+</script></body></html>

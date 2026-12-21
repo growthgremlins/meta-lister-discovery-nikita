@@ -1,0 +1,51 @@
+{
+  "format": "dreidas-ai-training-export",
+  "version": 1,
+  "exportedAt": "2026-11-19T10:00:00.000Z",
+  "status": "TRAINING ONLY — reviewed experiments, not approved production policy",
+  "categories": [
+    {
+      "id": "free-conversation",
+      "name": "Free conversation",
+      "goal": "SYNTHETIC: a whole buyer conversation, start to finish.",
+      "instructions": "SYNTHETIC: handle whatever comes up and give the buyer a next step.",
+      "instructionsVersion": 1,
+      "examples": [],
+      "referenceDocuments": []
+    },
+    {
+      "id": "vehicle-availability",
+      "name": "Vehicle Availability",
+      "goal": "SYNTHETIC: answer is-it-available questions.",
+      "instructions": "SYNTHETIC: confirm availability only from the vehicle sheet.\nOffer a time to come see it.",
+      "instructionsVersion": 3,
+      "examples": [
+        { "buyer": "SYNTHETIC: is the test sedan still available?", "reply": "SYNTHETIC: yes, it is on the lot today. When would you like to see it?", "kind": "approved", "note": "" },
+        { "buyer": "SYNTHETIC: still for sale?", "reply": "SYNTHETIC: it is. Want to stop by this afternoon?", "kind": "rewrite", "note": "SYNTHETIC: shorter is better" }
+      ],
+      "referenceDocuments": ["SYNTHETIC lot hours"]
+    },
+    {
+      "id": "price-objections",
+      "name": "Price Objections",
+      "goal": "SYNTHETIC: handle price pushback.",
+      "instructions": "SYNTHETIC: never promise a price in chat; invite the buyer in.",
+      "instructionsVersion": 2,
+      "examples": [
+        { "buyer": "SYNTHETIC: can you do 500 less?", "reply": "SYNTHETIC: I can't set prices in chat, but come in and we will go over the numbers together.", "kind": "approved", "note": "" }
+      ],
+      "referenceDocuments": []
+    },
+    {
+      "id": "synthetic-custom-topic",
+      "name": "Synthetic Custom Topic",
+      "goal": "SYNTHETIC: a category Trainer D made himself.",
+      "instructions": "",
+      "instructionsVersion": null,
+      "examples": [
+        { "buyer": "SYNTHETIC: do you have floor mats?", "reply": "SYNTHETIC: good question, I will check and let you know.", "kind": "rewrite", "note": "" }
+      ],
+      "referenceDocuments": []
+    }
+  ]
+}

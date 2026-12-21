@@ -1,0 +1,69 @@
+# The dealership box's inventory agent (docs/ops/INVENTORY_BOX_COLLECTION.md): a page fetcher for the cloud's inventory
+# pipeline, beside the worker in the same VM. It has its own system user, its own key, its own browser and its own
+# limits, and it cannot read the worker's identity or profiles (/var/lib/meta-lister-worker stays 0700).
+#
+# Installed by ops/vm/install-worker.sh through ops/vm/setup-inventory-agent.sh, from a release that carries
+# dist/inventory-agent/main.js. What that does, every step safe to repeat:
+#   1. system user and group meta-lister-inventory (no login shell, no home folder of its own);
+#   2. /var/lib/meta-lister-inventory, owned by that user, mode 0755: the agent keeps its Ed25519 key there (the private
+#      half 0600, written by the agent) and agent.pub, world-readable, which the worker registers with the cloud;
+#   3. /etc/meta-lister-inventory/agent.env (root:meta-lister-inventory 0640): the cloud address, the device id and the
+#      CA file, copied from the worker's pairing. Lines for other settings are kept (for example
+#      META_LISTER_INVENTORY_MIN_AVAILABLE_MIB or META_LISTER_INVENTORY_DISPLAY);
+#   4. this unit, and the worker drop-in meta-lister-worker.service.d/40-inventory.conf with META_LISTER_INVENTORY_UID
+#      (this user's numeric uid) and META_LISTER_INVENTORY_UNIT, so the worker's process scan leaves this unit's browser
+#      alone instead of refusing every browser launch;
+#   5. the worker restarts first (it must know the uid before this unit's browser exists), then this unit.
+# A box that is not paired yet gets the unit installed but disabled; pair-worker.sh enables it. After the worker's cloud
+# address changes (ops/net/set-worker-cloud-url.sh), run setup-inventory-agent.sh again: sudo bash
+# /opt/meta-lister-platform/current/ops/vm/setup-inventory-agent.sh install, then ... start.
+# Rollback: rollback-worker.sh reinstalls the target release's copy of this unit, or stops, disables and removes it
+# (and the drop-in) when the target release has no inventory agent. The user, the key and agent.env stay.
+[Unit]
+Description=Dreidas inventory agent (outbound only; loads dealer website pages for the cloud's inventory pipeline)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=meta-lister-inventory
+Group=meta-lister-inventory
+WorkingDirectory=/var/lib/meta-lister-inventory
+EnvironmentFile=/etc/meta-lister-inventory/agent.env
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/meta-lister-platform/ms-playwright
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning --enable-source-maps /opt/meta-lister-platform/current/dist/inventory-agent/main.js
+Restart=always
+RestartSec=10
+# Exit code 2 is "refusing to start" (a missing or wrong setting): restarting would only repeat it.
+RestartPreventExitStatus=2
+KillMode=mixed
+TimeoutStopSec=30
+# It must never take memory or processor time the Marketplace worker needs: a soft and a hard memory limit, one core at
+# most, a small share under contention, and the first to go when the machine runs out of memory.
+MemoryHigh=1200M
+MemoryMax=1500M
+CPUQuota=100%
+CPUWeight=20
+IOWeight=20
+Nice=10
+TasksMax=256
+OOMScoreAdjust=500
+# The same hardening the worker's headed Chromium runs under (meta-lister-worker.service). Nothing that would break
+# Chromium's own sandbox is set: no RestrictNamespaces, no SystemCallFilter, no PrivateUsers, no PrivateDevices.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+# The agent's own Xvfb keeps its socket and lock under /tmp, private to this unit.
+PrivateTmp=yes
+ReadWritePaths=/var/lib/meta-lister-inventory
+# 0022, not the worker's 0077: agent.pub must be world-readable. The agent creates its private key 0600 itself.
+UMask=0022
+# Dealer websites are public. The dealership's own network is out of reach for everything in this unit, the browser
+# included: the private (RFC 1918) and link-local ranges. Loopback stays open (the resolver stub is 127.0.0.53), and so
+# does 100.64.0.0/10: the cloud is reached over the tailnet. The agent itself also refuses every address that is not
+# public for a website request.
+IPAddressDeny=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16
+
+[Install]
+WantedBy=multi-user.target

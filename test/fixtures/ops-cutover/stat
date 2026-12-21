@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stub stat (#518 tests): Windows file systems have no Unix modes, so "stat -c %a" answers STUB_MODE (default 600) for
+# the password files; everything else goes to the real stat.
+if [ "${1:-}" = -c ] && [ "${2:-}" = %a ]; then
+  case "${3:-}" in *password) echo "${STUB_MODE:-600}" && exit 0 ;; esac
+fi
+PATH="${PATH#*:}" exec stat "$@"

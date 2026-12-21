@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "total": 9,
+    "offset": 0,
+    "limit": 5
+  },
+  "data": {
+    "vehicles": [
+      {
+        "id": "a1",
+        "vin": "JF2GTAECXK8S20010",
+        "stockNo": "SC2001",
+        "year": 2019,
+        "make": "Subaru",
+        "model": "Crosstrek",
+        "trim": "Premium",
+        "condition": "used",
+        "odometer": 33120,
+        "pricing": {
+          "price": 24995,
+          "currency": "USD"
+        },
+        "colors": {
+          "exterior": "Crystal White Pearl",
+          "interior": "Gray Cloth"
+        },
+        "features": [
+          "EyeSight Driver Assist",
+          "Roof Rails",
+          "Heated Seats"
+        ],
+        "description": "<p>Mountain-ready and serviced here since new.</p>",
+        "status": "In Stock",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/sc2001-2.jpg",
+              "order": 2
+            },
+            {
+              "src": "/media/sc2001-1.jpg",
+              "order": 1
+            },
+            {
+              "src": "/media/sc2001-3.jpg",
+              "order": 3
+            }
+          ]
+        },
+        "link": "/vehicles/2019-subaru-crosstrek-sc2001"
+      },
+      {
+        "id": "a2",
+        "vin": "5yj3e1ea9lf8s2002",
+        "stockNo": "SC2002",
+        "year": "2020",
+        "make": "Tesla",
+        "model": "Model 3",
+        "trim": "Standard Range Plus",
+        "condition": "Used",
+        "odometer": "41,200 mi",
+        "pricing": {
+          "price": "$31,900",
+          "currency": "USD"
+        },
+        "colors": {
+          "exterior": "Pearl White",
+          "interior": "Black Vegan Leather"
+        },
+        "features": "Autopilot; Glass Roof; Premium Audio",
+        "description": "<p>Battery health report on file &amp; free charging adapter.</p>",
+        "status": "In Stock",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/sc2002-1.jpg",
+              "order": 1
+            }
+          ]
+        },
+        "link": "/vehicles/2020-tesla-model-3-sc2002"
+      },
+      {
+        "id": "a3",
+        "vin": "1FMCU9GD9JUS20030",
+        "stockNo": "SC2003",
+        "year": 2018,
+        "make": "Ford",
+        "model": "Escape",
+        "trim": "SEL",
+        "condition": "used",
+        "odometer": "52,000 km",
+        "pricing": {
+          "price": 0,
+          "currency": "USD"
+        },
+        "colors": {
+          "exterior": "Ruby Red",
+          "interior": "Charcoal Black"
+        },
+        "features": [
+          "Sync 3"
+        ],
+        "description": "<p>Odometer in kilometres; priced on request.</p>",
+        "status": "In Stock",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/sc2003-1.jpg",
+              "order": 1
+            },
+            {
+              "src": "/media/placeholder.jpg",
+              "order": 2
+            }
+          ]
+        },
+        "link": "/vehicles/2018-ford-escape-sc2003"
+      },
+      {
+        "id": "a4",
+        "vin": "WBA8E1C50GK8S2004",
+        "stockNo": "SC2004",
+        "year": 2016,
+        "make": "BMW",
+        "model": "3 Series",
+        "trim": "328i",
+        "condition": "used",
+        "odometer": 61010,
+        "pricing": {
+          "price": 18500,
+          "currency": "CAD"
+        },
+        "colors": {
+          "exterior": "Alpine White",
+          "interior": "Black Dakota"
+        },
+        "features": [
+          "Navigation"
+        ],
+        "description": "<p>Sold to a happy customer.</p>",
+        "status": "Sold",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/sc2004-1.jpg",
+              "order": 1
+            }
+          ]
+        },
+        "link": "/vehicles/2016-bmw-328i-sc2004"
+      },
+      {
+        "id": "a5",
+        "vin": "2T3P1RFV1MC1S2006",
+        "stockNo": "SC2005",
+        "year": 2021,
+        "make": "Toyota",
+        "model": "RAV4",
+        "trim": "XLE",
+        "condition": "used",
+        "odometer": 22950,
+        "pricing": {
+          "price": 29875,
+          "currency": "USD"
+        },
+        "colors": {
+          "exterior": "Lunar Rock",
+          "interior": "Black Fabric"
+        },
+        "features": [
+          "Toyota Safety Sense 2.0"
+        ],
+        "description": "<p>Deposit taken.</p>",
+        "status": "Sale Pending",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/sc2005-1.jpg",
+              "order": 1
+            }
+          ]
+        },
+        "link": "/vehicles/2021-toyota-rav4-sc2005"
+      }
+    ]
+  }
+}

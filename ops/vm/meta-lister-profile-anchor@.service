@@ -1,0 +1,38 @@
+[Unit]
+Description=Meta Lister: provision one profile lock anchor (request %i)
+# One short-lived copy per request from meta-lister-profile-anchor.socket (Accept=yes). %i is "<n>-<peer pid>-<peer uid>".
+CollectMode=inactive-or-failed
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/node /opt/meta-lister-platform/current/dist/ops/profile-anchor.js serve %i
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+User=root
+RuntimeMaxSec=30
+UMask=0022
+# It reads the worker's profiles folder (owned by the worker, 0700) and writes only the lock root.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/meta-lister-profile-locks
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ProtectProc=invisible

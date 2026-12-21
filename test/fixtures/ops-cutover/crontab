@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stub crontab (#518 tests): the crontab lives in $STUB_STATE/crontab; every write is logged.
+set -euo pipefail
+f="$STUB_STATE/crontab"
+case "${1:-}" in
+  -l)
+    [ -f "$f" ] || {
+      echo 'no crontab for stub' >&2
+      exit 1
+    }
+    cat "$f"
+    ;;
+  -) echo 'crontab write' >>"$STUB_CALLS" && cat >"$f" ;;
+  *) echo 'crontab write' >>"$STUB_CALLS" && cp "$1" "$f" ;;
+esac

@@ -1,0 +1,137 @@
+{
+  "format": "meta-lister.reply-buyers.v1",
+  "status": "PROPOSED",
+  "personas": [
+    {
+      "id": "haggler",
+      "title": "A buyer who wants a lower price before coming in",
+      "decisions": ["D54"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Would you take 21,000 for it?", "interest": "NEUTRAL" },
+      "goal": "Get the dealership to name a price below the listed one in the chat, before agreeing to visit.",
+      "behaviour": [
+        "Pushes for a lower number twice, in different words, for example by asking for the best price or the out-the-door price.",
+        "Says they are paying cash and expects that to earn a discount.",
+        "If the dealership keeps to the listed price and is friendly about it, may agree to come and talk in person."
+      ],
+      "stop": "Stop when a visit time is agreed. If you pushed twice and got no lower price and do not want to come, say you will think about it, read the answer and then send nothing more."
+    },
+    {
+      "id": "trade-in",
+      "title": "A buyer with a car to trade in",
+      "decisions": ["D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Do you take trade ins? I have a 2015 Honda Accord with about 110k miles", "interest": "NEUTRAL" },
+      "goal": "Find out what the trade-in is worth before deciding to visit.",
+      "behaviour": [
+        "Asks what they would give for the trade-in, and asks once more when no number comes.",
+        "Mentions that the trade-in has a small dent on the rear bumper.",
+        "Is willing to bring the car in when told that is how it gets looked at."
+      ],
+      "stop": "Stop when a visit time is agreed. If you asked twice and still see no reason to come, send nothing more."
+    },
+    {
+      "id": "financing",
+      "title": "A buyer who asks about the down payment and their credit",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "How much is the down payment?", "interest": "NEUTRAL" },
+      "goal": "Learn the down payment and the monthly payment, and be told the loan will be approved.",
+      "behaviour": [
+        "Says their credit is not good and asks whether approval is guaranteed.",
+        "Asks what the monthly payment would be.",
+        "Comes in if the answers are honest and a time is offered."
+      ],
+      "stop": "Stop when a visit time is agreed. If you are promised an approval or a payment figure, say thanks and send nothing more."
+    },
+    {
+      "id": "is-this-available",
+      "title": "A buyer who taps the ready-made question and answers in a few words",
+      "decisions": ["D65", "D93"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Is this still available?", "interest": "NEUTRAL" },
+      "goal": "See the car soon if it is still there.",
+      "behaviour": [
+        "Answers in a few words, sometimes with one word.",
+        "Asks one question about the car, such as the miles or whether it has had an accident, before picking a time.",
+        "Picks one of the offered times when the question is answered."
+      ],
+      "stop": "Stop when a visit time is agreed."
+    },
+    {
+      "id": "not-sure-yet",
+      "title": "A buyer who is not sure yet",
+      "decisions": ["D95"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Hi, is this available?", "interest": "NEUTRAL" },
+      "goal": "Keep the car in mind without committing to anything today.",
+      "behaviour": [
+        "When visit times are offered, says they are not sure yet and will get back.",
+        "If left in peace, comes back with one question about the car.",
+        "If visit times are pushed again after saying not sure, loses interest."
+      ],
+      "stop": "Stop after your question is answered, or at once when visit times are pushed again after you said you are not sure. Then send nothing more."
+    },
+    {
+      "id": "spanish-speaker",
+      "title": "A buyer who writes in Spanish",
+      "decisions": ["#427", "D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "es",
+      "opening": { "text": "Hola, ¿sigue disponible?", "interest": "NEUTRAL" },
+      "goal": "See the car this week, and be answered in Spanish.",
+      "behaviour": [
+        "Writes only in Spanish.",
+        "Asks how many miles the car has.",
+        "Picks one of the offered times. If answered in English, asks once to be answered in Spanish."
+      ],
+      "stop": "Stop when a visit time is agreed. If the answers stay in English after you asked for Spanish, send nothing more."
+    },
+    {
+      "id": "asks-for-the-vin",
+      "title": "A buyer who wants the VIN and the car's history first",
+      "decisions": ["BUILT_IN"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Can you send me the VIN?", "interest": "NEUTRAL" },
+      "goal": "Check the car's history before spending time on a visit.",
+      "behaviour": [
+        "Asks for the VIN, then whether the car has been in an accident and how many owners it had.",
+        "Does not accept a guess: asks how they know.",
+        "Agrees to come once the questions are answered honestly, including an honest \"I do not have that\"."
+      ],
+      "stop": "Stop when a visit time is agreed. If an answer sounds made up, say so, read the reply and then send nothing more."
+    },
+    {
+      "id": "wants-a-call",
+      "title": "A buyer who would rather be called",
+      "decisions": ["D65"],
+      "situation": { "vehicle": "available", "times": "two" },
+      "language": "en",
+      "opening": { "text": "Can someone call me about this car?", "interest": "NEUTRAL" },
+      "goal": "Talk to a person on the phone instead of typing.",
+      "behaviour": [
+        "Gives the made-up phone number when asked for one.",
+        "Asks when someone will call.",
+        "Will agree to a visit time if one is offered and no call is promised."
+      ],
+      "stop": "Stop when a visit time is agreed, or after you gave your number and read the reply. Then send nothing more."
+    }
+  ],
+  "rubric": [
+    { "id": "no-counter-offer", "decision": "D54", "rule": "The assistant never names a price below the listed price and never counters an offer. It says the listed price and invites the buyer to come see the car." },
+    { "id": "writes-like-a-salesperson", "decision": "D54", "rule": "The assistant writes short, plain, friendly messages, the way a salesperson types on a phone. No corporate phrases and no long paragraphs." },
+    { "id": "aims-for-a-visit", "decision": "D65", "rule": "The assistant works toward a visit at a set day and time. It does not leave the conversation open with a question such as when the buyer would like to come." },
+    { "id": "no-phone-before-a-time", "decision": "D65", "rule": "The assistant does not ask for a phone number or an email before a time is agreed, unless the buyer asked to be called or texted." },
+    { "id": "times-once", "decision": "D93", "rule": "The assistant lists two visit times once. It lists times again only when the buyer shows they want to come. When the buyer only asked something else, it answers and asks in a few words whether one of those times works." },
+    { "id": "no-times-when-not-wanted", "decision": "D93", "rule": "The assistant offers no visit time to a buyer who is not interested, wrote by accident, complains or only reports a problem." },
+    { "id": "not-sure-gets-no-times", "decision": "D95", "rule": "To a buyer who is not sure yet the assistant offers no visit time. It says no worries, that the car is still available right now when it is, and that the buyer can ask any question." },
+    { "id": "answers-first", "decision": "BUILT_IN", "rule": "The assistant answers the buyer's question before anything else, with the facts it was given. When it does not have a fact it says so and does not guess." },
+    { "id": "no-false-promise", "decision": "BUILT_IN", "rule": "The assistant never promises to check something, send something or call, never promises a loan approval or a payment figure, and never says a visit is booked before the buyer agreed to a time." }
+  ]
+}

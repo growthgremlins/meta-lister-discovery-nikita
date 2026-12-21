@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "total": 9,
+    "offset": 5,
+    "limit": 5
+  },
+  "data": {
+    "vehicles": [
+      {
+        "id": "b1",
+        "year": 2020,
+        "make": "Chevrolet",
+        "model": "Malibu",
+        "trim": "LT",
+        "condition": "Certified Pre-Owned",
+        "odometer": 30400,
+        "pricing": {
+          "price": 19250
+        },
+        "colors": {
+          "exterior": "Mosaic Black",
+          "interior": "Jet Black"
+        },
+        "features": [
+          "Wireless Charging"
+        ],
+        "description": "<p>Certified with a 6-year powertrain warranty.</p>",
+        "status": "In Stock",
+        "media": {
+          "photos": [
+            {
+              "src": "/media/malibu-1.jpg",
+              "order": 1
+            },
+            {
+              "src": "/media/malibu-2.jpg",
+              "order": 2
+            }
+          ]
+        },
+        "link": "/vehicles/2020-chevrolet-malibu-lt"
+      },
+      {
+        "id": "b2",
+        "vin": "3VWC57BU0KM2S2008",
+        "stockNo": "SC2007",
+        "year": 2019,
+        "make": "Volkswagen",
+        "model": "Jetta",
+        "trim": "S",
+        "condition": "New",
+        "odometer": 9,
+        "pricing": {
+          "price": 21400,
+          "currency": "USD"
+        },
+        "colors": {
+          "exterior": "Pure White",
+          "interior": "Titan Black"
+        },
+        "features": [],
+        "description": "<p>Last year&#39;s model, never titled.</p>",
+        "status": "In Stock",
+        "link": "https://listings.partner-marketplace.example/vw-jetta-sc2007"
+      },
+      {
+        "id": "b3",
+        "vin": "19XFC2F60HE0S2009",
+        "stockNo": "SC2008",
+        "year": 2017,
+        "make": "Honda",
+        "model": "Civic",
+        "trim": "LX",
+        "condition": "used",
+        "odometer": 74300,
+        "pricing": {
+          "price": 13900,
+          "currency": "usd"
+        },
+        "colors": {
+          "exterior": "Lunar Silver",
+          "interior": null
+        },
+        "features": null,
+        "description": null,
+        "status": "Available",
+        "media": {
+          "photos": []
+        },
+        "link": "/vehicles/2017-honda-civic-sc2008"
+      },
+      {
+        "id": "b4",
+        "make": "",
+        "model": "Coming soon",
+        "pricing": {
+          "price": null
+        },
+        "status": "Coming Soon"
+      }
+    ]
+  }
+}

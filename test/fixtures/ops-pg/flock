@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Stub (#465 tests): the lock is free unless STUB_FLOCK_BUSY=1 (another backup holds it).
+echo "flock $*" >>"$STUB_CALLS"
+[ -z "${STUB_FLOCK_BUSY:-}" ]

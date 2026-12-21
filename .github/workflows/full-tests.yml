@@ -1,0 +1,196 @@
+# The full Linux tests: unit, Postgres and e2e suites and the headed measure smoke, on the system the dealership VM runs.
+# Owner, 2026-12-07 (#378): we don't need the Linux tests for everything. They run only when the full-ci label is added to
+# a pull request (add it again to rerun after new commits), or by hand: gh workflow run "Full Linux tests" --ref <branch>.
+# Use them for box changes (worker, ops, browser, profile locks) and on the commit a box release is built from. One full
+# run costs about 70 Actions minutes; the month includes 3,000 (docs/ops/CI.md). Not a required check.
+# All of it runs against testmarket and fake Facebook pages we own: a green run says nothing about Facebook Marketplace.
+name: Full Linux tests
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Adding full-ci again cancels the pull request's older full run. Every other label also starts this workflow (its jobs are
+# then skipped), so the label name is part of the group: adding status:needs-review never cancels a full run.
+concurrency:
+  group: full-tests-${{ github.event_name == 'pull_request' && format('pr-{0}-{1}', github.event.pull_request.number, github.event.label.name) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  unit:
+    name: Unit tests
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-24.04
+    # 26 to 30 minutes in one job (runs 47438922086, 47468248591); runners differ up to twice in speed.
+    timeout-minutes: 60
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.17.1
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # test:unit includes worker.adapter.test.ts, which drives a real Chromium.
+      - name: Install Chromium and the Linux libraries it needs
+        run: npx playwright install --with-deps chromium
+
+      # The runner has passwordless sudo: the root-provisioned lock tests (profile locks, lock-anchor provisioning) must
+      # run here, never silently skip.
+      - name: Unit and component tests (PGlite)
+        env:
+          DREIDAS_REQUIRE_PRIVILEGED_TESTS: '1'
+        run: npm run test:unit
+
+      # Only after a failure. Leaves out the test device's private key file and the browser profiles (session cookies).
+      # data/worker/evidence/ holds what the Store-UI checks recorded when they refused (report.json and a screenshot of the
+      # fake form), from tests that use the worker's default evidence folder.
+      - name: Keep the evidence of a failed run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-unit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/runs/
+            !evidence/runs/**/worker-data/identity.json
+            !evidence/runs/**/worker-data/profiles/**
+            data/worker/evidence/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  postgres:
+    name: Postgres tests
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-24.04
+    # The cloud files took 4 to 10 minutes in one job (runs 47438922086, 47398912493).
+    timeout-minutes: 20
+    services:
+      postgres:
+        # postgres:18.6-trixie, multi-platform index digest (docker-library/repo-info bcf8a92, 2026-10-21). PGlite 0.5.11 bundles PostgreSQL 18.6.
+        image: postgres@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
+        env:
+          # Throwaway database that exists only inside this job; not a secret.
+          POSTGRES_PASSWORD: ci-only-not-secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.17.1
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # A few cloud files (dashboard, sold page) open the page in a real Chromium.
+      - name: Install Chromium and the Linux libraries it needs
+        run: npx playwright install --with-deps chromium
+
+      - name: Cloud tests again on real Postgres 18.6
+        env:
+          TEST_DATABASE_URL: postgres://postgres:ci-only-not-secret@localhost:5432/postgres
+        run: npm run test:pg
+
+  e2e:
+    name: E2E tests and measure smoke
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.label.name == 'full-ci' }}
+    runs-on: ubuntu-24.04
+    # 18 to 23 minutes in one job (the pilot rehearsal alone takes 7), plus the build and the smoke; runners differ up to
+    # twice in speed.
+    timeout-minutes: 50
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.17.1
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium and the Linux libraries it needs
+        run: npx playwright install --with-deps chromium
+
+      # Includes test/e2e.profile-anchor.test.ts: the lock-anchor socket units under the runner's real systemd.
+      # The G10 test user's umask is 0002, so its checkout is group-writable and the worker's extension tree check
+      # refuses it (W2h). Reproduce that here: the e2e suite must pass on such a checkout (tests copy fixtures 0755/0644).
+      - name: End-to-end tests on Linux (PGlite)
+        env:
+          DREIDAS_REQUIRE_PRIVILEGED_TESTS: '1'
+          DREIDAS_REQUIRE_SYSTEMD_TESTS: '1'
+        shell: bash
+        run: |
+          umask 0002
+          chmod -R g+w test/fixtures/extensions
+          npm run test:e2e
+
+      - name: Production build (for the measure smoke)
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run build
+
+      # Smoke test of scripts/measure-headed-browser.mjs (the G10 window W2f failed on an account id the runtime refuses,
+      # and nothing in CI ran the script). It proves the HARNESS runs end to end on Linux with Xvfb and Chromium; it does
+      # NOT judge thresholds: a shared runner can miss T5 or the CPU figure. --no-info keeps the run to accounts 1 and 2
+      # (without it a runner with 6 GiB or more free would also launch 3 and 4 accounts).
+      # pipefail: a pipe's status is the last command's, so `tee` would hide the script's exit code. PIPESTATUS[0] reads
+      # the script's own code, and errexit is switched off for that one line so the code can be inspected here.
+      #   exit 0 or 1 = the script ran (1 means some threshold failed, or an error record, which the checker catches);
+      #   exit 2 = usage or missing dist/, 3 = not Linux, 4 = unsafe account id: all failures.
+      - name: Measure script smoke (headed, Linux)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -o pipefail
+          set +e
+          node scripts/measure-headed-browser.mjs --accounts 1,2 --warmup 0 --settle 1 --fixture local --no-info --out "$RUNNER_TEMP/measure-smoke" | tee "$RUNNER_TEMP/measure-smoke.jsonl"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "measure script exit code: $rc"
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 1 ]; then
+            echo "::error::measure script exited $rc (2 usage, 3 wrong host, 4 unsafe id, other = crash)"
+            exit 1
+          fi
+          node scripts/check-measure-smoke.mjs "$RUNNER_TEMP/measure-smoke.jsonl" --accounts 1,2
+
+      # Only after a failure; the same exclusions as above.
+      - name: Keep the evidence of a failed run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/runs/
+            !evidence/runs/**/worker-data/identity.json
+            !evidence/runs/**/worker-data/profiles/**
+            data/worker/evidence/
+          if-no-files-found: ignore
+          retention-days: 7

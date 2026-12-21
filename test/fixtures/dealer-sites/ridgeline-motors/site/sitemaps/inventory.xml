@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{origin}}/inventory/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/?condition=used&amp;sort=price</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2019-subaru-outback-2-5i-premium-4S4BSANC6K3212345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2022-toyota-tacoma-trd-off-road-3TMCZ5AN1NM412345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/new-2024-ford-f-150-xlt-1FTFW1E85RFA12345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2021-mazda-cx-5-touring-JM3KFBCM1M0412345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/certified-2020-chevrolet-equinox-lt-2GNAXUEV0L6123456/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2018-nissan-rogue-sv-5N1AT2MV7JC812345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2017-jeep-wrangler-unlimited-sahara-1C4BJWDGXHL612345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2014-ford-escape-se-stock-RM1008/</loc><changefreq>daily</changefreq></url>
+  <url><loc>{{origin}}/inventory/used-2020-honda-cr-v-ex-7FARW2H5XLE012345/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://partner-listings.example/inventory/used-2016-kia-soul-plus-KNDJP3A50G7123456/</loc><changefreq>daily</changefreq></url>
+</urlset>

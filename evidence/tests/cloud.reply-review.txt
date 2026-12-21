@@ -1,0 +1,47 @@
+
+ RUN  v4.1.12 <repo>
+
+ ✓ test/cloud.reply-review.test.ts > the reply mode of an account > is OFF by default; an admin sets it, each change is audited; operators, bad values and other tenants are refused 261ms
+ ✓ test/cloud.reply-review.test.ts > with no ACTIVE assistant configuration > REVIEW stores the buyer message as FAILED (no approved instructions) and never calls the model 127ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > REVIEW drafts once per buyer message and stores it; nothing is queued until Send 170ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > REVIEW on an account whose unattended policy is on still sends nothing by itself 113ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > Send creates exactly one SEND_REPLY job with the shown text and consumes an approval of the same sha256 by the sending admin 163ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a double click makes one job 126ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > an edit is what gets sent; empty, too long and {{placeholder}} texts are refused and change nothing 117ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > Skip marks the draft skipped and creates nothing; a Send after it is refused 138ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a newer buyer message makes the old draft STALE and drafts again 161ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a dealer message after the buyer (answered on Facebook) makes the waiting draft STALE without a new draft 148ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a failed check or model error is stored FAILED; the page offers an empty box to write by hand > a draft that fails the checks 180ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a failed check or model error is stored FAILED; the page offers an empty box to write by hand > a model error 185ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a failed check or model error is stored FAILED; the page offers an empty box to write by hand > a timeout 186ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a failed check or model error is stored FAILED; the page offers an empty box to write by hand > a draft that books a time 179ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a failed check or model error is stored FAILED; the page offers an empty box to write by hand > an adapter that throws 181ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > Draft again on a FAILED draft makes one model call per press; on a waiting draft it is refused 166ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > with the assistant runtime off, REVIEW stores FAILED (assistant off) and calls nothing 122ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > REVIEW does not draft it: no model call, no draft, no card, no job; the lead keeps NEEDS_REVIEW, no listing, and the listed title and price 131ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > a waiting draft it got before #458 has no card and its Send is refused LEAD_NOT_LINKED: no job, no approval, no listing row; the next read marks it 144ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > whatever the model would have said (another price, "available", a mileage), it is never asked: no draft, nothing paused 257ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > an older report without the title and price gets no draft either; a later report stores them on the lead, still no draft 122ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > a title matching one IN_STOCK vehicle of the dealership neither links the lead nor drafts it; two matches do not either 106ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > no buyer message, our own newest message, a new buyer message and a paused conversation: none gets a draft 113ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a thread about a listing the salesperson posted himself, not the platform (ai-8, reversed by #458) > OFF and AUTO are unchanged: no draft, no job and no model call for such a thread 331ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > OFF and AUTO write no drafts; supervised gets nothing; only AUTO with the unattended policy gets the pil-5a model reply (owner, 2026-12-12) 305ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > a stop refuses the Send in plain words and leaves the draft waiting with no approval behind 94ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > Facebook posting switched off refuses the Send 87ms
+ ✓ test/cloud.reply-review.test.ts > with an ACTIVE assistant configuration > only an admin of the tenant sees and acts on its drafts 166ms
+ ✓ test/cloud.reply-review.test.ts > an account with its own inbox interval (D64) > reads the setting, and refuses one that is not account=seconds within 300 to 3600 (the floor after the 2026-12-04 block) 3ms
+ ✓ test/cloud.reply-review.test.ts > an account with its own inbox interval (D64) > is read again after its own interval while the others wait the usual one 146ms
+ ✓ test/cloud.reply-review.test.ts > the inbox hint (D69): the box saw a new message on the open page > turns into one ordinary inbox read; a second hint waits for that read and then for the gap 78ms
+ ✓ test/cloud.reply-review.test.ts > the inbox hint (D69): the box saw a new message on the open page > stops at the hourly limit, counting reads of every kind 257ms
+ ✓ test/cloud.reply-review.test.ts > the inbox hint (D69): the box saw a new message on the open page > asks nothing for an account with replies off, a paused dealership, an account that is not READY, or another box 325ms
+ ✓ test/cloud.reply-review.test.ts > a read that finds Facebook's block page > pauses the account, so no further read, reply or post is handed out for it 91ms
+ ✓ test/cloud.reply-review.test.ts > a read that finds Facebook's block page > another not-sent reason pauses nothing 107ms
+ ✓ test/cloud.reply-review.test.ts > a message time on a reply card > is the sent time when it is one, else when the cloud saw it; words from the real inbox never throw 3ms
+ ✓ test/cloud.reply-review.test.ts > the review inbox schedule > asks one inbox read for a READY account in REVIEW or AUTO inside its hours; never for OFF, never twice, never while another job runs 308ms
+ ✓ test/cloud.reply-review.test.ts > the review inbox schedule > reads at any hour (D61), and leaves alone an account with a stop, with a job of the account claimed, or with posting off 430ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  21:42:56
+   Duration  10.07s (transform 843ms, setup 301ms, import 1.06s, tests 8.60s, environment 0ms)
+

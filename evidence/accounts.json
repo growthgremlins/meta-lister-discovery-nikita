@@ -1,0 +1,38 @@
+[
+  {
+    "account": "casey.demo",
+    "display_name": "Casey Demo",
+    "platform": "testmarket",
+    "status": "READY",
+    "status_reason": null,
+    "reply_mode": "REVIEW",
+    "created_at": "2026-12-16T22:21:15.143Z"
+  },
+  {
+    "account": "jordan.demo",
+    "display_name": "Jordan Demo",
+    "platform": "testmarket",
+    "status": "READY",
+    "status_reason": null,
+    "reply_mode": "REVIEW",
+    "created_at": "2026-12-16T22:21:15.202Z"
+  },
+  {
+    "account": "riley.demo",
+    "display_name": "Riley Demo",
+    "platform": "testmarket",
+    "status": "READY",
+    "status_reason": null,
+    "reply_mode": "OFF",
+    "created_at": "2026-12-16T22:21:15.259Z"
+  },
+  {
+    "account": "morgan.demo",
+    "display_name": "Morgan Demo",
+    "platform": "testmarket",
+    "status": "NEEDS_ATTENTION",
+    "status_reason": "LOGGED_OUT",
+    "reply_mode": "OFF",
+    "created_at": "2026-12-16T22:21:15.316Z"
+  }
+]

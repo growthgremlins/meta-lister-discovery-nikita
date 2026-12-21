@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-16T22:34:16.936Z",
+  "thresholds": {
+    "deviceOfflineSeconds": 60,
+    "restartWindowSeconds": 3600,
+    "crashLoopRestarts": 3,
+    "sessionCheckMaxAgeSeconds": 43200,
+    "listingQueuedMaxSeconds": 7200,
+    "listingClaimedMaxSeconds": 1800,
+    "failureWindowSeconds": 86400,
+    "inboxFailedReadsInARow": 3,
+    "inboxReadMaxAgeSeconds": 2700
+  },
+  "dealerships": [
+    {
+      "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+      "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+      "name": "Ridgeline Motors (synthetic demo)",
+      "severity": "critical",
+      "signals": [
+        {
+          "severity": "critical",
+          "code": "ACCOUNT_NEEDS_ATTENTION",
+          "reason": "Morgan Demo is paused until the salesperson looks at it (LOGGED_OUT).",
+          "since": "2026-12-16T22:32:16.114Z",
+          "last_ok_at": "2026-12-16T22:29:06.469Z",
+          "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+          "account_id": "acc_0mxqp2xthc6ff675f33425697",
+          "source_id": null,
+          "job_id": null,
+          "operation_id": null,
+          "link": "/admin/accounts"
+        },
+        {
+          "severity": "critical",
+          "code": "ACCOUNT_SIGNED_OUT",
+          "reason": "Morgan Demo is signed out on its box. The salesperson has to sign in again.",
+          "since": "2026-12-16T22:34:16.325Z",
+          "last_ok_at": "2026-12-16T22:29:06.469Z",
+          "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+          "account_id": "acc_0mxqp2xthc6ff675f33425697",
+          "source_id": null,
+          "job_id": null,
+          "operation_id": null,
+          "link": "/admin/accounts"
+        },
+        {
+          "severity": "critical",
+          "code": "SOURCE_FAILED",
+          "reason": "Inventory source Ridgeline Motors (synthetic demo) second lot (site down) failed: FETCH_FAILED.",
+          "since": "2026-12-16T22:32:19.190Z",
+          "last_ok_at": null,
+          "device_id": null,
+          "account_id": null,
+          "source_id": "src_0mxqph4b2e885494e74b35dbf",
+          "job_id": null,
+          "operation_id": null,
+          "link": "/admin/inventory/sources/src_0mxqph4b2e885494e74b35dbf"
+        },
+        {
+          "severity": "critical",
+          "code": "GHL_BOOKING_UNKNOWN",
+          "reason": "1 booking with no known outcome in GHL.",
+          "since": null,
+          "last_ok_at": null,
+          "device_id": null,
+          "account_id": null,
+          "source_id": null,
+          "job_id": null,
+          "operation_id": null,
+          "link": "/admin/ghl/dlr_0mxqp2w9d254ef5e82e33d774"
+        },
+        {
+          "severity": "warning",
+          "code": "WORKER_RESTARTED",
+          "reason": "The worker on box demo-box-1 restarted 2 times in the last 60 min.",
+          "since": "2026-12-16T22:32:14.120Z",
+          "last_ok_at": null,
+          "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+          "account_id": null,
+          "source_id": null,
+          "job_id": null,
+          "operation_id": null,
+          "link": "/admin/devices"
+        }
+      ],
+      "last": {
+        "inbox_sync_at": "2026-12-16T22:34:05.988Z",
+        "inventory_run_at": "2026-12-16T22:32:12.516Z",
+        "listing_job_at": "2026-12-16T22:33:06.921Z",
+        "ghl_verification_at": null
+      }
+    }
+  ]
+}

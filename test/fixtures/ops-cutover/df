@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Stub df (#518 tests): free KB on the backup disk (a path with backups or the cutover folder) and on the SSD.
+p="${*: -1}"
+case "$p" in */backups* | */backups/) free="${STUB_DF_DISK_KB:-900000000}" ;; *) free="${STUB_DF_SSD_KB:-900000000}" ;; esac
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted on\n/dev/stub 999999999 1 %s 1%% /\n' "$free"

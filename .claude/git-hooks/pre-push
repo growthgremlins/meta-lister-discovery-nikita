@@ -1,0 +1,81 @@
+#!/bin/sh
+# Meta Lister Platform: git pre-push hook. Installed into the clone's common git dir by
+#   node .claude/hooks/install-git-hooks.mjs
+# devflow-hook-version: 3
+# so it covers every worktree of the clone. It reads the refs git is about to update (on stdin, one line each:
+# <local ref> <local sha> <remote ref> <remote sha>) and refuses the push when it would:
+#   - update or delete main on the remote (any spelling: main, HEAD:main, refs/heads/main, remote.<name>.push, ...);
+#   - delete dev/m0-lean-slice (legacy) or consolidation/candidate (integration branch);
+#   - move either of those to a commit that does not contain the remote's current commit (a force or non-fast-forward
+#     push), or when the remote's commit is not known here (fetch first);
+#   - write to a task/* branch that is another founder's work (#352): it asks
+#     "node scripts/dev/task.mjs owner-check <branch>", and refuses only on its exit code 3. Any other failure (no node,
+#     an older task.mjs without owner-check, GitHub unreachable) lets the push through. task.mjs's own pushes set
+#     DEVFLOW_OWNER_CHECKED=1, because checkpoint/finish/start already checked (and an owner override was recorded).
+# Agents open a pull request instead. Founder override: a founder runs the push themselves in the Claude Code prompt
+# with "! git push --no-verify ...". Agents are not allowed to use --no-verify (the guard hook refuses it).
+
+remote="$1"
+refused=0
+
+say() { printf '%s\n' "$*" >&2; }
+
+while read -r local_ref local_sha remote_ref remote_sha
+do
+	[ -n "$remote_ref" ] || continue
+	case "$local_sha" in *[!0]*) deleting=0 ;; *) deleting=1 ;; esac
+	case "$remote_sha" in *[!0]*) exists=1 ;; *) exists=0 ;; esac
+	case "$remote_ref" in
+	refs/heads/main)
+		if [ "$deleting" = 1 ]; then
+			say "[pre-push] Refused: this push would delete main on '$remote'."
+		else
+			say "[pre-push] Refused: this push would update main on '$remote' (from $local_ref)."
+		fi
+		refused=1
+		;;
+	refs/heads/dev/m0-lean-slice|refs/heads/consolidation/candidate)
+		name=${remote_ref#refs/heads/}
+		if [ "$deleting" = 1 ]; then
+			say "[pre-push] Refused: this push would delete $name on '$remote'."
+			refused=1
+		elif [ "$exists" = 0 ]; then
+			: # the branch does not exist on that remote yet: creating it rewrites nothing
+		elif ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+			say "[pre-push] Refused: $name on '$remote' is at $remote_sha, which this clone does not have."
+			say "[pre-push] Fetch first (git fetch $remote), then push a commit that builds on it."
+			refused=1
+		elif ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+			say "[pre-push] Refused: this push would rewrite $name on '$remote' (force or non-fast-forward)."
+			refused=1
+		fi
+		;;
+	refs/heads/task/*)
+		name=${remote_ref#refs/heads/}
+		top=$(git rev-parse --show-toplevel 2>/dev/null)
+		if [ "$deleting" = 0 ] && [ -z "$DEVFLOW_OWNER_CHECKED" ] && [ -n "$top" ] \
+			&& [ -f "$top/scripts/dev/task.mjs" ] && grep -q 'owner-check' "$top/scripts/dev/task.mjs" 2>/dev/null \
+			&& command -v node >/dev/null 2>&1; then
+			node "$top/scripts/dev/task.mjs" owner-check "$name" </dev/null
+			if [ "$?" = 3 ]; then
+				say "[pre-push] Refused: $name belongs to another founder. Review only: put findings on its pull request."
+				say "[pre-push] To write to it, they hand it over (task.mjs release <issue#> --to <you>), or the owner says so"
+				say "[pre-push] and you use task.mjs checkpoint --owner-ok \"<the owner's words>\"."
+				owner_refused=1
+			fi
+		fi
+		;;
+	esac
+done
+
+if [ -n "$owner_refused" ] && [ "$refused" = 0 ]; then
+	exit 1
+fi
+
+if [ "$refused" != 0 ]; then
+	say "[pre-push] main changes only through pull requests a founder merges; the shared branches are never deleted or rewritten."
+	say "[pre-push] Agents: push a task branch and open a pull request (node scripts/dev/task.mjs start <issue#>)."
+	say "[pre-push] Founder override: run the push yourself in the Claude Code prompt with: ! git push --no-verify <remote> <refspec>"
+	exit 1
+fi
+exit 0

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stub (#465 tests): Windows file systems have no Unix modes, so "stat -c %a <file>" answers STUB_MODE for the password
+# file; everything else goes to the real stat.
+if [ "${1:-}" = -c ] && [ "${2:-}" = %a ] && [ -n "${STUB_MODE:-}" ]; then
+  case "${3:-}" in *postgres-password) echo "$STUB_MODE"; exit 0 ;; esac
+fi
+PATH="${PATH#*:}" exec stat "$@"

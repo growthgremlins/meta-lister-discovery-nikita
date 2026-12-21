@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Dreidas Cycle 3 Bridge Fixture",
+  "version": "0.0.4",
+  "description": "Synthetic test fixture for the cycle 3 bridge. Drives only the local TestMarket origin.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0qJqCAHO+KTnZuR7ufSWrOAEgKuObZ6A7AlbwQFYCLVg60epQiwjbHIf8IAlpqj+0bBEgv3J596KO6BfJWkc3itno7/TAHwUcL9kG7/laPK6F+sqdHvWjsXUNs/CEjEwe6Wqx0pLGPgj30KPhxPUT4sZC96UfaLDHUSoeUCr2GnM3zVWYCNCBwFNbB9zUZC+lU65Qu/TnjJuhhdbiLY5coTnAL5b3SP1CheS5p3nlkez+KzB5tU/UmytQfgh0VLIAVijIPpkvUknKCN4rGkj30ckRkkZ476Q3sEZ1ss74gwJd3yXRadsOEEonx7VfI5yCq3XWo61p4AH4CFPAWIuOwIDAQAB",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ]
+}

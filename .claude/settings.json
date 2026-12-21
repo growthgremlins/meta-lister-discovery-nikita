@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "statusLine": {
+    "type": "command",
+    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-meter.mjs\" statusline",
+    "padding": 0
+  },
+  "autoCompactWindow": 300000,
+  "permissions": {
+    "deny": [
+      "Bash(git push origin main *)",
+      "Bash(git push origin HEAD:main *)",
+      "Bash(git push --force origin main *)",
+      "Bash(git push -f origin main *)",
+      "Bash(git push origin --delete main *)",
+      "Bash(git push origin --delete consolidation/candidate *)",
+      "Bash(gh pr merge *)",
+      "Bash(git push --force origin dev/m0-lean-slice *)",
+      "Bash(bash ops/pilot-linux/deploy.sh *)",
+      "Bash(bash ops/pilot-linux/upgrade-cloud.sh *)",
+      "Bash(bash ops/github/apply-protection.sh *)",
+      "Bash(npm publish *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.mjs\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Edit|Write|MultiEdit|NotebookEdit|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\" project" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-meter.mjs\" hook" },
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/checkpoint-nudge.mjs\"" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/context-meter.mjs\" hook" }
+        ]
+      }
+    ]
+  }
+}

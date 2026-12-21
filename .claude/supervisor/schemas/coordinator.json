@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "required": ["summary", "tasksAdded", "tasksChanged", "ownerEscalations"],
+  "properties": {
+    "summary": { "type": "string" },
+    "tasksAdded": { "type": "array", "items": { "type": "string" } },
+    "tasksChanged": { "type": "array", "items": { "type": "string" } },
+    "ownerEscalations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "why", "options", "recommendation"],
+        "properties": {
+          "item": { "type": "string" },
+          "why": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "recommendation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

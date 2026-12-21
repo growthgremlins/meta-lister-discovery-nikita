@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Stub (#465 tests): STUB_PGREP is the process list pgrep -f -a finds for the pattern ("<pid> <command line>").
+echo "pgrep $*" >>"$STUB_CALLS"
+[ -n "${STUB_PGREP:-}" ] || exit 1
+echo "$STUB_PGREP"

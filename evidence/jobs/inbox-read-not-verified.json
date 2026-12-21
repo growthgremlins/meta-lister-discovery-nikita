@@ -1,0 +1,150 @@
+{
+  "account": "riley.demo",
+  "job_id": "job_0mxqph7tn2ba3a45e85421c92",
+  "tenant_id": "ten_0mxqp2w7k56c66faa724f2fae",
+  "dealership_id": "dlr_0mxqp2w9d254ef5e82e33d774",
+  "device_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+  "account_id": "acc_0mxqp2xrve530ffe60641aa74",
+  "operation_id": "op_0mxqph7tm9eb6ccf9c2a3b836",
+  "kind": "SYNC_INBOX",
+  "target_key": "inbox:acc_0mxqp2xrve530ffe60641aa74",
+  "has_side_effect": false,
+  "schema_version": 1,
+  "payload": {
+    "account": {
+      "platform": "testmarket",
+      "account_id": "acc_0mxqp2xrve530ffe60641aa74",
+      "expected_handle": "riley.demo",
+      "platform_base_url": "http://127.0.0.1:40791"
+    }
+  },
+  "payload_hash": "6310bf875af66af75eb4362d5725452cbf183df6b5cbd498bb46cf53bc446439",
+  "state": "FAILED",
+  "attempt_no": 4,
+  "not_sent_retries": 4,
+  "lease_expires_at": null,
+  "priority": 0,
+  "result": null,
+  "failure_reason": "NETWORK_BEFORE_SEND",
+  "last_completed_attempt": 4,
+  "last_completed_outcome": "FAILED_NOT_SENT",
+  "created_at": "2026-12-16T22:32:21.462Z",
+  "updated_at": "2026-12-16T22:32:22.222Z",
+  "finished_at": "2026-12-16T22:32:22.222Z",
+  "events": [
+    {
+      "attempt_no": 1,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:21.621Z"
+    },
+    {
+      "attempt_no": 2,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:21.784Z"
+    },
+    {
+      "attempt_no": 3,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:21.989Z"
+    },
+    {
+      "attempt_no": 4,
+      "seq": 1,
+      "event_type": "PREFLIGHT_OK",
+      "data": {},
+      "occurred_at": "2026-12-16T22:32:22.211Z"
+    }
+  ],
+  "history": [
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:21.520Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "QUEUED",
+        "reason": "NETWORK_BEFORE_SEND",
+        "outcome": "FAILED_NOT_SENT",
+        "attempt_no": 1
+      },
+      "at": "2026-12-16T22:32:21.635Z"
+    },
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 2
+      },
+      "at": "2026-12-16T22:32:21.733Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "QUEUED",
+        "reason": "NETWORK_BEFORE_SEND",
+        "outcome": "FAILED_NOT_SENT",
+        "attempt_no": 2
+      },
+      "at": "2026-12-16T22:32:21.798Z"
+    },
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 3
+      },
+      "at": "2026-12-16T22:32:21.943Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "QUEUED",
+        "reason": "NETWORK_BEFORE_SEND",
+        "outcome": "FAILED_NOT_SENT",
+        "attempt_no": 3
+      },
+      "at": "2026-12-16T22:32:22.002Z"
+    },
+    {
+      "action": "JOB_CLAIMED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "attempt_no": 4
+      },
+      "at": "2026-12-16T22:32:22.154Z"
+    },
+    {
+      "action": "JOB_COMPLETED",
+      "actor_type": "device",
+      "actor_id": "dev_0mxqp2wqg87e9a33d182c2b00",
+      "data": {
+        "state": "FAILED",
+        "reason": "NETWORK_BEFORE_SEND",
+        "outcome": "FAILED_NOT_SENT",
+        "attempt_no": 4
+      },
+      "at": "2026-12-16T22:32:22.222Z"
+    }
+  ]
+}
