@@ -75,7 +75,7 @@ Clearly distinguish verified findings from assumptions that require further inve
 
 ## Assessment Guidelines
 
-- The review period is two to three calendar days, within the agreed assessment time budget.
+- The review period is one to two calendar days.
 - You are not expected to fix existing issues or write production code.
 - AI-assisted analysis is permitted subject to our confidentiality requirements. You must be able to independently explain and defend your conclusions.
 - Recommendations should be practical and proportionate to our current stage of development.
